@@ -117,6 +117,7 @@ import com.example.ui.theme.BroadcastDeepEmerald
 import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
 import com.example.ui.theme.BroadcastErrorTint
+import com.example.ui.theme.BroadcastGlassTop
 import com.example.ui.theme.BroadcastHairline
 import com.example.ui.theme.BroadcastHighlight
 import com.example.ui.theme.BroadcastSurface
@@ -561,12 +562,13 @@ fun LazyListScope.fotMobLeagueItems(
         contentType = "league_header"
     ) {
         Surface(
-            color = BroadcastSurface,
+            color = BroadcastGlassTop,
             shape = if (showExpandedRows) {
-                RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp)
+                RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
             } else {
-                RoundedCornerShape(14.dp)
+                RoundedCornerShape(16.dp)
             },
+            border = BorderStroke(0.6.dp, BroadcastHairline.copy(alpha = 0.7f)),
             modifier = itemModifier
                 .fillMaxWidth()
                 .padding(bottom = if (showExpandedRows) 0.dp else 10.dp)
@@ -603,7 +605,7 @@ fun LazyListScope.fotMobLeagueItems(
             Surface(
                 color = BroadcastSurface,
                 shape = if (isLast) {
-                    RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp)
+                    RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
                 } else {
                     RectangleShape
                 },
@@ -870,12 +872,25 @@ fun FotMobTeamSportRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 52.dp)
+            .heightIn(min = 56.dp)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(start = 6.dp, end = 12.dp, top = 9.dp, bottom = 9.dp)
             .testTag("sport_event_${event.id}"),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        val statusBarColor = when {
+            isLive -> BroadcastCoral
+            hasUpcomingWatchTv -> BroadcastEmerald.copy(alpha = 0.75f)
+            else -> Color.Transparent
+        }
+        Box(
+            modifier = Modifier
+                .width(2.5.dp)
+                .height(28.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(statusBarColor)
+        )
+        Spacer(modifier = Modifier.width(6.dp))
         if (home != null && away != null) {
             // Home team name (right-aligned) — identical typography across finished, live, and upcoming
             Row(
@@ -1016,13 +1031,21 @@ fun FotMobTeamSportRow(
                             }
                         }
                     } else {
-                        Text(
-                            text = "${home.score} : ${away.score}",
-                            style = centerPrimaryStyle,
-                            textAlign = TextAlign.Center,
-                            maxLines = 1,
-                            softWrap = false
-                        )
+                        Surface(
+                            color = BroadcastElevated,
+                            shape = RoundedCornerShape(8.dp),
+                            border = BorderStroke(0.6.dp, BroadcastHairline),
+                            modifier = Modifier.padding(horizontal = 2.dp)
+                        ) {
+                            Text(
+                                text = "${home.score} : ${away.score}",
+                                style = centerPrimaryStyle,
+                                textAlign = TextAlign.Center,
+                                maxLines = 1,
+                                softWrap = false,
+                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                            )
+                        }
                     }
                     when {
                         isLive -> Unit

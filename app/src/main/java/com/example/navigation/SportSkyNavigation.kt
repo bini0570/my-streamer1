@@ -50,6 +50,7 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -62,11 +63,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -114,12 +112,12 @@ import com.example.ui.theme.BroadcastEmerald
 import com.example.ui.theme.BroadcastHairline
 import com.example.ui.theme.BroadcastNavBar
 import com.example.ui.theme.BroadcastOnAccent
+import com.example.ui.theme.BroadcastSurface
+import com.example.ui.theme.BroadcastTextPrimary
+import com.example.ui.theme.BroadcastTextSecondary
 import com.example.ui.theme.BroadcastTextTertiary
 import com.example.ui.theme.DarkBroadcastEmerald
 import com.example.ui.theme.DarkBroadcastOnAccent
-import com.example.ui.theme.HeroPlumDeep
-import com.example.ui.theme.HeroPlumEnd
-import com.example.ui.theme.HeroPlumStart
 import com.example.ui.theme.arenaBackdrop
 import com.example.viewmodel.SportSkyViewModel
 import com.example.viewmodel.TeamProfileUiState
@@ -308,7 +306,9 @@ fun SportSkyApp(
                 contentWindowInsets = WindowInsets(0, 0, 0, 0),
                 topBar = {
                     if (showTopBanner) {
-                        SportSkyTopBanner()
+                        SportSkyTopBanner(
+                            liveCount = if (topSportsSnapshot.isStale) 0 else topSportsSnapshot.liveNow.size
+                        )
                     }
                 },
                 bottomBar = {
@@ -802,8 +802,8 @@ internal fun SportSkyBottomBar(
                         )
                     },
                     colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = BroadcastEmerald,
-                        selectedTextColor = BroadcastEmerald,
+                        selectedIconColor = BroadcastBrightEmerald,
+                        selectedTextColor = BroadcastBrightEmerald,
                         unselectedIconColor = BroadcastTextTertiary,
                         unselectedTextColor = BroadcastTextTertiary,
                         indicatorColor = BroadcastDeepEmerald
@@ -858,8 +858,8 @@ private fun SportSkyNavigationRail(
                             )
                         },
                         colors = NavigationRailItemDefaults.colors(
-                            selectedIconColor = BroadcastEmerald,
-                            selectedTextColor = BroadcastEmerald,
+                            selectedIconColor = BroadcastBrightEmerald,
+                            selectedTextColor = BroadcastBrightEmerald,
                             unselectedIconColor = BroadcastTextTertiary,
                             unselectedTextColor = BroadcastTextTertiary,
                             indicatorColor = BroadcastDeepEmerald
@@ -880,70 +880,39 @@ private fun SportSkyNavigationRail(
 }
 
 /**
- * Mossy Hollow Permanent Top Header Banner.
- * Features deep olive pitch surfaces with warm sage highlights and restrained green accents.
+ * Compact Midnight Broadcast Top Header Bar.
+ * Free of heavy canvas shaders, showing a left-aligned brand mark and live match pill.
  */
 @Composable
-internal fun SportSkyTopBanner() {
-    val sageAccent = DarkBroadcastEmerald
-    val oliveAccent = BroadcastCyan
+internal fun SportSkyTopBanner(liveCount: Int = 0) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(
-                Brush.horizontalGradient(
-                    colors = listOf(HeroPlumDeep, HeroPlumStart, HeroPlumEnd)
-                )
-            )
-            .drawBehind {
-                // Centered stadium floodlight glow in warm Mossy Hollow olive & sage
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            Color(0x32BAC095),
-                            Color(0x1E636B2F),
-                            Color.Transparent
-                        ),
-                        center = Offset(size.width * 0.50f, size.height * 0.45f),
-                        radius = size.width * 0.44f
-                    ),
-                    radius = size.width * 0.44f,
-                    center = Offset(size.width * 0.50f, size.height * 0.45f)
-                )
-                drawCircle(
-                    color = Color.White.copy(alpha = 0.06f),
-                    radius = size.height * 1.15f,
-                    center = Offset(size.width * 0.50f, size.height * 1.15f),
-                    style = Stroke(width = 1.2.dp.toPx())
-                )
-                drawCircle(
-                    color = Color.White.copy(alpha = 0.04f),
-                    radius = size.height * 1.65f,
-                    center = Offset(size.width * 0.50f, size.height * 1.15f),
-                    style = Stroke(width = 1.dp.toPx())
-                )
-            }
+            .background(BroadcastNavBar)
             .statusBarsPadding()
             .testTag("sportsky_top_banner")
     ) {
-        Box(
+        Row(
             modifier = Modifier
+                .widthIn(max = 680.dp)
                 .fillMaxWidth()
-                .height(60.dp)
-                .padding(horizontal = 8.dp),
-            contentAlignment = Alignment.Center
+                .align(Alignment.CenterHorizontally)
+                .height(50.dp)
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Box(
                     modifier = Modifier
-                        .size(38.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .size(32.dp)
+                        .clip(RoundedCornerShape(10.dp))
                         .background(
                             Brush.linearGradient(
-                                colors = listOf(sageAccent, oliveAccent)
+                                colors = listOf(BroadcastEmerald, BroadcastCyan)
                             )
                         ),
                     contentAlignment = Alignment.Center
@@ -951,70 +920,78 @@ internal fun SportSkyTopBanner() {
                     Icon(
                         imageVector = Icons.Filled.SportsSoccer,
                         contentDescription = null,
-                        tint = DarkBroadcastOnAccent,
-                        modifier = Modifier.size(21.dp)
+                        tint = BroadcastOnAccent,
+                        modifier = Modifier.size(18.dp)
                     )
                 }
 
-                Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = "Bini",
-                            style = MaterialTheme.typography.titleLarge.copy(
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                letterSpacing = (-0.5).sp,
-                                color = Color.White
-                            ),
-                            maxLines = 1
-                        )
-                        Text(
-                            text = " Stream",
-                            style = MaterialTheme.typography.titleLarge.copy(
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                letterSpacing = (-0.4).sp,
-                                color = sageAccent
-                            ),
-                            maxLines = 1
-                        )
-                    }
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(5.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(5.dp)
-                                .clip(CircleShape)
-                                .background(sageAccent)
-                        )
-                        Text(
-                            text = stringResource(R.string.banner_live_football),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 9.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 1.2.sp,
-                                color = Color.White.copy(alpha = 0.78f)
-                            ),
-                            maxLines = 1
-                        )
-                    }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = "Bini",
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            letterSpacing = (-0.4).sp,
+                            color = BroadcastTextPrimary
+                        ),
+                        maxLines = 1
+                    )
+                    Text(
+                        text = " Stream",
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            letterSpacing = (-0.3).sp,
+                            color = BroadcastBrightEmerald
+                        ),
+                        maxLines = 1
+                    )
+                }
+            }
+
+            Surface(
+                color = if (liveCount > 0) BroadcastCoral.copy(alpha = 0.14f) else BroadcastDeepEmerald,
+                shape = CircleShape,
+                border = BorderStroke(
+                    0.75.dp,
+                    if (liveCount > 0) BroadcastCoral.copy(alpha = 0.45f) else BroadcastEmerald.copy(alpha = 0.35f)
+                )
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(if (liveCount > 0) BroadcastCoral else BroadcastCyan)
+                    )
+                    Text(
+                        text = if (liveCount > 0) "$liveCount LIVE" else stringResource(R.string.banner_live_football),
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.7.sp,
+                            color = if (liveCount > 0) BroadcastCoral else BroadcastBrightEmerald
+                        ),
+                        maxLines = 1
+                    )
                 }
             }
         }
 
-        // Signature Mossy Hollow olive-to-sage bottom accent hairline
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(1.5.dp)
+                .height(1.dp)
                 .background(
                     Brush.horizontalGradient(
                         colors = listOf(
-                            sageAccent,
-                            oliveAccent.copy(alpha = 0.85f),
-                            sageAccent.copy(alpha = 0.28f)
+                            BroadcastEmerald.copy(alpha = 0.65f),
+                            BroadcastCyan.copy(alpha = 0.45f),
+                            BroadcastHairline
                         )
                     )
                 )

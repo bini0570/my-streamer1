@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -71,6 +72,8 @@ import com.example.ui.components.EmptyStatePanel
 import com.example.ui.components.LocalHasFixedTopBanner
 import com.example.ui.theme.BroadcastAmber
 import com.example.ui.theme.BroadcastBannerTop
+import com.example.ui.theme.BroadcastBrightEmerald
+import com.example.ui.theme.BroadcastCyan
 import com.example.ui.theme.BroadcastDeepEmerald
 import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
@@ -422,6 +425,13 @@ fun ChannelsBrowserScreen(
                 )
             }
         } else {
+            val spotlightGameChannels = remember(filteredChannels, matchLabelsByChannelId, selectedChip, searchQuery) {
+                if (selectedChip != CHIP_ALL || searchQuery.isNotBlank() || matchLabelsByChannelId.size < 2) {
+                    emptyList()
+                } else {
+                    filteredChannels.filter { matchLabelsByChannelId.containsKey(it.id) }.take(10)
+                }
+            }
             LazyColumn(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -430,6 +440,79 @@ fun ChannelsBrowserScreen(
                     .fillMaxSize()
                     .testTag("channels_list")
             ) {
+                if (spotlightGameChannels.isNotEmpty()) {
+                    item(key = "channels_live_games_rail", contentType = "live_tv_rail") {
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        ) {
+                            Text(
+                                text = "ON AIR NOW · TODAY'S GAMES",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.8.sp,
+                                    color = BroadcastCyan
+                                ),
+                                modifier = Modifier.padding(horizontal = 2.dp)
+                            )
+                            LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                items(spotlightGameChannels, key = { "spot_${it.id}" }) { ch ->
+                                    val gameTitle = matchLabelsByChannelId[ch.id].orEmpty()
+                                    Surface(
+                                        onClick = { onChannelClick(ch) },
+                                        color = BroadcastElevated,
+                                        shape = RoundedCornerShape(14.dp),
+                                        border = BorderStroke(0.75.dp, BroadcastEmerald.copy(alpha = 0.45f)),
+                                        modifier = Modifier
+                                            .width(214.dp)
+                                            .testTag("tv_spotlight_${ch.id}")
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(10.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                        ) {
+                                            ChannelLogoBox(
+                                                logoUrl = ch.logoUrl,
+                                                channelName = ch.name,
+                                                size = 38.dp,
+                                                cornerRadius = 9.dp,
+                                                isOffline = ch.isOffline
+                                            )
+                                            Column(
+                                                modifier = Modifier.weight(1f),
+                                                verticalArrangement = Arrangement.spacedBy(2.dp)
+                                            ) {
+                                                Text(
+                                                    text = ch.name,
+                                                    style = MaterialTheme.typography.labelLarge.copy(
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = BroadcastTextPrimary
+                                                    ),
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                                Text(
+                                                    text = gameTitle,
+                                                    style = MaterialTheme.typography.labelSmall.copy(
+                                                        fontSize = 10.5.sp,
+                                                        color = BroadcastBrightEmerald,
+                                                        fontWeight = FontWeight.Medium
+                                                    ),
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 items(filteredChannels, key = { "ch_row_${it.id}" }) { ch ->
                     val nowProgramme = remember(ch.id, epgIndex) {
                         epgIndex.currentProgrammeForChannel(ch.tvgId, ch.name)?.title

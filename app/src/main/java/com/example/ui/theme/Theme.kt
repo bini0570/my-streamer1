@@ -3,61 +3,61 @@ package com.example.ui.theme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.data.preferences.ThemeMode
 
-private val BroadcastLightColorScheme = lightColorScheme(
-    primary = LightBroadcastEmerald,
+private val BroadcastDarkColorScheme = darkColorScheme(
+    primary = DarkBroadcastEmerald,
     onPrimary = Color.White,
-    primaryContainer = LightBroadcastDeepEmerald,
-    onPrimaryContainer = LightBroadcastBrightEmerald,
-    secondary = LightBroadcastCyan,
+    primaryContainer = DarkBroadcastDeepEmerald,
+    onPrimaryContainer = DarkBroadcastBrightEmerald,
+    secondary = DarkBroadcastCyan,
     onSecondary = Color.White,
-    secondaryContainer = LightBroadcastCyanContainer,
-    onSecondaryContainer = LightBroadcastCyanText,
-    tertiary = LightBroadcastAmber,
-    onTertiary = Color.White,
-    background = LightBroadcastObsidian,
-    onBackground = LightBroadcastTextPrimary,
-    surface = LightBroadcastSurface,
-    onSurface = LightBroadcastTextPrimary,
-    surfaceVariant = LightBroadcastElevated,
-    onSurfaceVariant = LightBroadcastTextSecondary,
-    surfaceContainerLowest = LightBroadcastSurface,
-    surfaceContainerLow = LightBroadcastObsidian,
-    surfaceContainer = LightBroadcastElevated,
-    surfaceContainerHigh = LightBroadcastHighlight,
-    surfaceContainerHighest = LightBroadcastHairline,
-    outline = LightBroadcastHairline,
-    outlineVariant = LightBroadcastHairline,
-    error = LightBroadcastCoral,
+    secondaryContainer = DarkBroadcastCyanContainer,
+    onSecondaryContainer = DarkBroadcastCyanText,
+    tertiary = DarkBroadcastAmber,
+    onTertiary = Color(0xFF080D1A),
+    background = DarkBroadcastObsidian,
+    onBackground = DarkBroadcastTextPrimary,
+    surface = DarkBroadcastSurface,
+    onSurface = DarkBroadcastTextPrimary,
+    surfaceVariant = DarkBroadcastElevated,
+    onSurfaceVariant = DarkBroadcastTextSecondary,
+    surfaceContainerLowest = DarkBroadcastObsidian,
+    surfaceContainerLow = DarkBroadcastNavBar,
+    surfaceContainer = DarkBroadcastSurface,
+    surfaceContainerHigh = DarkBroadcastElevated,
+    surfaceContainerHighest = DarkBroadcastHighlight,
+    outline = DarkBroadcastHairline,
+    outlineVariant = DarkBroadcastHairline,
+    error = DarkBroadcastCoral,
     onError = Color.White
 )
 
 val SportSkyShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
     small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(18.dp),
-    large = RoundedCornerShape(22.dp),
-    extraLarge = RoundedCornerShape(28.dp)
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(26.dp)
 )
 
 @Suppress("UNUSED_PARAMETER")
 @Composable
-fun resolveDarkTheme(themeMode: ThemeMode = ThemeMode.LIGHT): Boolean = false
+fun resolveDarkTheme(themeMode: ThemeMode = ThemeMode.DARK): Boolean = true
 
 @Suppress("UNUSED_PARAMETER")
 @Composable
 fun SportSkyTheme(
-    themeMode: ThemeMode = ThemeMode.LIGHT,
+    themeMode: ThemeMode = ThemeMode.DARK,
     content: @Composable () -> Unit
 ) {
-    val palette = LightBroadcastPalette
-    val colorScheme = BroadcastLightColorScheme
+    val palette = DarkBroadcastPalette
+    val colorScheme = BroadcastDarkColorScheme
 
     CompositionLocalProvider(LocalBroadcastPalette provides palette) {
         MaterialTheme(

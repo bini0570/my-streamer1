@@ -147,6 +147,7 @@ fun LiveScreen(
     var pickerEvent by remember { mutableStateOf<SportEvent?>(null) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var selectedLeagueChip by rememberSaveable { mutableStateOf("All") }
+    var onTvOnly by rememberSaveable { mutableStateOf(false) }
     var collapsedLeagues by remember { mutableStateOf(emptySet<String>()) }
     var isPullRefreshing by remember { mutableStateOf(false) }
 
@@ -211,6 +212,7 @@ fun LiveScreen(
     }
 
     fun matchesFilter(event: SportEvent): Boolean {
+        if (onTvOnly && matchedChannelsByEventId[event.id].isNullOrEmpty()) return false
         val matchesLeague = selectedLeagueChip == "All" ||
             event.competitionName.equals(selectedLeagueChip, ignoreCase = true)
         if (!matchesLeague) return false
@@ -233,19 +235,19 @@ fun LiveScreen(
             })
     }
 
-    val visibleYesterday = remember(snapshot.yesterdayGames, q, selectedLeagueChip) {
+    val visibleYesterday = remember(snapshot.yesterdayGames, q, selectedLeagueChip, onTvOnly, matchedChannelsByEventId) {
         snapshot.yesterdayGames.filter(::matchesFilter)
     }
-    val visibleLive = remember(snapshot.liveNow, q, selectedLeagueChip) {
+    val visibleLive = remember(snapshot.liveNow, q, selectedLeagueChip, onTvOnly, matchedChannelsByEventId) {
         snapshot.liveNow.filter(::matchesFilter)
     }
-    val visibleUpcoming = remember(snapshot.upcomingToday, q, selectedLeagueChip) {
+    val visibleUpcoming = remember(snapshot.upcomingToday, q, selectedLeagueChip, onTvOnly, matchedChannelsByEventId) {
         snapshot.upcomingToday.filter(::matchesFilter)
     }
-    val visibleFinishedToday = remember(snapshot.finishedToday, q, selectedLeagueChip) {
+    val visibleFinishedToday = remember(snapshot.finishedToday, q, selectedLeagueChip, onTvOnly, matchedChannelsByEventId) {
         snapshot.finishedToday.filter(::matchesFilter)
     }
-    val visibleTomorrow = remember(snapshot.incomingGames, q, selectedLeagueChip) {
+    val visibleTomorrow = remember(snapshot.incomingGames, q, selectedLeagueChip, onTvOnly, matchedChannelsByEventId) {
         snapshot.incomingGames.filter(::matchesFilter)
     }
 
@@ -300,76 +302,116 @@ fun LiveScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // ============================================================
-        // COMPACT SEARCH BAR
+        // COMPACT SEARCH BAR + ON-TV QUICK FILTER
         // ============================================================
-        Surface(
-            color = BroadcastSurface,
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(
-                width = 0.75.dp,
-                color = if (searchQuery.isNotEmpty()) BroadcastEmerald.copy(alpha = 0.6f) else BroadcastHairline
-            ),
-            shadowElevation = if (palette.isDark) 0.dp else 1.dp,
+        Row(
             modifier = Modifier
                 .widthIn(max = 680.dp)
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 6.dp)
-                .height(42.dp)
+                .padding(horizontal = 16.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Row(
+            Surface(
+                color = BroadcastSurface,
+                shape = RoundedCornerShape(14.dp),
+                border = BorderStroke(
+                    width = 0.75.dp,
+                    color = if (searchQuery.isNotEmpty()) BroadcastEmerald.copy(alpha = 0.7f) else BroadcastHairline
+                ),
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    .weight(1f)
+                    .height(42.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Filled.Search,
-                    contentDescription = stringResource(R.string.cd_search_matches),
-                    tint = if (searchQuery.isNotEmpty()) BroadcastEmerald else BroadcastTextTertiary,
-                    modifier = Modifier.size(18.dp)
-                )
-                Box(
-                    modifier = Modifier.weight(1f),
-                    contentAlignment = Alignment.CenterStart
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    if (searchQuery.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.live_search_hint),
-                            color = BroadcastTextTertiary,
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.5.sp),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                    BasicTextField(
-                        value = searchQuery,
-                        onValueChange = { searchQuery = it },
-                        singleLine = true,
-                        textStyle = MaterialTheme.typography.bodySmall.copy(
-                            fontSize = 13.5.sp,
-                            color = BroadcastTextPrimary
-                        ),
-                        cursorBrush = SolidColor(BroadcastEmerald),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("live_search_input")
+                    Icon(
+                        imageVector = Icons.Filled.Search,
+                        contentDescription = stringResource(R.string.cd_search_matches),
+                        tint = if (searchQuery.isNotEmpty()) BroadcastEmerald else BroadcastTextTertiary,
+                        modifier = Modifier.size(18.dp)
                     )
-                }
-                if (searchQuery.isNotEmpty()) {
-                    IconButton(
-                        onClick = { searchQuery = "" },
-                        modifier = Modifier
-                            .size(28.dp)
-                            .testTag("live_clear_search_button")
+                    Box(
+                        modifier = Modifier.weight(1f),
+                        contentAlignment = Alignment.CenterStart
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = stringResource(R.string.cd_clear_search),
-                            tint = BroadcastTextSecondary,
-                            modifier = Modifier.size(16.dp)
+                        if (searchQuery.isEmpty()) {
+                            Text(
+                                text = stringResource(R.string.live_search_hint),
+                                color = BroadcastTextTertiary,
+                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.5.sp),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        BasicTextField(
+                            value = searchQuery,
+                            onValueChange = { searchQuery = it },
+                            singleLine = true,
+                            textStyle = MaterialTheme.typography.bodySmall.copy(
+                                fontSize = 13.5.sp,
+                                color = BroadcastTextPrimary
+                            ),
+                            cursorBrush = SolidColor(BroadcastEmerald),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("live_search_input")
                         )
                     }
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(
+                            onClick = { searchQuery = "" },
+                            modifier = Modifier
+                                .size(28.dp)
+                                .testTag("live_clear_search_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Close,
+                                contentDescription = stringResource(R.string.cd_clear_search),
+                                tint = BroadcastTextSecondary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+                }
+            }
+
+            Surface(
+                onClick = { onTvOnly = !onTvOnly },
+                color = if (onTvOnly) BroadcastEmerald else BroadcastSurface,
+                shape = RoundedCornerShape(14.dp),
+                border = BorderStroke(
+                    0.75.dp,
+                    if (onTvOnly) BroadcastEmerald else BroadcastHairline
+                ),
+                modifier = Modifier
+                    .height(42.dp)
+                    .testTag("live_on_tv_filter")
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    modifier = Modifier.padding(horizontal = 11.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.LiveTv,
+                        contentDescription = null,
+                        tint = if (onTvOnly) BroadcastOnAccent else BroadcastCyan,
+                        modifier = Modifier.size(15.dp)
+                    )
+                    Text(
+                        text = "TV",
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = if (onTvOnly) BroadcastOnAccent else BroadcastTextPrimary
+                        ),
+                        maxLines = 1
+                    )
                 }
             }
         }

@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
         extractNotificationEventId(intent)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
         )
 
         val container = (application as SportSkyApplication).container
@@ -49,9 +49,9 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(Unit) {
                 enableEdgeToEdge(
                     statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-                    navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
                 )
-                window.decorView.setBackgroundColor(0xFFE2E5D3.toInt())
+                window.decorView.setBackgroundColor(0xFF080D1A.toInt())
             }
 
             SportSkyTheme {
