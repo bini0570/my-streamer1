@@ -258,7 +258,7 @@ fun LeaguesScreen(
                 }
             } else null,
             singleLine = true,
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(14.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = BroadcastSurface,
                 unfocusedContainerColor = BroadcastSurface,
@@ -269,9 +269,9 @@ fun LeaguesScreen(
                 cursorColor = BroadcastBrightEmerald
             ),
             modifier = Modifier
-                .widthIn(max = 640.dp)
+                .widthIn(max = 680.dp)
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp)
+                .padding(horizontal = 16.dp, vertical = 8.dp)
                 .testTag("leagues_search_input")
         )
 
@@ -283,7 +283,7 @@ fun LeaguesScreen(
             tomorrowCount = tomorrowCompetitions.size,
             onSelectFilter = { selectedFilter = it },
             modifier = Modifier
-                .widthIn(max = 640.dp)
+                .widthIn(max = 680.dp)
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
                 .padding(bottom = 8.dp)
@@ -325,7 +325,7 @@ fun LeaguesScreen(
                                         searchQuery = ""
                                         selectedFilter = LeaguesDayFilter.ALL
                                     },
-                                    modifier = Modifier.widthIn(max = 640.dp)
+                                    modifier = Modifier.widthIn(max = 680.dp)
                                 )
                             }
                         } else {
@@ -344,7 +344,7 @@ fun LeaguesScreen(
                                     color = BroadcastSurface,
                                     shape = shape,
                                     modifier = Modifier
-                                        .widthIn(max = 640.dp)
+                                        .widthIn(max = 680.dp)
                                         .fillMaxWidth()
                                 ) {
                                     Column(modifier = Modifier.fillMaxWidth()) {
@@ -385,7 +385,7 @@ fun LeaguesScreen(
                                         searchQuery = ""
                                         selectedFilter = LeaguesDayFilter.ALL
                                     },
-                                    modifier = Modifier.widthIn(max = 640.dp)
+                                    modifier = Modifier.widthIn(max = 680.dp)
                                 )
                             }
                         } else {
@@ -404,7 +404,7 @@ fun LeaguesScreen(
                                     color = BroadcastSurface,
                                     shape = shape,
                                     modifier = Modifier
-                                        .widthIn(max = 640.dp)
+                                        .widthIn(max = 680.dp)
                                         .fillMaxWidth()
                                 ) {
                                     Column(modifier = Modifier.fillMaxWidth()) {
@@ -436,7 +436,7 @@ fun LeaguesScreen(
                                 Column(
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
                                     modifier = Modifier
-                                        .widthIn(max = 640.dp)
+                                        .widthIn(max = 680.dp)
                                         .fillMaxWidth()
                                 ) {
                                     Row(
@@ -490,7 +490,7 @@ fun LeaguesScreen(
                                     description = stringResource(R.string.leagues_empty_desc),
                                     actionLabel = stringResource(R.string.leagues_reset_filters),
                                     onAction = { searchQuery = "" },
-                                    modifier = Modifier.widthIn(max = 640.dp)
+                                    modifier = Modifier.widthIn(max = 680.dp)
                                 )
                             }
                         } else {
@@ -498,7 +498,7 @@ fun LeaguesScreen(
                                 Column(
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
                                     modifier = Modifier
-                                        .widthIn(max = 640.dp)
+                                        .widthIn(max = 680.dp)
                                         .fillMaxWidth()
                                 ) {
                                     Row(

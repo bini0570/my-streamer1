@@ -130,7 +130,7 @@ fun SettingsScreen(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier
-                .widthIn(max = 640.dp)
+                .widthIn(max = 680.dp)
                 .fillMaxSize()
                 .testTag("settings_lazy_column")
         ) {

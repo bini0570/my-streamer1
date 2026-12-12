@@ -557,7 +557,7 @@ private fun SettingsSubPageScaffold(
         ) {
             Row(
                 modifier = Modifier
-                    .widthIn(max = 640.dp)
+                    .widthIn(max = 680.dp)
                     .fillMaxWidth()
                     .align(Alignment.CenterHorizontally)
                     .padding(horizontal = 8.dp, vertical = 6.dp),
@@ -593,7 +593,7 @@ private fun SettingsSubPageScaffold(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier
-                .widthIn(max = 640.dp)
+                .widthIn(max = 680.dp)
                 .fillMaxSize(),
             content = content
         )

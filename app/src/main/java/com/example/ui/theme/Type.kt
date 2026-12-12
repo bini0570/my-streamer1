@@ -15,7 +15,7 @@ val InterFamily = FontFamily(
     Font(R.font.inter, FontWeight.Bold)
 )
 
-// Preserved exclusively for the SPORTSKY display brand wordmark
+// Preserved exclusively for Bini Stream display wordmarks
 val RussoOneFamily = FontFamily(
     Font(R.font.russo_one, FontWeight.Normal)
 )

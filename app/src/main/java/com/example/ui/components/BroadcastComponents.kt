@@ -159,7 +159,7 @@ fun SportSkyBrandMark(
             modifier = Modifier.size(18.dp)
         )
         Text(
-            text = "Stream",
+            text = "Bini Stream",
             style = MaterialTheme.typography.titleLarge.copy(
                 fontSize = 21.sp,
                 fontWeight = FontWeight.Bold,

@@ -188,11 +188,18 @@ fun ChannelsBrowserScreen(
             .testTag("channels_browser_screen"),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Header bar
+        // Header bar (only show elevated bar when opened as a standalone route with back button;
+        // on the main Live TV tab keep a unified canvas right below the app top banner)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.verticalGradient(listOf(BroadcastBannerTop, BroadcastObsidian)))
+                .then(
+                    if (onBack != null) {
+                        Modifier.background(Brush.verticalGradient(listOf(BroadcastBannerTop, BroadcastObsidian)))
+                    } else {
+                        Modifier
+                    }
+                )
         ) {
             Row(
                 modifier = Modifier
@@ -201,7 +208,7 @@ fun ChannelsBrowserScreen(
                     .align(Alignment.CenterHorizontally)
                     .padding(
                         horizontal = if (onBack != null) 8.dp else 16.dp,
-                        vertical = if (onBack != null) 6.dp else 10.dp
+                        vertical = if (onBack != null) 6.dp else 8.dp
                     ),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -239,7 +246,9 @@ fun ChannelsBrowserScreen(
                     )
                 }
             }
-            HorizontalDivider(color = BroadcastHairline, thickness = 0.75.dp)
+            if (onBack != null) {
+                HorizontalDivider(color = BroadcastHairline, thickness = 0.75.dp)
+            }
         }
 
         // Search bar
