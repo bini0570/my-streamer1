@@ -3,7 +3,6 @@ package com.example.player
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.media.AudioManager
-import android.view.LayoutInflater
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
@@ -93,14 +92,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
-import androidx.media3.ui.PlayerView
 import com.example.R
 import com.example.data.epg.EpgIndex
 import com.example.data.local.entities.ChannelEntity
@@ -235,10 +232,9 @@ fun ChannelStreamPlayerScreen(
             }
             onChannelSelected(ch.id)
             playerManager.playChannel(ch, preferences.dataSaverEnabled)
-            playerManager.exoPlayer.volume = if (preferences.soundEnabled) 1f else 0f
+            playerManager.setVolume(if (preferences.soundEnabled) 1f else 0f)
         } else {
-            playerManager.exoPlayer.stop()
-            playerManager.exoPlayer.clearMediaItems()
+            playerManager.stopPlayback()
         }
         controlsVisible = true
         interactionTick++
@@ -442,16 +438,10 @@ fun ChannelStreamPlayerScreen(
                         }
                     )
             ) {
-                AndroidView(
-                    factory = { ctx ->
-                        (LayoutInflater.from(ctx).inflate(R.layout.view_texture_player, null) as PlayerView).apply {
-                            player = playerManager.exoPlayer
-                            useController = false
-                            this.resizeMode = resizeMode
-                            setShutterBackgroundColor(android.graphics.Color.BLACK)
-                        }
-                    },
-                    update = { view -> view.resizeMode = resizeMode },
+                DualEngineVideoSurface(
+                    playerManager = playerManager,
+                    resizeMode = resizeMode,
+                    aspectRatioMode = aspectRatioMode,
                     modifier = Modifier.fillMaxSize()
                 )
 

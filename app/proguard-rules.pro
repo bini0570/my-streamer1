@@ -21,6 +21,10 @@
 -keep class androidx.media3.** { *; }
 -dontwarn androidx.media3.**
 
+# LibVLC
+-keep class org.videolan.libvlc.** { *; }
+-dontwarn org.videolan.libvlc.**
+
 # OkHttp & Coroutines
 -dontwarn okhttp3.**
 -dontwarn okio.**

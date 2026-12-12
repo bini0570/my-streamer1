@@ -94,7 +94,8 @@ data class AudioTrackOption(
     val bitrate: Int = -1,
     val isAuto: Boolean = false,
     val trackGroup: TrackGroup? = null,
-    val trackIndex: Int = -1
+    val trackIndex: Int = -1,
+    val vlcTrackId: Int? = null
 )
 
 @OptIn(UnstableApi::class)

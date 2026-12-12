@@ -684,4 +684,36 @@ class SportSkyEnhancementsUnitTest {
         )
         assertEquals(nowMs + 90_000L, liveNextMs)
     }
+
+    @Test
+    fun playerManager_routesRawIptvToLibVlcDetectsWebPagesAndParsesForceUserAgent() {
+        // Raw MPEG-TS / extensionless IPTV / RTMP should start on LibVLC upfront
+        assertTrue(PlayerManager.shouldPreferLibVlcInitially("http://host:8000/play/abc123/mpegts"))
+        assertTrue(PlayerManager.shouldPreferLibVlcInitially("http://tv.example.com:2095/play/42"))
+        assertTrue(PlayerManager.shouldPreferLibVlcInitially("https://edge.example.com/live/ch1.ts"))
+        assertTrue(PlayerManager.shouldPreferLibVlcInitially("https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&forceUserAgent=rainet/4.0.5"))
+        assertTrue(PlayerManager.shouldPreferLibVlcInitially("rtmp://stream.example.com/live/feed"))
+
+        // HLS / DASH / RTSP stay on ExoPlayer initially
+        assertFalse(PlayerManager.shouldPreferLibVlcInitially("https://cdn.example.com/live/feed.m3u8"))
+        assertFalse(PlayerManager.shouldPreferLibVlcInitially("https://cdn.example.com/live/feed.mpd"))
+        assertFalse(PlayerManager.shouldPreferLibVlcInitially("rtsp://cam.example.com:554/stream"))
+
+        // Web page links (e.g. YouTube/Twitch/Dailymotion) fail cleanly instead of stalling 12s
+        assertTrue(PlayerManager.isExternalWebPageUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ"))
+        assertTrue(PlayerManager.isExternalWebPageUrl("https://youtu.be/abc123"))
+        assertTrue(PlayerManager.isExternalWebPageUrl("https://www.twitch.tv/esl"))
+        assertFalse(PlayerManager.isExternalWebPageUrl("https://cdn.example.com/live/feed.m3u8"))
+        assertFalse(PlayerManager.shouldPreferLibVlcInitially("https://www.youtube.com/watch?v=dQw4w9WgXcQ"))
+
+        // Query-string forceUserAgent= override propagates into Default header profile
+        val relinkerUrl = "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&forceUserAgent=rainet/4.0.5"
+        assertEquals("rainet/4.0.5", PlayerManager.extractQueryUserAgent(relinkerUrl))
+        val (ua, _) = PlayerManager.buildStreamRequestHeaders(
+            streamUrl = relinkerUrl,
+            customHeaders = emptyMap(),
+            profile = StreamHeaderProfile.DEFAULT
+        )
+        assertEquals("rainet/4.0.5", ua)
+    }
 }
