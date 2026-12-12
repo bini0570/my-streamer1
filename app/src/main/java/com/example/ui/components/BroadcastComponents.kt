@@ -113,6 +113,8 @@ import com.example.ui.theme.BroadcastOnAccent
 import com.example.ui.theme.BroadcastAmber
 import com.example.ui.theme.BroadcastBrightEmerald
 import com.example.ui.theme.BroadcastCoral
+import com.example.ui.theme.BroadcastCyan
+import com.example.ui.theme.BroadcastCyanText
 import com.example.ui.theme.BroadcastDeepEmerald
 import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
@@ -120,6 +122,7 @@ import com.example.ui.theme.BroadcastErrorTint
 import com.example.ui.theme.BroadcastGlassTop
 import com.example.ui.theme.BroadcastHairline
 import com.example.ui.theme.BroadcastHighlight
+import com.example.ui.theme.BroadcastNavBar
 import com.example.ui.theme.BroadcastSurface
 import com.example.ui.theme.BroadcastTextPrimary
 import com.example.ui.theme.BroadcastTextSecondary
@@ -129,6 +132,8 @@ import com.example.ui.theme.LocalBroadcastPalette
 import com.example.ui.theme.OdometerScoreText
 import com.example.ui.theme.PremiumGlassCard
 import com.example.ui.theme.RussoOneFamily
+import com.example.ui.theme.UpdateSuccessGreen
+import com.example.ui.theme.glassSpecularBorder
 import kotlinx.coroutines.delay
 import java.time.ZoneId
 
@@ -564,14 +569,17 @@ fun LazyListScope.fotMobLeagueItems(
         Surface(
             color = BroadcastGlassTop,
             shape = if (showExpandedRows) {
-                RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
+                RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
             } else {
-                RoundedCornerShape(16.dp)
+                RoundedCornerShape(18.dp)
             },
-            border = BorderStroke(0.6.dp, BroadcastHairline.copy(alpha = 0.7f)),
+            border = glassSpecularBorder(
+                accentColor = if (liveInLeague > 0) BroadcastCoral else if (isPinned) BroadcastCyan else null,
+                width = 0.8.dp
+            ),
             modifier = itemModifier
                 .fillMaxWidth()
-                .padding(bottom = if (showExpandedRows) 0.dp else 10.dp)
+                .padding(bottom = if (showExpandedRows) 0.dp else 12.dp)
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 FotMobLeagueHeader(
@@ -587,7 +595,7 @@ fun LazyListScope.fotMobLeagueItems(
                 )
                 if (showExpandedRows) {
                     HorizontalDivider(
-                        color = BroadcastHairline.copy(alpha = 0.7f),
+                        color = BroadcastHairline.copy(alpha = 0.75f),
                         thickness = 0.5.dp
                     )
                 }
@@ -605,20 +613,21 @@ fun LazyListScope.fotMobLeagueItems(
             Surface(
                 color = BroadcastSurface,
                 shape = if (isLast) {
-                    RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
+                    RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp)
                 } else {
                     RectangleShape
                 },
+                border = BorderStroke(0.55.dp, BroadcastHairline.copy(alpha = 0.48f)),
                 modifier = itemModifier
                     .fillMaxWidth()
-                    .padding(bottom = if (isLast) 10.dp else 0.dp)
+                    .padding(bottom = if (isLast) 12.dp else 0.dp)
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     if (index > 0) {
                         HorizontalDivider(
                             color = BroadcastHairline.copy(alpha = 0.55f),
                             thickness = 0.5.dp,
-                            modifier = Modifier.padding(horizontal = 12.dp)
+                            modifier = Modifier.padding(horizontal = 14.dp)
                         )
                     }
                     FotMobTeamSportRow(
@@ -659,29 +668,53 @@ private fun FotMobLeagueHeader(
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onToggleCollapse)
-            .padding(start = 12.dp, end = 6.dp, top = 7.dp, bottom = 7.dp),
+            .padding(start = 12.dp, end = 6.dp, top = 9.dp, bottom = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(9.dp)
     ) {
         Box(
             modifier = Modifier
-                .size(26.dp)
-                .clip(CircleShape)
-                .background(if (liveInLeague > 0 || isPinned) BroadcastDeepEmerald else BroadcastElevated),
+                .width(3.dp)
+                .height(18.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(
+                    when {
+                        liveInLeague > 0 -> BroadcastCoral
+                        isPinned -> BroadcastCyan
+                        else -> BroadcastEmerald
+                    }
+                )
+        )
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .clip(RoundedCornerShape(9.dp))
+                .background(if (liveInLeague > 0 || isPinned) BroadcastDeepEmerald else BroadcastElevated)
+                .border(
+                    0.75.dp,
+                    if (liveInLeague > 0) BroadcastCoral.copy(alpha = 0.4f)
+                    else if (isPinned) BroadcastCyan.copy(alpha = 0.45f)
+                    else BroadcastHairline,
+                    RoundedCornerShape(9.dp)
+                ),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = sportIcon(sportType),
                 contentDescription = null,
-                tint = if (liveInLeague > 0 || isPinned) BroadcastEmerald else BroadcastTextSecondary,
-                modifier = Modifier.size(14.dp)
+                tint = when {
+                    liveInLeague > 0 -> BroadcastCoral
+                    isPinned -> BroadcastCyan
+                    else -> BroadcastBrightEmerald
+                },
+                modifier = Modifier.size(15.dp)
             )
         }
         Text(
             text = competitionName,
             style = MaterialTheme.typography.titleSmall.copy(
                 fontSize = 13.5.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.ExtraBold,
                 letterSpacing = (-0.1).sp,
                 color = BroadcastTextPrimary
             ),
@@ -694,33 +727,41 @@ private fun FotMobLeagueHeader(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(BroadcastCoral.copy(alpha = 0.14f))
-                    .padding(horizontal = 7.dp, vertical = 2.5.dp)
+                    .clip(CircleShape)
+                    .background(BroadcastCoral.copy(alpha = 0.16f))
+                    .border(0.75.dp, BroadcastCoral.copy(alpha = 0.45f), CircleShape)
+                    .padding(horizontal = 8.dp, vertical = 3.dp)
             ) {
                 PulsingLiveDot(size = 5.dp, color = BroadcastCoral)
                 Text(
                     text = "$liveInLeague LIVE",
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = 9.5.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.ExtraBold,
                         fontFeatureSettings = "tnum",
-                        letterSpacing = 0.4.sp,
+                        letterSpacing = 0.5.sp,
                         color = BroadcastCoral
                     ),
                     maxLines = 1
                 )
             }
         } else {
-            Text(
-                text = "$eventCount",
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    fontFeatureSettings = "tnum",
-                    color = BroadcastTextTertiary
+            Surface(
+                color = BroadcastElevated,
+                shape = CircleShape,
+                border = BorderStroke(0.6.dp, BroadcastHairline)
+            ) {
+                Text(
+                    text = "$eventCount",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontSize = 10.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFeatureSettings = "tnum",
+                        color = BroadcastTextSecondary
+                    ),
+                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
                 )
-            )
+            }
         }
         if (onTogglePin != null) {
             IconButton(
@@ -732,7 +773,7 @@ private fun FotMobLeagueHeader(
                 Icon(
                     imageVector = if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
                     contentDescription = if (isPinned) "Unpin $competitionName" else "Pin $competitionName",
-                    tint = if (isPinned) BroadcastEmerald else BroadcastTextTertiary,
+                    tint = if (isPinned) BroadcastCyan else BroadcastTextTertiary,
                     modifier = Modifier.size(15.dp)
                 )
             }
@@ -880,19 +921,19 @@ fun FotMobTeamSportRow(
     ) {
         val statusBarColor = when {
             isLive -> BroadcastCoral
-            hasUpcomingWatchTv -> BroadcastEmerald.copy(alpha = 0.75f)
-            else -> Color.Transparent
+            hasUpcomingWatchTv -> BroadcastCyan
+            else -> BroadcastHairline.copy(alpha = 0.4f)
         }
         Box(
             modifier = Modifier
-                .width(2.5.dp)
-                .height(28.dp)
-                .clip(RoundedCornerShape(2.dp))
+                .width(3.dp)
+                .height(30.dp)
+                .clip(RoundedCornerShape(3.dp))
                 .background(statusBarColor)
         )
         Spacer(modifier = Modifier.width(6.dp))
         if (home != null && away != null) {
-            // Home team name (right-aligned) — identical typography across finished, live, and upcoming
+            // Home team name (right-aligned)
             Row(
                 modifier = Modifier
                     .weight(1f)
@@ -917,7 +958,7 @@ fun FotMobTeamSportRow(
                     text = home.shortName.ifBlank { home.name },
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = BroadcastTextPrimary
                     ),
                     textAlign = TextAlign.End,
@@ -927,24 +968,32 @@ fun FotMobTeamSportRow(
                 )
             }
 
-            TeamCrestImage(
-                logoUrl = home.logoUrl,
-                fallbackName = home.shortName,
-                size = 24.dp
-            )
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(BroadcastElevated),
+                contentAlignment = Alignment.Center
+            ) {
+                TeamCrestImage(
+                    logoUrl = home.logoUrl,
+                    fallbackName = home.shortName,
+                    size = 21.dp
+                )
+            }
 
-            // Center: Uniform 2-line score/time + status stack across live, finished, and upcoming
+            // Center Digital Scorebug Capsule
             val centerPrimaryStyle = MaterialTheme.typography.titleSmall.copy(
-                fontSize = 15.sp,
-                lineHeight = 19.sp,
-                fontWeight = FontWeight.Bold,
+                fontSize = 14.5.sp,
+                lineHeight = 18.sp,
+                fontWeight = FontWeight.ExtraBold,
                 fontFeatureSettings = "tnum",
                 color = if (isStaleLive) BroadcastAmber else BroadcastTextPrimary
             )
             Column(
                 modifier = Modifier
-                    .width(68.dp)
-                    .padding(horizontal = 3.dp),
+                    .width(74.dp)
+                    .padding(horizontal = 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
@@ -969,30 +1018,39 @@ fun FotMobTeamSportRow(
                             previousTotalGoals = currentTotal
                         }
                         val isGoalFlashActive = goalFlashAlpha.value > 0.05f
-                        val goalFlashColor = BroadcastEmerald
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier
-                                .drawBehind {
-                                    val a = goalFlashAlpha.value
-                                    if (a > 0.01f) {
-                                        drawRoundRect(
-                                            color = goalFlashColor.copy(alpha = 0.28f * a),
-                                            cornerRadius = CornerRadius(8.dp.toPx(), 8.dp.toPx())
-                                        )
-                                    }
-                                }
-                                .padding(horizontal = 5.dp, vertical = 1.dp)
-                        ) {
-                            OdometerScoreText(
-                                score = "${home.score} : ${away.score}",
-                                style = centerPrimaryStyle
+                        val goalFlashColor = UpdateSuccessGreen
+                        Surface(
+                            color = BroadcastNavBar,
+                            shape = RoundedCornerShape(10.dp),
+                            border = BorderStroke(
+                                0.85.dp,
+                                if (isGoalFlashActive) goalFlashColor else BroadcastCoral.copy(alpha = 0.65f)
                             )
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier
+                                    .drawBehind {
+                                        val a = goalFlashAlpha.value
+                                        if (a > 0.01f) {
+                                            drawRoundRect(
+                                                color = goalFlashColor.copy(alpha = 0.30f * a),
+                                                cornerRadius = CornerRadius(10.dp.toPx(), 10.dp.toPx())
+                                            )
+                                        }
+                                    }
+                                    .padding(horizontal = 8.dp, vertical = 2.dp)
+                            ) {
+                                OdometerScoreText(
+                                    score = "${home.score} : ${away.score}",
+                                    style = centerPrimaryStyle
+                                )
+                            }
                         }
                         when {
                             isGoalFlashActive -> {
                                 Surface(
-                                    color = BroadcastEmerald,
+                                    color = UpdateSuccessGreen,
                                     shape = RoundedCornerShape(6.dp)
                                 ) {
                                     Text(
@@ -1001,7 +1059,7 @@ fun FotMobTeamSportRow(
                                             fontSize = 9.sp,
                                             lineHeight = 11.sp,
                                             fontWeight = FontWeight.ExtraBold,
-                                            color = BroadcastOnAccent
+                                            color = BroadcastNavBar
                                         ),
                                         maxLines = 1,
                                         softWrap = false,
@@ -1020,7 +1078,7 @@ fun FotMobTeamSportRow(
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontSize = 10.sp,
                                             lineHeight = 12.sp,
-                                            fontWeight = FontWeight.Bold,
+                                            fontWeight = FontWeight.ExtraBold,
                                             fontFeatureSettings = "tnum",
                                             color = BroadcastCoral
                                         ),
@@ -1032,9 +1090,9 @@ fun FotMobTeamSportRow(
                         }
                     } else {
                         Surface(
-                            color = BroadcastElevated,
-                            shape = RoundedCornerShape(8.dp),
-                            border = BorderStroke(0.6.dp, BroadcastHairline),
+                            color = BroadcastNavBar,
+                            shape = RoundedCornerShape(9.dp),
+                            border = BorderStroke(0.75.dp, BroadcastHairline),
                             modifier = Modifier.padding(horizontal = 2.dp)
                         ) {
                             Text(
@@ -1043,7 +1101,7 @@ fun FotMobTeamSportRow(
                                 textAlign = TextAlign.Center,
                                 maxLines = 1,
                                 softWrap = false,
-                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                             )
                         }
                     }
@@ -1054,9 +1112,9 @@ fun FotMobTeamSportRow(
                             Text(
                                 text = ftBadge,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 10.sp,
+                                    fontSize = 9.5.sp,
                                     lineHeight = 12.sp,
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Bold,
                                     fontFeatureSettings = "tnum",
                                     color = BroadcastTextTertiary
                                 ),
@@ -1073,36 +1131,55 @@ fun FotMobTeamSportRow(
                         }
                     }
                 } else {
-                    Text(
-                        text = kickoffClock,
-                        style = centerPrimaryStyle,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        softWrap = false
-                    )
-                    Text(
-                        text = compactDate,
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 10.sp,
-                            lineHeight = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            fontFeatureSettings = "tnum",
-                            color = BroadcastTextTertiary
-                        ),
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        softWrap = false
-                    )
+                    Surface(
+                        color = BroadcastElevated.copy(alpha = 0.72f),
+                        shape = RoundedCornerShape(9.dp),
+                        border = BorderStroke(0.65.dp, BroadcastHairline.copy(alpha = 0.8f))
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                        ) {
+                            Text(
+                                text = kickoffClock,
+                                style = centerPrimaryStyle.copy(fontSize = 13.sp, lineHeight = 15.sp),
+                                textAlign = TextAlign.Center,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                            Text(
+                                text = compactDate,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 9.sp,
+                                    lineHeight = 11.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontFeatureSettings = "tnum",
+                                    color = BroadcastTextTertiary
+                                ),
+                                textAlign = TextAlign.Center,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
+                    }
                 }
             }
 
-            TeamCrestImage(
-                logoUrl = away.logoUrl,
-                fallbackName = away.shortName,
-                size = 24.dp
-            )
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(BroadcastElevated),
+                contentAlignment = Alignment.Center
+            ) {
+                TeamCrestImage(
+                    logoUrl = away.logoUrl,
+                    fallbackName = away.shortName,
+                    size = 21.dp
+                )
+            }
 
-            // Away team name (left-aligned) — identical typography across finished, live, and upcoming
+            // Away team name (left-aligned)
             Row(
                 modifier = Modifier
                     .weight(1f)
@@ -1114,7 +1191,7 @@ fun FotMobTeamSportRow(
                     text = away.shortName.ifBlank { away.name },
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = BroadcastTextPrimary
                     ),
                     textAlign = TextAlign.Start,
@@ -1236,20 +1313,30 @@ private fun WatchActionPill(
     if (isLive) {
         Surface(
             onClick = onClick,
-            color = BroadcastEmerald,
-            shape = RoundedCornerShape(9.dp),
+            color = Color.Transparent,
+            shape = CircleShape,
+            border = BorderStroke(0.75.dp, BroadcastCyan.copy(alpha = 0.65f)),
             modifier = Modifier
                 .width(56.dp)
                 .height(28.dp)
                 .testTag(testTag)
         ) {
-            Box(contentAlignment = Alignment.Center) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(BroadcastEmerald, BroadcastCyan.copy(alpha = 0.9f))
+                        )
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 11.sp,
+                        fontSize = 10.5.sp,
                         lineHeight = 14.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.ExtraBold,
                         color = BroadcastOnAccent
                     ),
                     maxLines = 1,
@@ -1260,7 +1347,7 @@ private fun WatchActionPill(
     } else {
         Surface(
             color = BroadcastElevated,
-            shape = RoundedCornerShape(9.dp),
+            shape = CircleShape,
             border = BorderStroke(0.75.dp, BroadcastHairline),
             modifier = Modifier
                 .width(56.dp)
@@ -1275,7 +1362,7 @@ private fun WatchActionPill(
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 11.sp,
+                        fontSize = 10.5.sp,
                         lineHeight = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = BroadcastTextTertiary

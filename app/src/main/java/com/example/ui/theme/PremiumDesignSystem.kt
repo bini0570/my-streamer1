@@ -11,13 +11,20 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,18 +40,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.background
+import androidx.compose.ui.unit.sp
 
 /**
- * Atmospheric Mossy Hollow backdrop with subtle olive top luminance
- * and gentle lower-right sage depth wash.
+ * Abyssal Broadcast Studio backdrop with top-stage cobalt atmosphere fade
+ * blending into an OLED-grade deep obsidian floor.
  */
 fun Modifier.arenaBackdrop(): Modifier = composed {
-    val base = LocalBroadcastPalette.current.obsidian
+    val palette = LocalBroadcastPalette.current
+    val base = palette.obsidian
+    val topGlow = palette.bannerTop
     this.drawBehind {
         drawRect(color = base)
+        drawRect(
+            brush = Brush.verticalGradient(
+                colors = listOf(
+                    topGlow.copy(alpha = 0.85f),
+                    base
+                ),
+                startY = 0f,
+                endY = size.height * 0.36f
+            )
+        )
     }
 }
 
@@ -108,7 +128,7 @@ fun glassHeaderBrush(
 @Composable
 fun PremiumGlassCard(
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(20.dp),
+    shape: Shape = RoundedCornerShape(22.dp),
     accentColor: Color? = null,
     borderWidth: Dp = 0.85.dp,
     tonalElevation: Dp = 0.dp,
@@ -130,6 +150,58 @@ fun PremiumGlassCard(
                 .background(glassSurfaceBrush(accentTint = accentTint(accentColor))),
             content = content
         )
+    }
+}
+
+/**
+ * Editorial tracked uppercase studio tag strip for clean section visual hierarchy.
+ */
+@Composable
+fun StudioSectionHeader(
+    title: String,
+    badge: String? = null,
+    accentColor: Color = BroadcastCyan,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Box(
+            modifier = Modifier
+                .width(3.dp)
+                .height(14.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(accentColor)
+        )
+        Text(
+            text = title.uppercase(),
+            style = MaterialTheme.typography.labelSmall.copy(
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = 1.1.sp,
+                color = BroadcastTextSecondary
+            ),
+            maxLines = 1,
+            modifier = Modifier.weight(1f)
+        )
+        if (!badge.isNullOrBlank()) {
+            Surface(
+                color = BroadcastDeepEmerald,
+                shape = RoundedCornerShape(99.dp),
+                border = BorderStroke(0.75.dp, accentColor.copy(alpha = 0.35f))
+            ) {
+                Text(
+                    text = badge,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        fontFeatureSettings = "tnum",
+                        color = accentColor
+                    ),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                )
+            }
+        }
     }
 }
 

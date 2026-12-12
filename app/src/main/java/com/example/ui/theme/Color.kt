@@ -31,37 +31,37 @@ val LightBroadcastSpecularTop = Color(0xCCFFFFFF)
 val LightBroadcastSpecularBottom = Color(0x182563EB)
 val LightBroadcastAwayAccent = Color(0xFF0EA5E9)
 
-// Midnight Broadcast Dark Blue Palette — Deep Navy Floor × Slate Navy Card × Electric Blue Accent
-val DarkBroadcastObsidian = Color(0xFF080D1A)         // Deep Midnight Navy Canvas
-val DarkBroadcastNavBar = Color(0xFF0B1221)           // Deep Navy Navigation Dock
-val DarkBroadcastSurface = Color(0xFF111A2E)          // Rich Slate Navy Card Surface
-val DarkBroadcastElevated = Color(0xFF17223B)         // Recessed Navy Pill Track / Scoreboard Box
-val DarkBroadcastHighlight = Color(0xFF1E2D4D)        // Lifted Navy Highlight
-val DarkBroadcastHairline = Color(0xFF213152)         // Subtle Cool Navy Hairline
-val DarkBroadcastEmerald = Color(0xFF3B82F6)          // Primary Accent: Electric Broadcast Blue
-val DarkBroadcastBrightEmerald = Color(0xFF60A5FA)    // Luminous Sky-Blue Ink on Dark Cards
-val DarkBroadcastDeepEmerald = Color(0xFF17284A)      // Deep Cobalt Accent Container
-val DarkBroadcastOnAccent = Color(0xFFFFFFFF)         // Crisp White Ink on Solid Electric Blue
-val DarkBroadcastCyan = Color(0xFF38BDF8)             // Secondary Accent: Electric Sky Cyan
-val DarkBroadcastCyanText = Color(0xFF7DD3FC)         // High-Contrast Sky Ink on Dark Cards
-val DarkBroadcastCyanContainer = Color(0xFF122845)    // Deep Sky Container
-val DarkBroadcastAmber = Color(0xFFF59E0B)            // Warm Ochre Gold (Stars / Yellow Cards)
-val DarkBroadcastCoral = Color(0xFFEF4444)            // Red strictly for LIVE indicators & Red Cards
-val DarkBroadcastTextPrimary = Color(0xFFF8FAFC)      // High-Contrast Broadcast White
-val DarkBroadcastTextSecondary = Color(0xFF94A3B8)    // Cool Slate Secondary Ink
-val DarkBroadcastTextTertiary = Color(0xFF64748B)     // Muted Steel Tertiary Ink
-val DarkBroadcastBannerTop = Color(0xFF0C1426)        // Deep Navy Header Surface
-val DarkBroadcastGlassTop = Color(0xFF152038)         // Subtle Top Card Sheen on #111A2E
-val DarkBroadcastSpecularTop = Color(0x2E60A5FA)      // Crisp Sky-Blue Rim
-val DarkBroadcastSpecularBottom = Color(0x28040812)   // Deep Navy Shadow Rim
-val DarkBroadcastAwayAccent = Color(0xFF38BDF8)       // Sky Cyan Secondary Stat Bar
+// Apex Broadcast Studio Dark Blue & Abyssal Obsidian Palette
+val DarkBroadcastObsidian = Color(0xFF03060F)         // Abyssal Obsidian-Navy Canvas
+val DarkBroadcastNavBar = Color(0xFF080E1E)           // Translucent Studio Navigation Dock
+val DarkBroadcastSurface = Color(0xFF0C1426)          // Deep Studio Panel Surface
+val DarkBroadcastElevated = Color(0xFF131F3A)         // Recessed Telemetry Deck / Scoreboard Box
+val DarkBroadcastHighlight = Color(0xFF1B2B4F)        // Active Lifted Slate Navy
+val DarkBroadcastHairline = Color(0xFF223660)         // Crisp Studio Glass Edge
+val DarkBroadcastEmerald = Color(0xFF2979FF)          // Primary Brand Accent: Electric Broadcast Blue
+val DarkBroadcastBrightEmerald = Color(0xFF66B2FF)    // High-Contrast Luminous Azure Ink
+val DarkBroadcastDeepEmerald = Color(0xFF102447)      // Deep Cobalt Container
+val DarkBroadcastOnAccent = Color(0xFFFFFFFF)         // Pure Broadcast White on Accent
+val DarkBroadcastCyan = Color(0xFF00E5FF)             // Secondary Accent: Broadcast Neon Cyan
+val DarkBroadcastCyanText = Color(0xFF7AEFFF)         // Readable Electric Sky Text
+val DarkBroadcastCyanContainer = Color(0xFF0A2438)    // Deep Telemetry Cyan Container
+val DarkBroadcastAmber = Color(0xFFFFB800)            // Championship Gold (Stars / Awards)
+val DarkBroadcastCoral = Color(0xFFFF2E54)            // Broadcast Signal Crimson (LIVE / Red Cards)
+val DarkBroadcastTextPrimary = Color(0xFFF8FAFC)      // Crisp Broadcast White
+val DarkBroadcastTextSecondary = Color(0xFF9FB0CE)    // Cool Studio Silver-Slate
+val DarkBroadcastTextTertiary = Color(0xFF64799E)     // Muted Steel Ink
+val DarkBroadcastBannerTop = Color(0xFF070D1D)        // Deep Studio Control Header
+val DarkBroadcastGlassTop = Color(0xFF111C34)         // Specular Top Sheen on Studio Cards
+val DarkBroadcastSpecularTop = Color(0x3800E5FF)      // Neon Cyan Specular Top Edge
+val DarkBroadcastSpecularBottom = Color(0x3302050D)   // Deep Floor Shadow Edge
+val DarkBroadcastAwayAccent = Color(0xFF00E5FF)       // Away Stat Telemetry Bar
 
-// Midnight Broadcast Header & Hero Stage Colors
-val HeroPlumStart = Color(0xFF0D1730)
-val HeroPlumEnd = Color(0xFF142447)
-val HeroPlumDeep = Color(0xFF080D1A)
+// Hero & Studio Stage Gradients
+val HeroPlumStart = Color(0xFF0A142D)
+val HeroPlumEnd = Color(0xFF132652)
+val HeroPlumDeep = Color(0xFF03060F)
 val StatBarTrackLight = Color(0xFFE2E8F0)
-val StatBarTrackDark = Color(0xFF1A2540)
+val StatBarTrackDark = Color(0xFF14203B)
 
 @Immutable
 data class BroadcastColorPalette(
@@ -232,9 +232,9 @@ val BroadcastErrorTint: Color
 val StatBarTrack: Color
     @Composable @ReadOnlyComposable get() = if (LocalBroadcastPalette.current.isDark) StatBarTrackDark else StatBarTrackLight
 
-val FootballRedCard = Color(0xFFEF4444)
-val ZoneChampionsLeague = Color(0xFF3B82F6)
-val ZoneEuropaLeague = Color(0xFF38BDF8)
-val ZoneConferenceLeague = Color(0xFFF59E0B)
-val ZoneRelegation = Color(0xFFEF4444)
-val UpdateSuccessGreen = Color(0xFF22C55E)
+val FootballRedCard = Color(0xFFFF2E54)
+val ZoneChampionsLeague = Color(0xFF2979FF)
+val ZoneEuropaLeague = Color(0xFF00E5FF)
+val ZoneConferenceLeague = Color(0xFFFFB800)
+val ZoneRelegation = Color(0xFFFF2E54)
+val UpdateSuccessGreen = Color(0xFF00E5A3)

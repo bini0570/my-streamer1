@@ -59,6 +59,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -76,9 +77,13 @@ import com.example.ui.components.PulsingLiveDot
 import com.example.ui.theme.BroadcastAmber
 import com.example.ui.theme.BroadcastBrightEmerald
 import com.example.ui.theme.BroadcastCoral
+import com.example.ui.theme.BroadcastCyan
+import com.example.ui.theme.BroadcastCyanText
 import com.example.ui.theme.BroadcastDeepEmerald
+import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
 import com.example.ui.theme.BroadcastHairline
+import com.example.ui.theme.BroadcastNavBar
 import com.example.ui.theme.BroadcastOnAccent
 import com.example.ui.theme.BroadcastSurface
 import com.example.ui.theme.BroadcastTextPrimary
@@ -86,6 +91,8 @@ import com.example.ui.theme.BroadcastTextSecondary
 import com.example.ui.theme.BroadcastTextTertiary
 import com.example.ui.theme.LocalBroadcastPalette
 import com.example.ui.theme.PremiumGlassCard
+import com.example.ui.theme.StudioSectionHeader
+import com.example.ui.theme.glassSpecularBorder
 import kotlinx.coroutines.delay
 import java.util.Locale
 
@@ -258,15 +265,15 @@ fun LeaguesScreen(
                 }
             } else null,
             singleLine = true,
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = BroadcastSurface,
                 unfocusedContainerColor = BroadcastSurface,
-                focusedBorderColor = BroadcastEmerald,
+                focusedBorderColor = BroadcastCyan,
                 unfocusedBorderColor = BroadcastHairline,
                 focusedTextColor = BroadcastTextPrimary,
                 unfocusedTextColor = BroadcastTextPrimary,
-                cursorColor = BroadcastBrightEmerald
+                cursorColor = BroadcastCyan
             ),
             modifier = Modifier
                 .widthIn(max = 680.dp)
@@ -568,14 +575,12 @@ private fun LeaguesDayFilterBar(
     onSelectFilter: (LeaguesDayFilter) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalBroadcastPalette.current
     val filters = LeaguesDayFilter.entries
 
     Surface(
-        color = BroadcastSurface,
-        shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(0.75.dp, BroadcastHairline),
-        shadowElevation = if (palette.isDark) 0.dp else 1.5.dp,
+        color = BroadcastNavBar,
+        shape = CircleShape,
+        border = glassSpecularBorder(width = 0.85.dp),
         modifier = modifier
             .height(44.dp)
             .testTag("leagues_day_filter_bar")
@@ -600,8 +605,12 @@ private fun LeaguesDayFilterBar(
                     .offset(x = indicatorOffset)
                     .width(segmentWidth)
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(BroadcastEmerald)
+                    .clip(CircleShape)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(BroadcastEmerald, BroadcastCyan.copy(alpha = 0.88f))
+                        )
+                    )
             )
 
             Row(
@@ -624,7 +633,7 @@ private fun LeaguesDayFilterBar(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(CircleShape)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
@@ -638,7 +647,7 @@ private fun LeaguesDayFilterBar(
                             text = stringResource(filter.labelRes),
                             style = MaterialTheme.typography.labelLarge.copy(
                                 fontSize = 12.5.sp,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold,
                                 color = textColor
                             ),
                             maxLines = 1
@@ -649,16 +658,19 @@ private fun LeaguesDayFilterBar(
                                 text = "$count",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.ExtraBold,
                                     fontFeatureSettings = "tnum",
-                                    color = if (selected) BroadcastOnAccent.copy(alpha = 0.85f) else BroadcastTextTertiary
+                                    color = if (selected) BroadcastOnAccent.copy(alpha = 0.88f) else BroadcastTextTertiary
                                 ),
                                 maxLines = 1
                             )
                         }
                         if (filter == LeaguesDayFilter.TODAY && todayHasLive) {
                             Spacer(modifier = Modifier.width(4.dp))
-                            PulsingLiveDot(size = 5.5.dp, color = BroadcastCoral)
+                            PulsingLiveDot(
+                                size = 5.5.dp,
+                                color = if (selected) BroadcastOnAccent else BroadcastCoral
+                            )
                         }
                     }
                 }
@@ -680,16 +692,24 @@ private fun LeagueDirectoryRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(start = 14.dp, end = 6.dp, top = 11.dp, bottom = 11.dp)
+            .padding(start = 12.dp, end = 6.dp, top = 11.dp, bottom = 11.dp)
             .testTag("league_row_${item.slug}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        LeagueLogoBadge(
-            logoUrl = item.logoUrl,
-            leagueName = item.name,
-            size = 42.dp
-        )
+        Box(
+            modifier = Modifier
+                .size(46.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(BroadcastElevated),
+            contentAlignment = Alignment.Center
+        ) {
+            LeagueLogoBadge(
+                logoUrl = item.logoUrl,
+                leagueName = item.name,
+                size = 36.dp
+            )
+        }
 
         Column(
             modifier = Modifier.weight(1f),
@@ -698,7 +718,7 @@ private fun LeagueDirectoryRow(
             Text(
                 text = item.name,
                 style = MaterialTheme.typography.bodyLarge.copy(
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     color = BroadcastTextPrimary
                 ),
                 maxLines = 1,
@@ -718,17 +738,18 @@ private fun LeagueDirectoryRow(
                     modifier = Modifier.weight(1f, fill = false)
                 )
                 Surface(
-                    color = BroadcastDeepEmerald.copy(alpha = 0.85f),
-                    shape = RoundedCornerShape(6.dp)
+                    color = BroadcastDeepEmerald,
+                    shape = CircleShape,
+                    border = BorderStroke(0.6.dp, BroadcastCyan.copy(alpha = 0.35f))
                 ) {
                     Text(
                         text = item.competitionTypeLabel,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = BroadcastBrightEmerald
+                            fontSize = 9.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = BroadcastCyanText
                         ),
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
                     )
                 }
             }

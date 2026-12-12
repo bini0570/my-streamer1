@@ -104,16 +104,21 @@ import com.example.ui.components.TeamCrestImage
 import com.example.ui.components.fotMobLeagueItems
 import com.example.ui.theme.BroadcastAmber
 import com.example.ui.theme.BroadcastCoral
+import com.example.ui.theme.BroadcastCyan
+import com.example.ui.theme.BroadcastCyanText
 import com.example.ui.theme.BroadcastDeepEmerald
 import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
 import com.example.ui.theme.BroadcastHairline
+import com.example.ui.theme.BroadcastNavBar
 import com.example.ui.theme.BroadcastOnAccent
 import com.example.ui.theme.BroadcastSurface
 import com.example.ui.theme.BroadcastTextPrimary
 import com.example.ui.theme.BroadcastTextSecondary
 import com.example.ui.theme.BroadcastTextTertiary
 import com.example.ui.theme.LocalBroadcastPalette
+import com.example.ui.theme.StudioSectionHeader
+import com.example.ui.theme.glassSpecularBorder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -302,116 +307,108 @@ fun LiveScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // ============================================================
-        // COMPACT SEARCH BAR + ON-TV QUICK FILTER
+        // UNIFIED STUDIO COMMAND DECK (SEARCH + ON-TV BROADCAST SWITCH)
         // ============================================================
-        Row(
+        Surface(
+            color = BroadcastSurface,
+            shape = RoundedCornerShape(18.dp),
+            border = glassSpecularBorder(
+                accentColor = if (searchQuery.isNotEmpty() || onTvOnly) BroadcastCyan else null,
+                width = 0.85.dp
+            ),
             modifier = Modifier
                 .widthIn(max = 680.dp)
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .height(46.dp)
         ) {
-            Surface(
-                color = BroadcastSurface,
-                shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(
-                    width = 0.75.dp,
-                    color = if (searchQuery.isNotEmpty()) BroadcastEmerald.copy(alpha = 0.7f) else BroadcastHairline
-                ),
+            Row(
                 modifier = Modifier
-                    .weight(1f)
-                    .height(42.dp)
+                    .fillMaxSize()
+                    .padding(start = 14.dp, end = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                Icon(
+                    imageVector = Icons.Filled.Search,
+                    contentDescription = stringResource(R.string.cd_search_matches),
+                    tint = if (searchQuery.isNotEmpty()) BroadcastCyan else BroadcastTextTertiary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Box(
+                    modifier = Modifier.weight(1f),
+                    contentAlignment = Alignment.CenterStart
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.Search,
-                        contentDescription = stringResource(R.string.cd_search_matches),
-                        tint = if (searchQuery.isNotEmpty()) BroadcastEmerald else BroadcastTextTertiary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Box(
-                        modifier = Modifier.weight(1f),
-                        contentAlignment = Alignment.CenterStart
-                    ) {
-                        if (searchQuery.isEmpty()) {
-                            Text(
-                                text = stringResource(R.string.live_search_hint),
-                                color = BroadcastTextTertiary,
-                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.5.sp),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                        BasicTextField(
-                            value = searchQuery,
-                            onValueChange = { searchQuery = it },
-                            singleLine = true,
-                            textStyle = MaterialTheme.typography.bodySmall.copy(
-                                fontSize = 13.5.sp,
-                                color = BroadcastTextPrimary
-                            ),
-                            cursorBrush = SolidColor(BroadcastEmerald),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("live_search_input")
+                    if (searchQuery.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.live_search_hint),
+                            color = BroadcastTextTertiary,
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.5.sp),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
-                    if (searchQuery.isNotEmpty()) {
-                        IconButton(
-                            onClick = { searchQuery = "" },
-                            modifier = Modifier
-                                .size(28.dp)
-                                .testTag("live_clear_search_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.Close,
-                                contentDescription = stringResource(R.string.cd_clear_search),
-                                tint = BroadcastTextSecondary,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
+                    BasicTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        singleLine = true,
+                        textStyle = MaterialTheme.typography.bodySmall.copy(
+                            fontSize = 13.5.sp,
+                            color = BroadcastTextPrimary
+                        ),
+                        cursorBrush = SolidColor(BroadcastCyan),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("live_search_input")
+                    )
+                }
+                if (searchQuery.isNotEmpty()) {
+                    IconButton(
+                        onClick = { searchQuery = "" },
+                        modifier = Modifier
+                            .size(28.dp)
+                            .testTag("live_clear_search_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Close,
+                            contentDescription = stringResource(R.string.cd_clear_search),
+                            tint = BroadcastTextSecondary,
+                            modifier = Modifier.size(16.dp)
+                        )
                     }
                 }
-            }
-
-            Surface(
-                onClick = { onTvOnly = !onTvOnly },
-                color = if (onTvOnly) BroadcastEmerald else BroadcastSurface,
-                shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(
-                    0.75.dp,
-                    if (onTvOnly) BroadcastEmerald else BroadcastHairline
-                ),
-                modifier = Modifier
-                    .height(42.dp)
-                    .testTag("live_on_tv_filter")
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    modifier = Modifier.padding(horizontal = 11.dp)
+                Surface(
+                    onClick = { onTvOnly = !onTvOnly },
+                    color = if (onTvOnly) BroadcastEmerald else BroadcastElevated,
+                    shape = CircleShape,
+                    border = BorderStroke(
+                        0.75.dp,
+                        if (onTvOnly) BroadcastCyan.copy(alpha = 0.7f) else BroadcastHairline
+                    ),
+                    modifier = Modifier
+                        .height(34.dp)
+                        .testTag("live_on_tv_filter")
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.LiveTv,
-                        contentDescription = null,
-                        tint = if (onTvOnly) BroadcastOnAccent else BroadcastCyan,
-                        modifier = Modifier.size(15.dp)
-                    )
-                    Text(
-                        text = "TV",
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            color = if (onTvOnly) BroadcastOnAccent else BroadcastTextPrimary
-                        ),
-                        maxLines = 1
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        modifier = Modifier.padding(horizontal = 11.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.LiveTv,
+                            contentDescription = null,
+                            tint = if (onTvOnly) BroadcastOnAccent else BroadcastCyan,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            text = "TV",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (onTvOnly) BroadcastOnAccent else BroadcastTextPrimary
+                            ),
+                            maxLines = 1
+                        )
+                    }
                 }
             }
         }
@@ -606,37 +603,33 @@ fun LiveScreen(
                     }
                 }
 
-                // Clean section title without "See All" button
+                // Editorial studio section header
                 item(key = "matches_header", contentType = "matches_header") {
                     Row(
                         modifier = cardModifier
                             .fillMaxWidth()
-                            .padding(horizontal = 2.dp, vertical = 4.dp),
+                            .padding(horizontal = 2.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(
-                            text = if (selectedLeagueChip == "All") {
+                        StudioSectionHeader(
+                            title = if (selectedLeagueChip == "All") {
                                 stringResource(R.string.live_title)
                             } else {
                                 selectedLeagueChip
                             },
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                fontSize = 16.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = BroadcastTextPrimary
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            badge = if (tabEvents.isNotEmpty()) "${tabEvents.size}" else null,
+                            accentColor = if (currentTab == LiveFeedTab.LIVE_NOW) BroadcastCoral else BroadcastCyan,
                             modifier = Modifier.weight(1f)
                         )
                         if (selectedLeagueChip != "All") {
+                            Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Clear filter",
+                                text = "Reset",
                                 style = MaterialTheme.typography.labelMedium.copy(
-                                    fontSize = 12.5.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = BroadcastEmerald
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = BroadcastCyanText
                                 ),
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(8.dp))
@@ -878,12 +871,10 @@ private fun StableDateSegmentedBar(
     onSelectTab: (LiveFeedTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalBroadcastPalette.current
     Surface(
-        color = BroadcastSurface,
-        shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(0.75.dp, BroadcastHairline),
-        shadowElevation = if (palette.isDark) 0.dp else 1.5.dp,
+        color = BroadcastNavBar,
+        shape = CircleShape,
+        border = glassSpecularBorder(width = 0.85.dp),
         modifier = modifier
             .height(44.dp)
             .testTag("date_split_tabs")
@@ -904,14 +895,18 @@ private fun StableDateSegmentedBar(
                 label = "date_tab_indicator_offset"
             )
 
-            // Smooth sliding active pill behind the tab labels
+            // Luminous gradient sliding indicator pill
             Box(
                 modifier = Modifier
                     .offset(x = indicatorOffset)
                     .width(segmentWidth)
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(BroadcastEmerald)
+                    .clip(CircleShape)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(BroadcastEmerald, BroadcastCyan.copy(alpha = 0.88f))
+                        )
+                    )
             )
 
             Row(
@@ -932,7 +927,7 @@ private fun StableDateSegmentedBar(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(CircleShape)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
@@ -945,7 +940,7 @@ private fun StableDateSegmentedBar(
                         if (isLiveDot) {
                             PulsingLiveDot(
                                 size = 5.dp,
-                                color = BroadcastCoral
+                                color = if (selected) BroadcastOnAccent else BroadcastCoral
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                         }
@@ -953,7 +948,7 @@ private fun StableDateSegmentedBar(
                             text = tab.label,
                             style = MaterialTheme.typography.labelMedium.copy(
                                 fontSize = 11.5.sp,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold,
                                 color = labelColor
                             ),
                             maxLines = 1,
@@ -965,9 +960,9 @@ private fun StableDateSegmentedBar(
                                 text = "$count",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontSize = 9.5.sp,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.ExtraBold,
                                     fontFeatureSettings = "tnum",
-                                    color = if (selected) BroadcastOnAccent.copy(alpha = 0.85f) else BroadcastTextTertiary
+                                    color = if (selected) BroadcastOnAccent.copy(alpha = 0.88f) else BroadcastTextTertiary
                                 ),
                                 maxLines = 1
                             )
@@ -986,13 +981,7 @@ private fun LeagueFilterChipPill(
     selected: Boolean,
     onClick: () -> Unit
 ) {
-    val palette = LocalBroadcastPalette.current
     val context = LocalContext.current
-    val bgColor by animateColorAsState(
-        targetValue = if (selected) BroadcastEmerald else BroadcastSurface,
-        animationSpec = tween(160),
-        label = "chip_bg_$label"
-    )
     val contentColor by animateColorAsState(
         targetValue = if (selected) BroadcastOnAccent else BroadcastTextSecondary,
         animationSpec = tween(160),
@@ -1001,23 +990,34 @@ private fun LeagueFilterChipPill(
 
     Surface(
         onClick = onClick,
-        color = bgColor,
+        color = Color.Transparent,
         shape = CircleShape,
         border = BorderStroke(
-            width = 0.75.dp,
-            color = if (selected) BroadcastEmerald else BroadcastHairline
+            width = 0.8.dp,
+            color = if (selected) BroadcastCyan.copy(alpha = 0.85f) else BroadcastHairline
         ),
-        shadowElevation = if (palette.isDark || selected) 0.dp else 1.dp,
-        modifier = Modifier.height(38.dp)
+        modifier = Modifier.height(36.dp)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp),
+            modifier = Modifier
+                .then(
+                    if (selected) {
+                        Modifier.background(
+                            Brush.horizontalGradient(
+                                colors = listOf(BroadcastEmerald, BroadcastCyan.copy(alpha = 0.85f))
+                            )
+                        )
+                    } else {
+                        Modifier.background(BroadcastSurface)
+                    }
+                )
+                .padding(horizontal = 11.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(7.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .size(21.dp)
+                    .size(20.dp)
                     .clip(CircleShape)
                     .background(if (selected) Color.White else BroadcastElevated),
                 contentAlignment = Alignment.Center
@@ -1034,22 +1034,22 @@ private fun LeagueFilterChipPill(
                         model = req,
                         contentDescription = null,
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(15.dp)
+                        modifier = Modifier.size(14.dp)
                     )
                 } else {
                     Icon(
                         imageVector = Icons.Filled.SportsSoccer,
                         contentDescription = null,
-                        tint = if (selected) BroadcastEmerald else BroadcastTextSecondary,
-                        modifier = Modifier.size(12.dp)
+                        tint = if (selected) BroadcastEmerald else BroadcastCyan,
+                        modifier = Modifier.size(11.dp)
                     )
                 }
             }
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelLarge.copy(
-                    fontSize = 12.5.sp,
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                    fontSize = 12.sp,
+                    fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold,
                     color = contentColor
                 ),
                 maxLines = 1

@@ -1,6 +1,7 @@
 package com.example.navigation
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -10,6 +11,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -40,12 +42,8 @@ import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.LiveTv
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
@@ -68,6 +66,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -94,6 +93,7 @@ import com.example.ui.channels.ChannelsBrowserScreen
 import com.example.ui.components.CloudflareChallengeBanner
 import com.example.ui.components.CloudflareVerificationDialog
 import com.example.ui.components.LocalHasFixedTopBanner
+import com.example.ui.components.PulsingLiveDot
 import com.example.ui.components.TvGuideUpdateBanner
 import com.example.ui.leagues.LeagueDetailsScreen
 import com.example.ui.leagues.LeaguesScreen
@@ -107,7 +107,9 @@ import com.example.ui.settings.SoundSettingsScreen
 import com.example.ui.theme.BroadcastBrightEmerald
 import com.example.ui.theme.BroadcastCoral
 import com.example.ui.theme.BroadcastCyan
+import com.example.ui.theme.BroadcastCyanText
 import com.example.ui.theme.BroadcastDeepEmerald
+import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
 import com.example.ui.theme.BroadcastHairline
 import com.example.ui.theme.BroadcastNavBar
@@ -116,9 +118,9 @@ import com.example.ui.theme.BroadcastSurface
 import com.example.ui.theme.BroadcastTextPrimary
 import com.example.ui.theme.BroadcastTextSecondary
 import com.example.ui.theme.BroadcastTextTertiary
-import com.example.ui.theme.DarkBroadcastEmerald
-import com.example.ui.theme.DarkBroadcastOnAccent
+import com.example.ui.theme.RussoOneFamily
 import com.example.ui.theme.arenaBackdrop
+import com.example.ui.theme.glassSpecularBorder
 import com.example.viewmodel.SportSkyViewModel
 import com.example.viewmodel.TeamProfileUiState
 import kotlinx.serialization.Serializable
@@ -768,48 +770,87 @@ internal fun SportSkyBottomBar(
     activeTab: TopNavTab,
     onSelectTab: (TopNavTab) -> Unit
 ) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        HorizontalDivider(color = BroadcastHairline, thickness = 0.75.dp)
-        NavigationBar(
-            containerColor = BroadcastNavBar,
-            tonalElevation = 0.dp,
-            windowInsets = WindowInsets.navigationBars,
-            modifier = Modifier.testTag("sportsky_bottom_nav")
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            color = BroadcastNavBar.copy(alpha = 0.96f),
+            shape = RoundedCornerShape(28.dp),
+            border = glassSpecularBorder(width = 0.9.dp),
+            shadowElevation = 10.dp,
+            modifier = Modifier
+                .widthIn(max = 540.dp)
+                .fillMaxWidth()
+                .testTag("sportsky_bottom_nav")
         ) {
-            TopNavTab.entries.forEach { tab ->
-                val selected = activeTab == tab
-                val label = stringResource(tab.labelRes)
-                NavigationBarItem(
-                    selected = selected,
-                    onClick = { onSelectTab(tab) },
-                    alwaysShowLabel = true,
-                    icon = {
-                        Icon(
-                            imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                            contentDescription = label,
-                            modifier = Modifier.size(22.dp)
-                        )
-                    },
-                    label = {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 10.5.sp,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = BroadcastBrightEmerald,
-                        selectedTextColor = BroadcastBrightEmerald,
-                        unselectedIconColor = BroadcastTextTertiary,
-                        unselectedTextColor = BroadcastTextTertiary,
-                        indicatorColor = BroadcastDeepEmerald
-                    ),
-                    modifier = Modifier.testTag(tab.testTag)
-                )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 7.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                TopNavTab.entries.forEach { tab ->
+                    val selected = activeTab == tab
+                    val label = stringResource(tab.labelRes)
+                    val tint by animateColorAsState(
+                        targetValue = if (selected) BroadcastOnAccent else BroadcastTextTertiary,
+                        animationSpec = tween(160),
+                        label = "dock_tint_${tab.name}"
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(22.dp))
+                            .then(
+                                if (selected) {
+                                    Modifier.background(
+                                        Brush.linearGradient(
+                                            colors = listOf(BroadcastEmerald, BroadcastCyan.copy(alpha = 0.9f))
+                                        )
+                                    )
+                                } else {
+                                    Modifier
+                                }
+                            )
+                            .selectable(
+                                selected = selected,
+                                role = Role.Tab,
+                                onClick = { onSelectTab(tab) }
+                            )
+                            .padding(vertical = 8.dp, horizontal = 4.dp)
+                            .testTag(tab.testTag),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                                contentDescription = label,
+                                tint = tint,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 10.sp,
+                                    fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
+                                    letterSpacing = if (selected) 0.2.sp else 0.sp,
+                                    color = tint
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
             }
         }
     }
@@ -858,8 +899,8 @@ private fun SportSkyNavigationRail(
                             )
                         },
                         colors = NavigationRailItemDefaults.colors(
-                            selectedIconColor = BroadcastBrightEmerald,
-                            selectedTextColor = BroadcastBrightEmerald,
+                            selectedIconColor = BroadcastCyanText,
+                            selectedTextColor = BroadcastCyanText,
                             unselectedIconColor = BroadcastTextTertiary,
                             unselectedTextColor = BroadcastTextTertiary,
                             indicatorColor = BroadcastDeepEmerald
@@ -880,15 +921,18 @@ private fun SportSkyNavigationRail(
 }
 
 /**
- * Compact Midnight Broadcast Top Header Bar.
- * Free of heavy canvas shaders, showing a left-aligned brand mark and live match pill.
+ * Apex Broadcast Studio Editorial Top Header Bar.
  */
 @Composable
 internal fun SportSkyTopBanner(liveCount: Int = 0) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(BroadcastNavBar)
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(BroadcastNavBar, BroadcastNavBar.copy(alpha = 0.94f))
+                )
+            )
             .statusBarsPadding()
             .testTag("sportsky_top_banner")
     ) {
@@ -897,7 +941,7 @@ internal fun SportSkyTopBanner(liveCount: Int = 0) {
                 .widthIn(max = 680.dp)
                 .fillMaxWidth()
                 .align(Alignment.CenterHorizontally)
-                .height(50.dp)
+                .height(54.dp)
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -906,43 +950,61 @@ internal fun SportSkyTopBanner(liveCount: Int = 0) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(
-                            Brush.linearGradient(
-                                colors = listOf(BroadcastEmerald, BroadcastCyan)
-                            )
-                        ),
-                    contentAlignment = Alignment.Center
+                Surface(
+                    color = Color.Transparent,
+                    shape = RoundedCornerShape(11.dp),
+                    border = BorderStroke(1.dp, BroadcastCyan.copy(alpha = 0.45f)),
+                    modifier = Modifier.size(34.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.SportsSoccer,
-                        contentDescription = null,
-                        tint = BroadcastOnAccent,
-                        modifier = Modifier.size(18.dp)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(
+                                Brush.linearGradient(
+                                    colors = listOf(BroadcastEmerald, BroadcastCyan)
+                                )
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.SportsSoccer,
+                            contentDescription = null,
+                            tint = BroadcastOnAccent,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
                 }
 
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = "BINI ",
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontFamily = RussoOneFamily,
+                                fontSize = 16.5.sp,
+                                letterSpacing = 0.6.sp,
+                                color = BroadcastTextPrimary
+                            ),
+                            maxLines = 1
+                        )
+                        Text(
+                            text = "STREAM",
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontFamily = RussoOneFamily,
+                                fontSize = 16.5.sp,
+                                letterSpacing = 0.6.sp,
+                                color = BroadcastCyan
+                            ),
+                            maxLines = 1
+                        )
+                    }
                     Text(
-                        text = "Bini",
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            letterSpacing = (-0.4).sp,
-                            color = BroadcastTextPrimary
-                        ),
-                        maxLines = 1
-                    )
-                    Text(
-                        text = " Stream",
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            letterSpacing = (-0.3).sp,
-                            color = BroadcastBrightEmerald
+                        text = "BROADCAST STUDIO",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontSize = 8.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.4.sp,
+                            color = BroadcastTextTertiary
                         ),
                         maxLines = 1
                     )
@@ -950,31 +1012,36 @@ internal fun SportSkyTopBanner(liveCount: Int = 0) {
             }
 
             Surface(
-                color = if (liveCount > 0) BroadcastCoral.copy(alpha = 0.14f) else BroadcastDeepEmerald,
+                color = if (liveCount > 0) BroadcastCoral.copy(alpha = 0.16f) else BroadcastElevated,
                 shape = CircleShape,
                 border = BorderStroke(
-                    0.75.dp,
-                    if (liveCount > 0) BroadcastCoral.copy(alpha = 0.45f) else BroadcastEmerald.copy(alpha = 0.35f)
+                    0.85.dp,
+                    if (liveCount > 0) BroadcastCoral.copy(alpha = 0.55f) else BroadcastCyan.copy(alpha = 0.35f)
                 )
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(6.dp)
-                            .clip(CircleShape)
-                            .background(if (liveCount > 0) BroadcastCoral else BroadcastCyan)
-                    )
+                    if (liveCount > 0) {
+                        PulsingLiveDot(size = 6.dp, color = BroadcastCoral)
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .size(6.dp)
+                                .clip(CircleShape)
+                                .background(BroadcastCyan)
+                        )
+                    }
                     Text(
-                        text = if (liveCount > 0) "$liveCount LIVE" else stringResource(R.string.banner_live_football),
+                        text = if (liveCount > 0) "$liveCount ON AIR" else stringResource(R.string.banner_live_football).uppercase(),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.7.sp,
-                            color = if (liveCount > 0) BroadcastCoral else BroadcastBrightEmerald
+                            fontWeight = FontWeight.ExtraBold,
+                            fontFeatureSettings = "tnum",
+                            letterSpacing = 0.8.sp,
+                            color = if (liveCount > 0) BroadcastCoral else BroadcastCyanText
                         ),
                         maxLines = 1
                     )
@@ -989,9 +1056,11 @@ internal fun SportSkyTopBanner(liveCount: Int = 0) {
                 .background(
                     Brush.horizontalGradient(
                         colors = listOf(
+                            Color.Transparent,
                             BroadcastEmerald.copy(alpha = 0.65f),
-                            BroadcastCyan.copy(alpha = 0.45f),
-                            BroadcastHairline
+                            BroadcastCyan.copy(alpha = 0.85f),
+                            BroadcastEmerald.copy(alpha = 0.45f),
+                            Color.Transparent
                         )
                     )
                 )

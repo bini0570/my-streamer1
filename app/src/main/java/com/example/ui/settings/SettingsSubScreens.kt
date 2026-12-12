@@ -81,6 +81,7 @@ import com.example.ui.components.LocalHasFixedTopBanner
 import com.example.ui.theme.BroadcastBannerTop
 import com.example.ui.theme.BroadcastBrightEmerald
 import com.example.ui.theme.BroadcastCoral
+import com.example.ui.theme.BroadcastCyan
 import com.example.ui.theme.BroadcastDeepEmerald
 import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
@@ -91,6 +92,7 @@ import com.example.ui.theme.BroadcastTextPrimary
 import com.example.ui.theme.BroadcastTextSecondary
 import com.example.ui.theme.BroadcastTextTertiary
 import com.example.ui.theme.PremiumGlassCard
+import com.example.ui.theme.glassSpecularBorder
 
 @Composable
 fun NotificationsSettingsScreen(
@@ -586,7 +588,21 @@ private fun SettingsSubPageScaffold(
                     modifier = Modifier.weight(1f)
                 )
             }
-            HorizontalDivider(color = BroadcastHairline, thickness = 0.75.dp)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                BroadcastEmerald.copy(alpha = 0.6f),
+                                BroadcastCyan.copy(alpha = 0.7f),
+                                Color.Transparent
+                            )
+                        )
+                    )
+            )
         }
 
         LazyColumn(

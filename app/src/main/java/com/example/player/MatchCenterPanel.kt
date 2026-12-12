@@ -85,6 +85,7 @@ import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
 import com.example.ui.theme.BroadcastHairline
 import com.example.ui.theme.BroadcastHighlight
+import com.example.ui.theme.BroadcastNavBar
 import com.example.ui.theme.BroadcastSurface
 import com.example.ui.theme.BroadcastTextPrimary
 import com.example.ui.theme.BroadcastTextSecondary
@@ -92,6 +93,7 @@ import com.example.ui.theme.LocalBroadcastPalette
 import com.example.ui.theme.OdometerScoreText
 import com.example.ui.theme.PremiumGlassCard
 import com.example.ui.theme.StatBarTrack
+import com.example.ui.theme.BroadcastCyan
 import com.example.ui.theme.glassHeaderBrush
 import com.example.ui.theme.glassSpecularBorder
 import com.example.ui.theme.tactilePressScale
@@ -240,31 +242,31 @@ fun MatchLiveScoreboardBar(
                             )
                         }
 
-                        // Center tabular score capsule with glass specular border & odometer flip
+                        // Center telemetry scoreboard box with neon specular rim & odometer flip
                         Surface(
-                            color = if (isLive) BroadcastDeepEmerald.copy(alpha = 0.92f) else BroadcastElevated,
-                            shape = RoundedCornerShape(13.dp),
+                            color = BroadcastNavBar,
+                            shape = RoundedCornerShape(16.dp),
                             border = glassSpecularBorder(
-                                accentColor = if (isLive) BroadcastCoral else null,
-                                width = 1.dp
+                                accentColor = if (isLive) BroadcastCoral else BroadcastCyan,
+                                width = 1.1.dp
                             ),
                             modifier = Modifier
                                 .padding(horizontal = 10.dp)
-                                .widthIn(min = 82.dp)
+                                .widthIn(min = 88.dp)
                         ) {
                             Box(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
                                 contentAlignment = Alignment.Center
                             ) {
                                 if ((isLive || isFinished) && homeScore != null && awayScore != null) {
                                     OdometerScoreText(
-                                        score = "$homeScore - $awayScore",
+                                        score = "$homeScore : $awayScore",
                                         style = MaterialTheme.typography.titleLarge.copy(
-                                            fontSize = 20.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            letterSpacing = 0.5.sp,
+                                            fontSize = 21.sp,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            letterSpacing = 0.6.sp,
                                             fontFeatureSettings = "tnum",
-                                            color = if (isLive) BroadcastBrightEmerald else BroadcastTextPrimary
+                                            color = if (isLive) BroadcastCyan else BroadcastTextPrimary
                                         )
                                     )
                                 } else {

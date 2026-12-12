@@ -1,6 +1,7 @@
 package com.example.ui.settings
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -28,6 +30,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.SportsSoccer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -49,6 +52,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -56,6 +61,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.BuildConfig
 import com.example.R
 import com.example.data.local.entities.PlaylistEntity
@@ -66,16 +72,23 @@ import com.example.data.sports.TvGuideUpdateUiState
 import com.example.ui.components.formatTvGuideDiffSummary
 import com.example.ui.theme.BroadcastBrightEmerald
 import com.example.ui.theme.BroadcastCoral
+import com.example.ui.theme.BroadcastCyan
+import com.example.ui.theme.BroadcastCyanText
 import com.example.ui.theme.BroadcastDeepEmerald
 import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
 import com.example.ui.theme.BroadcastHairline
+import com.example.ui.theme.BroadcastNavBar
 import com.example.ui.theme.BroadcastOnAccent
+import com.example.ui.theme.BroadcastSurface
 import com.example.ui.theme.BroadcastTextPrimary
 import com.example.ui.theme.BroadcastTextSecondary
 import com.example.ui.theme.BroadcastTextTertiary
 import com.example.ui.theme.PremiumGlassCard
+import com.example.ui.theme.RussoOneFamily
+import com.example.ui.theme.StudioSectionHeader
 import com.example.ui.theme.UpdateSuccessGreen
+import com.example.ui.theme.glassSpecularBorder
 
 @Composable
 fun SettingsScreen(
@@ -135,49 +148,100 @@ fun SettingsScreen(
                 .testTag("settings_lazy_column")
         ) {
             item(key = "settings_header") {
-                Text(
-                    text = stringResource(R.string.settings_title),
-                    style = MaterialTheme.typography.headlineSmall.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = BroadcastTextPrimary
-                    ),
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
-                )
+                PremiumGlassCard(
+                    accentColor = BroadcastCyan,
+                    shape = RoundedCornerShape(22.dp)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(
+                                    Brush.linearGradient(
+                                        colors = listOf(BroadcastEmerald, BroadcastCyan)
+                                    )
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.SportsSoccer,
+                                contentDescription = null,
+                                tint = BroadcastOnAccent,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.settings_title).uppercase(),
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = FontWeight.ExtraBold,
+                                    letterSpacing = 1.2.sp,
+                                    color = BroadcastCyanText
+                                )
+                            )
+                            Text(
+                                text = "BINI STREAM STUDIO",
+                                style = MaterialTheme.typography.titleMedium.copy(
+                                    fontFamily = RussoOneFamily,
+                                    fontWeight = FontWeight.Normal,
+                                    letterSpacing = 0.5.sp,
+                                    color = BroadcastTextPrimary
+                                )
+                            )
+                            Text(
+                                text = "Dual-Engine ExoPlayer + LibVLC · v${BuildConfig.VERSION_NAME}",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    color = BroadcastTextSecondary,
+                                    fontFeatureSettings = "tnum"
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
             }
 
-            item(key = "settings_list_card") {
-                PremiumGlassCard {
-                    SettingsNavigationRow(
-                        icon = Icons.Filled.Notifications,
-                        title = stringResource(R.string.settings_notifications_title),
-                        description = notificationsDesc,
-                        onClick = onOpenNotifications,
-                        testTag = "settings_option_notifications"
+            item(key = "settings_alerts_audio_tiles") {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    StudioSectionHeader(
+                        title = "Alerts & Playback Controls",
+                        accentColor = BroadcastCyan,
+                        modifier = Modifier.padding(horizontal = 2.dp)
                     )
-                    HorizontalDivider(
-                        color = BroadcastHairline,
-                        thickness = 0.5.dp,
-                        modifier = Modifier.padding(horizontal = 16.dp)
-                    )
-                    SettingsNavigationRow(
-                        icon = Icons.AutoMirrored.Filled.VolumeUp,
-                        title = stringResource(R.string.settings_sound_title),
-                        description = soundDesc,
-                        onClick = onOpenSound,
-                        testTag = "settings_option_sound"
-                    )
-                    HorizontalDivider(
-                        color = BroadcastHairline,
-                        thickness = 0.5.dp,
-                        modifier = Modifier.padding(horizontal = 16.dp)
-                    )
-                    SettingsNavigationRow(
-                        icon = Icons.Filled.Info,
-                        title = stringResource(R.string.settings_about_title),
-                        description = aboutDesc,
-                        onClick = onOpenAbout,
-                        testTag = "settings_option_about"
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        SettingsStudioFeatureTile(
+                            icon = Icons.Filled.Notifications,
+                            title = stringResource(R.string.settings_notifications_title),
+                            description = notificationsDesc,
+                            accent = if (preferences.notificationsEnabled) BroadcastCyan else BroadcastTextTertiary,
+                            onClick = onOpenNotifications,
+                            testTag = "settings_option_notifications",
+                            modifier = Modifier.weight(1f)
+                        )
+                        SettingsStudioFeatureTile(
+                            icon = Icons.AutoMirrored.Filled.VolumeUp,
+                            title = stringResource(R.string.settings_sound_title),
+                            description = soundDesc,
+                            accent = if (preferences.soundEnabled) BroadcastEmerald else BroadcastTextTertiary,
+                            onClick = onOpenSound,
+                            testTag = "settings_option_sound",
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
 
@@ -186,6 +250,16 @@ fun SettingsScreen(
                     enabled = preferences.dataSaverEnabled,
                     onToggle = onToggleDataSaver
                 )
+            }
+
+            if (onLoadCustomPlaylistUrl != null || onCheckTvGuideUpdates != null) {
+                item(key = "settings_sources_section_hdr") {
+                    StudioSectionHeader(
+                        title = "Media Sources & Guide",
+                        accentColor = BroadcastEmerald,
+                        modifier = Modifier.padding(horizontal = 2.dp)
+                    )
+                }
             }
 
             if (onLoadCustomPlaylistUrl != null) {
@@ -205,6 +279,18 @@ fun SettingsScreen(
                         state = tvGuideUpdateState,
                         onCheckClick = onCheckTvGuideUpdates,
                         onUpdateClick = onApplyTvGuideUpdate ?: {}
+                    )
+                }
+            }
+
+            item(key = "settings_about_card") {
+                PremiumGlassCard(shape = RoundedCornerShape(20.dp)) {
+                    SettingsNavigationRow(
+                        icon = Icons.Filled.Info,
+                        title = stringResource(R.string.settings_about_title),
+                        description = aboutDesc,
+                        onClick = onOpenAbout,
+                        testTag = "settings_option_about"
                     )
                 }
             }
@@ -782,5 +868,82 @@ private fun SettingsNavigationRow(
             tint = BroadcastTextTertiary,
             modifier = Modifier.size(22.dp)
         )
+    }
+}
+
+@Composable
+private fun SettingsStudioFeatureTile(
+    icon: ImageVector,
+    title: String,
+    description: String,
+    accent: Color,
+    onClick: () -> Unit,
+    testTag: String,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        onClick = onClick,
+        color = BroadcastSurface,
+        shape = RoundedCornerShape(20.dp),
+        border = glassSpecularBorder(accentColor = accent.copy(alpha = 0.7f), width = 0.85.dp),
+        modifier = modifier.testTag(testTag)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(accent.copy(alpha = 0.14f), BroadcastSurface)
+                    )
+                )
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(BroadcastDeepEmerald),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = accent,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = BroadcastTextTertiary,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = BroadcastTextPrimary
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = BroadcastTextSecondary
+                    ),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
     }
 }
