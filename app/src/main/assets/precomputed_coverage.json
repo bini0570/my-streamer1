@@ -1,0 +1,4467 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-12T08:51:07Z",
+  "playlistContentSha256": "3badd4833871052cf41242b2cb23c5f3102bb31fa421b36540616572ef07caa7",
+  "channelCount": 1000,
+  "lastRunCloudflareBlocked": false,
+  "matches": {
+    "football_401874761": {
+      "eventId": "football_401874761",
+      "homeTeam": "Parma",
+      "awayTeam": "Fiorentina",
+      "homeNorm": "parma",
+      "awayNorm": "fiorentina",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T17:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ita.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "582b81e7fbe3fd49008d00a3",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "582b81e7fbe3fd49008d00a3",
+          "name": "Max Sport 3 ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T23:00:00Z"
+    },
+    "football_401874766": {
+      "eventId": "football_401874766",
+      "homeTeam": "Internazionale",
+      "awayTeam": "Torino",
+      "homeNorm": "internazionale",
+      "awayNorm": "torino",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T14:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ita.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "CBSSN",
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "582b81e7fbe3fd49008d00a3",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "582b81e7fbe3fd49008d00a3",
+          "name": "Max Sport 3 ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T20:00:00Z"
+    },
+    "football_401874783": {
+      "eventId": "football_401874783",
+      "homeTeam": "Juventus",
+      "awayTeam": "Monza",
+      "homeNorm": "juventus",
+      "awayNorm": "monza",
+      "matchDateUtc": "2026-12-14",
+      "startTimeUtc": "2026-12-14T19:45:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ita.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "582b81e7fbe3fd49008d00a3",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "582b81e7fbe3fd49008d00a3",
+          "name": "Max Sport 3 ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-15T01:45:00Z"
+    },
+    "football_401874820": {
+      "eventId": "football_401874820",
+      "homeTeam": "Cagliari",
+      "awayTeam": "Venezia",
+      "homeNorm": "cagliari",
+      "awayNorm": "venezia",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T14:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ita.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "582b81e7fbe3fd49008d00a3",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "582b81e7fbe3fd49008d00a3",
+          "name": "Max Sport 3 ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T20:00:00Z"
+    },
+    "football_401874821": {
+      "eventId": "football_401874821",
+      "homeTeam": "Como",
+      "awayTeam": "Bologna",
+      "homeNorm": "como",
+      "awayNorm": "bologna",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T19:45:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ita.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "582b81e7fbe3fd49008d00a3",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "582b81e7fbe3fd49008d00a3",
+          "name": "Max Sport 3 ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T01:45:00Z"
+    },
+    "football_401874982": {
+      "eventId": "football_401874982",
+      "homeTeam": "Lecce",
+      "awayTeam": "Sassuolo",
+      "homeNorm": "lecce",
+      "awayNorm": "sassuolo",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T17:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ita.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "582b81e7fbe3fd49008d00a3",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "582b81e7fbe3fd49008d00a3",
+          "name": "Max Sport 3 ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T23:00:00Z"
+    },
+    "football_401875007": {
+      "eventId": "football_401875007",
+      "homeTeam": "Lazio",
+      "awayTeam": "AS Roma",
+      "homeNorm": "lazio",
+      "awayNorm": "as roma",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T11:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ita.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "582b81e7fbe3fd49008d00a3",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "582b81e7fbe3fd49008d00a3",
+          "name": "Max Sport 3 ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T17:30:00Z"
+    },
+    "football_401875028": {
+      "eventId": "football_401875028",
+      "homeTeam": "Napoli",
+      "awayTeam": "AC Milan",
+      "homeNorm": "napoli",
+      "awayNorm": "ac milan",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T19:45:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ita.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "582b81e7fbe3fd49008d00a3",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "582b81e7fbe3fd49008d00a3",
+          "name": "Max Sport 3 ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-14T01:45:00Z"
+    },
+    "football_401875032": {
+      "eventId": "football_401875032",
+      "homeTeam": "Atalanta",
+      "awayTeam": "Genoa",
+      "homeNorm": "atalanta",
+      "awayNorm": "genoa",
+      "matchDateUtc": "2026-12-14",
+      "startTimeUtc": "2026-12-14T17:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ita.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "582b81e7fbe3fd49008d00a3",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "582b81e7fbe3fd49008d00a3",
+          "name": "Max Sport 3 ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-14T23:30:00Z"
+    },
+    "football_401875514": {
+      "eventId": "football_401875514",
+      "homeTeam": "PSV Eindhoven",
+      "awayTeam": "Telstar",
+      "homeNorm": "psv eindhoven",
+      "awayNorm": "telstar",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T11:15:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T17:15:00Z"
+    },
+    "football_401875518": {
+      "eventId": "football_401875518",
+      "homeTeam": "FC Groningen",
+      "awayTeam": "Feyenoord Rotterdam",
+      "homeNorm": "fc groningen",
+      "awayNorm": "feyenoord rotterdam",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T13:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T19:30:00Z"
+    },
+    "football_401875519": {
+      "eventId": "football_401875519",
+      "homeTeam": "AZ Alkmaar",
+      "awayTeam": "NEC Nijmegen",
+      "homeNorm": "az alkmaar",
+      "awayNorm": "nec nijmegen",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T15:45:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T21:45:00Z"
+    },
+    "football_401875520": {
+      "eventId": "football_401875520",
+      "homeTeam": "Ajax Amsterdam",
+      "awayTeam": "SC Cambuur",
+      "homeNorm": "ajax amsterdam",
+      "awayNorm": "sc cambuur",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T19:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-14T01:00:00Z"
+    },
+    "football_401876368": {
+      "eventId": "football_401876368",
+      "homeTeam": "Lyon",
+      "awayTeam": "Marseille",
+      "homeNorm": "lyon",
+      "awayNorm": "marseille",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T19:45:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "fra.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "beIn Sports"
+      ],
+      "matchedChannelIds": [
+        "43c1d5296245c6c20556d5d0",
+        "f01c004a3ebd8fb3029feaa4",
+        "5357d9664df8ff1774853a16",
+        "016eb0a10eb4b5fc7afb7470",
+        "1318ce1d7781a7c99df65225",
+        "f0d22a5eb18adb38f7ff40b6",
+        "668591a4597058b4bc1a773b",
+        "f990bfb758bbc94d17828269",
+        "1557a12eb3a9f1012e76eb07",
+        "0c59d09947a29935ff3d5d25",
+        "3b55972a364d58383ee13248",
+        "6c8464c22fa5cfe7b9f666a1",
+        "a679b634da71e88034eb14ec",
+        "6bfbb78d3a89fa347bd7d905",
+        "aa7db48cd9e3f1f4ae72d4fd",
+        "7727d9b6c28376f7da1389e4",
+        "ecf79fc5cbef18efe15b7643",
+        "5486074c343e8c53539055c3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "43c1d5296245c6c20556d5d0",
+          "name": "BeIN Sports XTRA (1080p)"
+        },
+        {
+          "id": "f01c004a3ebd8fb3029feaa4",
+          "name": "beIN SPORTS XTRA (1080p)"
+        },
+        {
+          "id": "5357d9664df8ff1774853a16",
+          "name": "BeIN Sports XTRA (1080p)"
+        },
+        {
+          "id": "016eb0a10eb4b5fc7afb7470",
+          "name": "beIN SPORTS XTRA (1080p)"
+        },
+        {
+          "id": "1318ce1d7781a7c99df65225",
+          "name": "BeIN Sports XTRA en Espanol (1080p)"
+        },
+        {
+          "id": "f0d22a5eb18adb38f7ff40b6",
+          "name": "beIN Sports XTRA en Espanol (1080p)"
+        },
+        {
+          "id": "668591a4597058b4bc1a773b",
+          "name": "BeIN SPORTS XTRA () [Geo-blocked]"
+        },
+        {
+          "id": "f990bfb758bbc94d17828269",
+          "name": "BeIN Sports XTRA ()"
+        },
+        {
+          "id": "1557a12eb3a9f1012e76eb07",
+          "name": "beIN SPORTS XTRA ()"
+        },
+        {
+          "id": "0c59d09947a29935ff3d5d25",
+          "name": "beIN SPORTS XTRA en Espanol ()"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "6c8464c22fa5cfe7b9f666a1",
+          "name": "beIN Sports English 2 (576p)"
+        },
+        {
+          "id": "a679b634da71e88034eb14ec",
+          "name": "beIN Sports English 3 (576p)"
+        },
+        {
+          "id": "6bfbb78d3a89fa347bd7d905",
+          "name": "BeIN SPORTS XTRA (1080p) [Geo-blocked]"
+        },
+        {
+          "id": "aa7db48cd9e3f1f4ae72d4fd",
+          "name": "BeIN SPORTS XTRA en Espanol (720p) [Geo-blocked]"
+        },
+        {
+          "id": "7727d9b6c28376f7da1389e4",
+          "name": "beIN Sports USA (576p)"
+        },
+        {
+          "id": "ecf79fc5cbef18efe15b7643",
+          "name": "Bein Sport Xtra ñ"
+        },
+        {
+          "id": "5486074c343e8c53539055c3",
+          "name": "Bein Sport Xtra ñ"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-14T01:45:00Z"
+    },
+    "football_401876369": {
+      "eventId": "football_401876369",
+      "homeTeam": "Stade Rennais",
+      "awayTeam": "AS Monaco",
+      "homeNorm": "stade rennais",
+      "awayNorm": "as monaco",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T16:15:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "fra.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "a93c8f5b1d056897d728f1b3",
+        "ea90059f18990742e32dd013",
+        "79da97dbae3c478f2278c3e8",
+        "b3ad27f6c4fcddef46d880d7"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        },
+        {
+          "id": "ea90059f18990742e32dd013",
+          "name": "Prima Sport 2 ()"
+        },
+        {
+          "id": "79da97dbae3c478f2278c3e8",
+          "name": "Arena Sport 1"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T22:15:00Z"
+    },
+    "football_401876370": {
+      "eventId": "football_401876370",
+      "homeTeam": "Paris Saint-Germain",
+      "awayTeam": "Paris FC",
+      "homeNorm": "paris saint germain",
+      "awayNorm": "paris fc",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T16:15:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "fra.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "beIn Sports"
+      ],
+      "matchedChannelIds": [
+        "43c1d5296245c6c20556d5d0",
+        "f01c004a3ebd8fb3029feaa4",
+        "5357d9664df8ff1774853a16",
+        "016eb0a10eb4b5fc7afb7470",
+        "1318ce1d7781a7c99df65225",
+        "f0d22a5eb18adb38f7ff40b6",
+        "668591a4597058b4bc1a773b",
+        "f990bfb758bbc94d17828269",
+        "1557a12eb3a9f1012e76eb07",
+        "0c59d09947a29935ff3d5d25",
+        "3b55972a364d58383ee13248",
+        "6c8464c22fa5cfe7b9f666a1",
+        "a679b634da71e88034eb14ec",
+        "6bfbb78d3a89fa347bd7d905",
+        "aa7db48cd9e3f1f4ae72d4fd",
+        "7727d9b6c28376f7da1389e4",
+        "ecf79fc5cbef18efe15b7643",
+        "5486074c343e8c53539055c3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "43c1d5296245c6c20556d5d0",
+          "name": "BeIN Sports XTRA (1080p)"
+        },
+        {
+          "id": "f01c004a3ebd8fb3029feaa4",
+          "name": "beIN SPORTS XTRA (1080p)"
+        },
+        {
+          "id": "5357d9664df8ff1774853a16",
+          "name": "BeIN Sports XTRA (1080p)"
+        },
+        {
+          "id": "016eb0a10eb4b5fc7afb7470",
+          "name": "beIN SPORTS XTRA (1080p)"
+        },
+        {
+          "id": "1318ce1d7781a7c99df65225",
+          "name": "BeIN Sports XTRA en Espanol (1080p)"
+        },
+        {
+          "id": "f0d22a5eb18adb38f7ff40b6",
+          "name": "beIN Sports XTRA en Espanol (1080p)"
+        },
+        {
+          "id": "668591a4597058b4bc1a773b",
+          "name": "BeIN SPORTS XTRA () [Geo-blocked]"
+        },
+        {
+          "id": "f990bfb758bbc94d17828269",
+          "name": "BeIN Sports XTRA ()"
+        },
+        {
+          "id": "1557a12eb3a9f1012e76eb07",
+          "name": "beIN SPORTS XTRA ()"
+        },
+        {
+          "id": "0c59d09947a29935ff3d5d25",
+          "name": "beIN SPORTS XTRA en Espanol ()"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "6c8464c22fa5cfe7b9f666a1",
+          "name": "beIN Sports English 2 (576p)"
+        },
+        {
+          "id": "a679b634da71e88034eb14ec",
+          "name": "beIN Sports English 3 (576p)"
+        },
+        {
+          "id": "6bfbb78d3a89fa347bd7d905",
+          "name": "BeIN SPORTS XTRA (1080p) [Geo-blocked]"
+        },
+        {
+          "id": "aa7db48cd9e3f1f4ae72d4fd",
+          "name": "BeIN SPORTS XTRA en Espanol (720p) [Geo-blocked]"
+        },
+        {
+          "id": "7727d9b6c28376f7da1389e4",
+          "name": "beIN Sports USA (576p)"
+        },
+        {
+          "id": "ecf79fc5cbef18efe15b7643",
+          "name": "Bein Sport Xtra ñ"
+        },
+        {
+          "id": "5486074c343e8c53539055c3",
+          "name": "Bein Sport Xtra ñ"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T22:15:00Z"
+    },
+    "football_401876371": {
+      "eventId": "football_401876371",
+      "homeTeam": "Nice",
+      "awayTeam": "Lens",
+      "homeNorm": "nice",
+      "awayNorm": "lens",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T19:45:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "fra.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "beIn Sports"
+      ],
+      "matchedChannelIds": [
+        "43c1d5296245c6c20556d5d0",
+        "f01c004a3ebd8fb3029feaa4",
+        "5357d9664df8ff1774853a16",
+        "016eb0a10eb4b5fc7afb7470",
+        "1318ce1d7781a7c99df65225",
+        "f0d22a5eb18adb38f7ff40b6",
+        "668591a4597058b4bc1a773b",
+        "f990bfb758bbc94d17828269",
+        "1557a12eb3a9f1012e76eb07",
+        "0c59d09947a29935ff3d5d25",
+        "3b55972a364d58383ee13248",
+        "6c8464c22fa5cfe7b9f666a1",
+        "a679b634da71e88034eb14ec",
+        "6bfbb78d3a89fa347bd7d905",
+        "aa7db48cd9e3f1f4ae72d4fd",
+        "7727d9b6c28376f7da1389e4",
+        "ecf79fc5cbef18efe15b7643",
+        "5486074c343e8c53539055c3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "43c1d5296245c6c20556d5d0",
+          "name": "BeIN Sports XTRA (1080p)"
+        },
+        {
+          "id": "f01c004a3ebd8fb3029feaa4",
+          "name": "beIN SPORTS XTRA (1080p)"
+        },
+        {
+          "id": "5357d9664df8ff1774853a16",
+          "name": "BeIN Sports XTRA (1080p)"
+        },
+        {
+          "id": "016eb0a10eb4b5fc7afb7470",
+          "name": "beIN SPORTS XTRA (1080p)"
+        },
+        {
+          "id": "1318ce1d7781a7c99df65225",
+          "name": "BeIN Sports XTRA en Espanol (1080p)"
+        },
+        {
+          "id": "f0d22a5eb18adb38f7ff40b6",
+          "name": "beIN Sports XTRA en Espanol (1080p)"
+        },
+        {
+          "id": "668591a4597058b4bc1a773b",
+          "name": "BeIN SPORTS XTRA () [Geo-blocked]"
+        },
+        {
+          "id": "f990bfb758bbc94d17828269",
+          "name": "BeIN Sports XTRA ()"
+        },
+        {
+          "id": "1557a12eb3a9f1012e76eb07",
+          "name": "beIN SPORTS XTRA ()"
+        },
+        {
+          "id": "0c59d09947a29935ff3d5d25",
+          "name": "beIN SPORTS XTRA en Espanol ()"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "6c8464c22fa5cfe7b9f666a1",
+          "name": "beIN Sports English 2 (576p)"
+        },
+        {
+          "id": "a679b634da71e88034eb14ec",
+          "name": "beIN Sports English 3 (576p)"
+        },
+        {
+          "id": "6bfbb78d3a89fa347bd7d905",
+          "name": "BeIN SPORTS XTRA (1080p) [Geo-blocked]"
+        },
+        {
+          "id": "aa7db48cd9e3f1f4ae72d4fd",
+          "name": "BeIN SPORTS XTRA en Espanol (720p) [Geo-blocked]"
+        },
+        {
+          "id": "7727d9b6c28376f7da1389e4",
+          "name": "beIN Sports USA (576p)"
+        },
+        {
+          "id": "ecf79fc5cbef18efe15b7643",
+          "name": "Bein Sport Xtra ñ"
+        },
+        {
+          "id": "5486074c343e8c53539055c3",
+          "name": "Bein Sport Xtra ñ"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T01:45:00Z"
+    },
+    "football_401876372": {
+      "eventId": "football_401876372",
+      "homeTeam": "Lorient",
+      "awayTeam": "Lille",
+      "homeNorm": "lorient",
+      "awayNorm": "lille",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T14:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "fra.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "beIn Sports"
+      ],
+      "matchedChannelIds": [
+        "43c1d5296245c6c20556d5d0",
+        "f01c004a3ebd8fb3029feaa4",
+        "5357d9664df8ff1774853a16",
+        "016eb0a10eb4b5fc7afb7470",
+        "1318ce1d7781a7c99df65225",
+        "f0d22a5eb18adb38f7ff40b6",
+        "668591a4597058b4bc1a773b",
+        "f990bfb758bbc94d17828269",
+        "1557a12eb3a9f1012e76eb07",
+        "0c59d09947a29935ff3d5d25",
+        "3b55972a364d58383ee13248",
+        "6c8464c22fa5cfe7b9f666a1",
+        "a679b634da71e88034eb14ec",
+        "6bfbb78d3a89fa347bd7d905",
+        "aa7db48cd9e3f1f4ae72d4fd",
+        "7727d9b6c28376f7da1389e4",
+        "ecf79fc5cbef18efe15b7643",
+        "5486074c343e8c53539055c3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "43c1d5296245c6c20556d5d0",
+          "name": "BeIN Sports XTRA (1080p)"
+        },
+        {
+          "id": "f01c004a3ebd8fb3029feaa4",
+          "name": "beIN SPORTS XTRA (1080p)"
+        },
+        {
+          "id": "5357d9664df8ff1774853a16",
+          "name": "BeIN Sports XTRA (1080p)"
+        },
+        {
+          "id": "016eb0a10eb4b5fc7afb7470",
+          "name": "beIN SPORTS XTRA (1080p)"
+        },
+        {
+          "id": "1318ce1d7781a7c99df65225",
+          "name": "BeIN Sports XTRA en Espanol (1080p)"
+        },
+        {
+          "id": "f0d22a5eb18adb38f7ff40b6",
+          "name": "beIN Sports XTRA en Espanol (1080p)"
+        },
+        {
+          "id": "668591a4597058b4bc1a773b",
+          "name": "BeIN SPORTS XTRA () [Geo-blocked]"
+        },
+        {
+          "id": "f990bfb758bbc94d17828269",
+          "name": "BeIN Sports XTRA ()"
+        },
+        {
+          "id": "1557a12eb3a9f1012e76eb07",
+          "name": "beIN SPORTS XTRA ()"
+        },
+        {
+          "id": "0c59d09947a29935ff3d5d25",
+          "name": "beIN SPORTS XTRA en Espanol ()"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "6c8464c22fa5cfe7b9f666a1",
+          "name": "beIN Sports English 2 (576p)"
+        },
+        {
+          "id": "a679b634da71e88034eb14ec",
+          "name": "beIN Sports English 3 (576p)"
+        },
+        {
+          "id": "6bfbb78d3a89fa347bd7d905",
+          "name": "BeIN SPORTS XTRA (1080p) [Geo-blocked]"
+        },
+        {
+          "id": "aa7db48cd9e3f1f4ae72d4fd",
+          "name": "BeIN SPORTS XTRA en Espanol (720p) [Geo-blocked]"
+        },
+        {
+          "id": "7727d9b6c28376f7da1389e4",
+          "name": "beIN Sports USA (576p)"
+        },
+        {
+          "id": "ecf79fc5cbef18efe15b7643",
+          "name": "Bein Sport Xtra ñ"
+        },
+        {
+          "id": "5486074c343e8c53539055c3",
+          "name": "Bein Sport Xtra ñ"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T20:00:00Z"
+    },
+    "football_401876373": {
+      "eventId": "football_401876373",
+      "homeTeam": "Le Havre AC",
+      "awayTeam": "Le Mans",
+      "homeNorm": "le havre ac",
+      "awayNorm": "le mans",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T19:45:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "fra.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "a93c8f5b1d056897d728f1b3",
+        "ea90059f18990742e32dd013",
+        "79da97dbae3c478f2278c3e8",
+        "b3ad27f6c4fcddef46d880d7"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        },
+        {
+          "id": "ea90059f18990742e32dd013",
+          "name": "Prima Sport 2 ()"
+        },
+        {
+          "id": "79da97dbae3c478f2278c3e8",
+          "name": "Arena Sport 1"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T01:45:00Z"
+    },
+    "football_401876374": {
+      "eventId": "football_401876374",
+      "homeTeam": "Brest",
+      "awayTeam": "Troyes",
+      "homeNorm": "brest",
+      "awayNorm": "troyes",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T19:45:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "fra.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "a93c8f5b1d056897d728f1b3",
+        "ea90059f18990742e32dd013",
+        "79da97dbae3c478f2278c3e8",
+        "b3ad27f6c4fcddef46d880d7"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        },
+        {
+          "id": "ea90059f18990742e32dd013",
+          "name": "Prima Sport 2 ()"
+        },
+        {
+          "id": "79da97dbae3c478f2278c3e8",
+          "name": "Arena Sport 1"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T01:45:00Z"
+    },
+    "football_401876376": {
+      "eventId": "football_401876376",
+      "homeTeam": "Angers",
+      "awayTeam": "Strasbourg",
+      "homeNorm": "angers",
+      "awayNorm": "strasbourg",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T19:45:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "fra.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "a93c8f5b1d056897d728f1b3",
+        "ea90059f18990742e32dd013",
+        "79da97dbae3c478f2278c3e8",
+        "b3ad27f6c4fcddef46d880d7"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        },
+        {
+          "id": "ea90059f18990742e32dd013",
+          "name": "Prima Sport 2 ()"
+        },
+        {
+          "id": "79da97dbae3c478f2278c3e8",
+          "name": "Arena Sport 1"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T01:45:00Z"
+    },
+    "football_401878741": {
+      "eventId": "football_401878741",
+      "homeTeam": "Sunderland",
+      "awayTeam": "Nottingham Forest",
+      "homeNorm": "sunderland",
+      "awayNorm": "nottingham forest",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T14:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Peacock"
+      ],
+      "matchedChannelIds": [
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "75cd45b2c67c2f92a56808b1",
+        "ea5d3af8bc614e6eb0b2d057",
+        "f63527c71b10d3401bba4afc",
+        "3b55972a364d58383ee13248",
+        "e7b33ecf2085d7b6b98419af",
+        "03b92bf52741aea389bf5415"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "75cd45b2c67c2f92a56808b1",
+          "name": "Prima Sport 1 HD"
+        },
+        {
+          "id": "ea5d3af8bc614e6eb0b2d057",
+          "name": "Digi Sport 1 HD"
+        },
+        {
+          "id": "f63527c71b10d3401bba4afc",
+          "name": "Sky Sport Premier League HD"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "e7b33ecf2085d7b6b98419af",
+          "name": "Digi Sport 1 HD (1080i)"
+        },
+        {
+          "id": "03b92bf52741aea389bf5415",
+          "name": "Prima Sport 1 (576p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T20:00:00Z"
+    },
+    "football_401878742": {
+      "eventId": "football_401878742",
+      "homeTeam": "Manchester City",
+      "awayTeam": "Chelsea",
+      "homeNorm": "manchester city",
+      "awayNorm": "chelsea",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T17:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "NBC",
+        "Tele"
+      ],
+      "matchedChannelIds": [
+        "9b324a544414967bf312c131",
+        "03e357e32cf719e775d43ced",
+        "b38f2ea04c60d73d8d291d11",
+        "08501ba6411a09321936a2f1",
+        "295d0eebbb95765859be5526",
+        "6cd37771365c3e1304e33229"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "9b324a544414967bf312c131",
+          "name": "NBC Sports NOW (1080p)"
+        },
+        {
+          "id": "03e357e32cf719e775d43ced",
+          "name": "NBC Sports NOW (720p)"
+        },
+        {
+          "id": "b38f2ea04c60d73d8d291d11",
+          "name": "NBC Sports NOW ()"
+        },
+        {
+          "id": "08501ba6411a09321936a2f1",
+          "name": "NBC Sports (1080p)"
+        },
+        {
+          "id": "295d0eebbb95765859be5526",
+          "name": "NBC Sports NOW (720p)"
+        },
+        {
+          "id": "6cd37771365c3e1304e33229",
+          "name": "NBC Sports NOW (1080p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T23:30:00Z"
+    },
+    "football_401878743": {
+      "eventId": "football_401878743",
+      "homeTeam": "Liverpool",
+      "awayTeam": "Leeds United",
+      "homeNorm": "liverpool",
+      "awayNorm": "leeds united",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "USA Net",
+        "Tele"
+      ],
+      "matchedChannelIds": [
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "75cd45b2c67c2f92a56808b1",
+        "ea5d3af8bc614e6eb0b2d057",
+        "f63527c71b10d3401bba4afc",
+        "3b55972a364d58383ee13248",
+        "e7b33ecf2085d7b6b98419af",
+        "03b92bf52741aea389bf5415"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "75cd45b2c67c2f92a56808b1",
+          "name": "Prima Sport 1 HD"
+        },
+        {
+          "id": "ea5d3af8bc614e6eb0b2d057",
+          "name": "Digi Sport 1 HD"
+        },
+        {
+          "id": "f63527c71b10d3401bba4afc",
+          "name": "Sky Sport Premier League HD"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "e7b33ecf2085d7b6b98419af",
+          "name": "Digi Sport 1 HD (1080i)"
+        },
+        {
+          "id": "03b92bf52741aea389bf5415",
+          "name": "Prima Sport 1 (576p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:00:00Z"
+    },
+    "football_401878744": {
+      "eventId": "football_401878744",
+      "homeTeam": "Ipswich Town",
+      "awayTeam": "Newcastle United",
+      "homeNorm": "ipswich town",
+      "awayNorm": "newcastle united",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Peacock"
+      ],
+      "matchedChannelIds": [
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "75cd45b2c67c2f92a56808b1",
+        "ea5d3af8bc614e6eb0b2d057",
+        "f63527c71b10d3401bba4afc",
+        "3b55972a364d58383ee13248",
+        "e7b33ecf2085d7b6b98419af",
+        "03b92bf52741aea389bf5415"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "75cd45b2c67c2f92a56808b1",
+          "name": "Prima Sport 1 HD"
+        },
+        {
+          "id": "ea5d3af8bc614e6eb0b2d057",
+          "name": "Digi Sport 1 HD"
+        },
+        {
+          "id": "f63527c71b10d3401bba4afc",
+          "name": "Sky Sport Premier League HD"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "e7b33ecf2085d7b6b98419af",
+          "name": "Digi Sport 1 HD (1080i)"
+        },
+        {
+          "id": "03b92bf52741aea389bf5415",
+          "name": "Prima Sport 1 (576p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:00:00Z"
+    },
+    "football_401878745": {
+      "eventId": "football_401878745",
+      "homeTeam": "Brighton & Hove Albion",
+      "awayTeam": "Everton",
+      "homeNorm": "brighton and hove albion",
+      "awayNorm": "everton",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T14:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "USA Net"
+      ],
+      "matchedChannelIds": [
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "75cd45b2c67c2f92a56808b1",
+        "ea5d3af8bc614e6eb0b2d057",
+        "f63527c71b10d3401bba4afc",
+        "3b55972a364d58383ee13248",
+        "e7b33ecf2085d7b6b98419af",
+        "03b92bf52741aea389bf5415"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "75cd45b2c67c2f92a56808b1",
+          "name": "Prima Sport 1 HD"
+        },
+        {
+          "id": "ea5d3af8bc614e6eb0b2d057",
+          "name": "Digi Sport 1 HD"
+        },
+        {
+          "id": "f63527c71b10d3401bba4afc",
+          "name": "Sky Sport Premier League HD"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "e7b33ecf2085d7b6b98419af",
+          "name": "Digi Sport 1 HD (1080i)"
+        },
+        {
+          "id": "03b92bf52741aea389bf5415",
+          "name": "Prima Sport 1 (576p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T20:00:00Z"
+    },
+    "football_401878746": {
+      "eventId": "football_401878746",
+      "homeTeam": "Arsenal",
+      "awayTeam": "AFC Bournemouth",
+      "homeNorm": "arsenal",
+      "awayNorm": "afc bournemouth",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T14:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Peacock"
+      ],
+      "matchedChannelIds": [
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "75cd45b2c67c2f92a56808b1",
+        "ea5d3af8bc614e6eb0b2d057",
+        "f63527c71b10d3401bba4afc",
+        "3b55972a364d58383ee13248",
+        "e7b33ecf2085d7b6b98419af",
+        "03b92bf52741aea389bf5415"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "75cd45b2c67c2f92a56808b1",
+          "name": "Prima Sport 1 HD"
+        },
+        {
+          "id": "ea5d3af8bc614e6eb0b2d057",
+          "name": "Digi Sport 1 HD"
+        },
+        {
+          "id": "f63527c71b10d3401bba4afc",
+          "name": "Sky Sport Premier League HD"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "e7b33ecf2085d7b6b98419af",
+          "name": "Digi Sport 1 HD (1080i)"
+        },
+        {
+          "id": "03b92bf52741aea389bf5415",
+          "name": "Prima Sport 1 (576p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T20:00:00Z"
+    },
+    "football_401879205": {
+      "eventId": "football_401879205",
+      "homeTeam": "Hull City",
+      "awayTeam": "Tottenham Hotspur",
+      "homeNorm": "hull city",
+      "awayNorm": "tottenham hotspur",
+      "matchDateUtc": "2026-12-14",
+      "startTimeUtc": "2026-12-14T20:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "USA Net",
+        "Universo"
+      ],
+      "matchedChannelIds": [
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "75cd45b2c67c2f92a56808b1",
+        "ea5d3af8bc614e6eb0b2d057",
+        "f63527c71b10d3401bba4afc",
+        "3b55972a364d58383ee13248",
+        "e7b33ecf2085d7b6b98419af",
+        "03b92bf52741aea389bf5415"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "75cd45b2c67c2f92a56808b1",
+          "name": "Prima Sport 1 HD"
+        },
+        {
+          "id": "ea5d3af8bc614e6eb0b2d057",
+          "name": "Digi Sport 1 HD"
+        },
+        {
+          "id": "f63527c71b10d3401bba4afc",
+          "name": "Sky Sport Premier League HD"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "e7b33ecf2085d7b6b98419af",
+          "name": "Digi Sport 1 HD (1080i)"
+        },
+        {
+          "id": "03b92bf52741aea389bf5415",
+          "name": "Prima Sport 1 (576p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-15T02:00:00Z"
+    },
+    "football_401879206": {
+      "eventId": "football_401879206",
+      "homeTeam": "Fulham",
+      "awayTeam": "Brentford",
+      "homeNorm": "fulham",
+      "awayNorm": "brentford",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Peacock"
+      ],
+      "matchedChannelIds": [
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "75cd45b2c67c2f92a56808b1",
+        "ea5d3af8bc614e6eb0b2d057",
+        "f63527c71b10d3401bba4afc",
+        "3b55972a364d58383ee13248",
+        "e7b33ecf2085d7b6b98419af",
+        "03b92bf52741aea389bf5415"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "75cd45b2c67c2f92a56808b1",
+          "name": "Prima Sport 1 HD"
+        },
+        {
+          "id": "ea5d3af8bc614e6eb0b2d057",
+          "name": "Digi Sport 1 HD"
+        },
+        {
+          "id": "f63527c71b10d3401bba4afc",
+          "name": "Sky Sport Premier League HD"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "e7b33ecf2085d7b6b98419af",
+          "name": "Digi Sport 1 HD (1080i)"
+        },
+        {
+          "id": "03b92bf52741aea389bf5415",
+          "name": "Prima Sport 1 (576p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:00:00Z"
+    },
+    "football_401879207": {
+      "eventId": "football_401879207",
+      "homeTeam": "Crystal Palace",
+      "awayTeam": "Manchester United",
+      "homeNorm": "crystal palace",
+      "awayNorm": "manchester united",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T19:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "USA Net"
+      ],
+      "matchedChannelIds": [
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "75cd45b2c67c2f92a56808b1",
+        "ea5d3af8bc614e6eb0b2d057",
+        "f63527c71b10d3401bba4afc",
+        "3b55972a364d58383ee13248",
+        "e7b33ecf2085d7b6b98419af",
+        "03b92bf52741aea389bf5415"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "75cd45b2c67c2f92a56808b1",
+          "name": "Prima Sport 1 HD"
+        },
+        {
+          "id": "ea5d3af8bc614e6eb0b2d057",
+          "name": "Digi Sport 1 HD"
+        },
+        {
+          "id": "f63527c71b10d3401bba4afc",
+          "name": "Sky Sport Premier League HD"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "e7b33ecf2085d7b6b98419af",
+          "name": "Digi Sport 1 HD (1080i)"
+        },
+        {
+          "id": "03b92bf52741aea389bf5415",
+          "name": "Prima Sport 1 (576p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-14T01:00:00Z"
+    },
+    "football_401879208": {
+      "eventId": "football_401879208",
+      "homeTeam": "Coventry City",
+      "awayTeam": "Aston Villa",
+      "homeNorm": "coventry city",
+      "awayNorm": "aston villa",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T16:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "USA Net",
+        "Universo"
+      ],
+      "matchedChannelIds": [
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "75cd45b2c67c2f92a56808b1",
+        "ea5d3af8bc614e6eb0b2d057",
+        "f63527c71b10d3401bba4afc",
+        "3b55972a364d58383ee13248",
+        "e7b33ecf2085d7b6b98419af",
+        "03b92bf52741aea389bf5415"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "75cd45b2c67c2f92a56808b1",
+          "name": "Prima Sport 1 HD"
+        },
+        {
+          "id": "ea5d3af8bc614e6eb0b2d057",
+          "name": "Digi Sport 1 HD"
+        },
+        {
+          "id": "f63527c71b10d3401bba4afc",
+          "name": "Sky Sport Premier League HD"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "e7b33ecf2085d7b6b98419af",
+          "name": "Digi Sport 1 HD (1080i)"
+        },
+        {
+          "id": "03b92bf52741aea389bf5415",
+          "name": "Prima Sport 1 (576p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T22:30:00Z"
+    },
+    "football_401880089": {
+      "eventId": "football_401880089",
+      "homeTeam": "Wolverhampton Wanderers",
+      "awayTeam": "Millwall",
+      "homeNorm": "wolverhampton wanderers",
+      "awayNorm": "millwall",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.2",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "3b55972a364d58383ee13248",
+        "b0a9a83e4583e33e022a2d5c",
+        "4d70013095e34b55040caa6c",
+        "da30db71ec0f83de63f95daf",
+        "93c88b78def7519e7293f58d"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "b0a9a83e4583e33e022a2d5c",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "4d70013095e34b55040caa6c",
+          "name": "Sky Sports Football"
+        },
+        {
+          "id": "da30db71ec0f83de63f95daf",
+          "name": "CBS Sports Golazo Network"
+        },
+        {
+          "id": "93c88b78def7519e7293f58d",
+          "name": "CBS Sports Golazo Network (720p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:00:00Z"
+    },
+    "football_401880090": {
+      "eventId": "football_401880090",
+      "homeTeam": "West Ham United",
+      "awayTeam": "Bristol City",
+      "homeNorm": "west ham united",
+      "awayNorm": "bristol city",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.2",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "3b55972a364d58383ee13248",
+        "b0a9a83e4583e33e022a2d5c",
+        "4d70013095e34b55040caa6c",
+        "da30db71ec0f83de63f95daf",
+        "93c88b78def7519e7293f58d"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "b0a9a83e4583e33e022a2d5c",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "4d70013095e34b55040caa6c",
+          "name": "Sky Sports Football"
+        },
+        {
+          "id": "da30db71ec0f83de63f95daf",
+          "name": "CBS Sports Golazo Network"
+        },
+        {
+          "id": "93c88b78def7519e7293f58d",
+          "name": "CBS Sports Golazo Network (720p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:00:00Z"
+    },
+    "football_401880091": {
+      "eventId": "football_401880091",
+      "homeTeam": "Stoke City",
+      "awayTeam": "West Bromwich Albion",
+      "homeNorm": "stoke city",
+      "awayNorm": "west bromwich albion",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T12:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.2",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "3b55972a364d58383ee13248",
+        "b0a9a83e4583e33e022a2d5c",
+        "4d70013095e34b55040caa6c",
+        "da30db71ec0f83de63f95daf",
+        "93c88b78def7519e7293f58d"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "b0a9a83e4583e33e022a2d5c",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "4d70013095e34b55040caa6c",
+          "name": "Sky Sports Football"
+        },
+        {
+          "id": "da30db71ec0f83de63f95daf",
+          "name": "CBS Sports Golazo Network"
+        },
+        {
+          "id": "93c88b78def7519e7293f58d",
+          "name": "CBS Sports Golazo Network (720p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T18:30:00Z"
+    },
+    "football_401880092": {
+      "eventId": "football_401880092",
+      "homeTeam": "Sheffield United",
+      "awayTeam": "Burnley",
+      "homeNorm": "sheffield united",
+      "awayNorm": "burnley",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.2",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "3b55972a364d58383ee13248",
+        "b0a9a83e4583e33e022a2d5c",
+        "4d70013095e34b55040caa6c",
+        "da30db71ec0f83de63f95daf",
+        "93c88b78def7519e7293f58d"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "b0a9a83e4583e33e022a2d5c",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "4d70013095e34b55040caa6c",
+          "name": "Sky Sports Football"
+        },
+        {
+          "id": "da30db71ec0f83de63f95daf",
+          "name": "CBS Sports Golazo Network"
+        },
+        {
+          "id": "93c88b78def7519e7293f58d",
+          "name": "CBS Sports Golazo Network (720p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:00:00Z"
+    },
+    "football_401880093": {
+      "eventId": "football_401880093",
+      "homeTeam": "Queens Park Rangers",
+      "awayTeam": "Watford",
+      "homeNorm": "queens park rangers",
+      "awayNorm": "watford",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T12:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.2",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "3b55972a364d58383ee13248",
+        "b0a9a83e4583e33e022a2d5c",
+        "4d70013095e34b55040caa6c",
+        "da30db71ec0f83de63f95daf",
+        "93c88b78def7519e7293f58d"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "b0a9a83e4583e33e022a2d5c",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "4d70013095e34b55040caa6c",
+          "name": "Sky Sports Football"
+        },
+        {
+          "id": "da30db71ec0f83de63f95daf",
+          "name": "CBS Sports Golazo Network"
+        },
+        {
+          "id": "93c88b78def7519e7293f58d",
+          "name": "CBS Sports Golazo Network (720p)"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T18:30:00Z"
+    },
+    "football_401880094": {
+      "eventId": "football_401880094",
+      "homeTeam": "Preston North End",
+      "awayTeam": "Middlesbrough",
+      "homeNorm": "preston north end",
+      "awayNorm": "middlesbrough",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T12:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.2",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "3b55972a364d58383ee13248",
+        "b0a9a83e4583e33e022a2d5c",
+        "4d70013095e34b55040caa6c",
+        "da30db71ec0f83de63f95daf",
+        "93c88b78def7519e7293f58d"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "b0a9a83e4583e33e022a2d5c",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "4d70013095e34b55040caa6c",
+          "name": "Sky Sports Football"
+        },
+        {
+          "id": "da30db71ec0f83de63f95daf",
+          "name": "CBS Sports Golazo Network"
+        },
+        {
+          "id": "93c88b78def7519e7293f58d",
+          "name": "CBS Sports Golazo Network (720p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T18:30:00Z"
+    },
+    "football_401880095": {
+      "eventId": "football_401880095",
+      "homeTeam": "Portsmouth",
+      "awayTeam": "Birmingham City",
+      "homeNorm": "portsmouth",
+      "awayNorm": "birmingham city",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.2",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "3b55972a364d58383ee13248",
+        "b0a9a83e4583e33e022a2d5c",
+        "4d70013095e34b55040caa6c",
+        "da30db71ec0f83de63f95daf",
+        "93c88b78def7519e7293f58d"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "b0a9a83e4583e33e022a2d5c",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "4d70013095e34b55040caa6c",
+          "name": "Sky Sports Football"
+        },
+        {
+          "id": "da30db71ec0f83de63f95daf",
+          "name": "CBS Sports Golazo Network"
+        },
+        {
+          "id": "93c88b78def7519e7293f58d",
+          "name": "CBS Sports Golazo Network (720p)"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:00:00Z"
+    },
+    "football_401880096": {
+      "eventId": "football_401880096",
+      "homeTeam": "Lincoln City",
+      "awayTeam": "Norwich City",
+      "homeNorm": "lincoln city",
+      "awayNorm": "norwich city",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T14:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.2",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "3b55972a364d58383ee13248",
+        "b0a9a83e4583e33e022a2d5c",
+        "4d70013095e34b55040caa6c",
+        "da30db71ec0f83de63f95daf",
+        "93c88b78def7519e7293f58d"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "b0a9a83e4583e33e022a2d5c",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "4d70013095e34b55040caa6c",
+          "name": "Sky Sports Football"
+        },
+        {
+          "id": "da30db71ec0f83de63f95daf",
+          "name": "CBS Sports Golazo Network"
+        },
+        {
+          "id": "93c88b78def7519e7293f58d",
+          "name": "CBS Sports Golazo Network (720p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T20:00:00Z"
+    },
+    "football_401880097": {
+      "eventId": "football_401880097",
+      "homeTeam": "Charlton Athletic",
+      "awayTeam": "Swansea City",
+      "homeNorm": "charlton athletic",
+      "awayNorm": "swansea city",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.2",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "3b55972a364d58383ee13248",
+        "b0a9a83e4583e33e022a2d5c",
+        "4d70013095e34b55040caa6c",
+        "da30db71ec0f83de63f95daf",
+        "93c88b78def7519e7293f58d"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "b0a9a83e4583e33e022a2d5c",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "4d70013095e34b55040caa6c",
+          "name": "Sky Sports Football"
+        },
+        {
+          "id": "da30db71ec0f83de63f95daf",
+          "name": "CBS Sports Golazo Network"
+        },
+        {
+          "id": "93c88b78def7519e7293f58d",
+          "name": "CBS Sports Golazo Network (720p)"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:00:00Z"
+    },
+    "football_401880098": {
+      "eventId": "football_401880098",
+      "homeTeam": "Cardiff City",
+      "awayTeam": "Southampton",
+      "homeNorm": "cardiff city",
+      "awayNorm": "southampton",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.2",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "3b55972a364d58383ee13248",
+        "b0a9a83e4583e33e022a2d5c",
+        "4d70013095e34b55040caa6c",
+        "da30db71ec0f83de63f95daf",
+        "93c88b78def7519e7293f58d"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "b0a9a83e4583e33e022a2d5c",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "4d70013095e34b55040caa6c",
+          "name": "Sky Sports Football"
+        },
+        {
+          "id": "da30db71ec0f83de63f95daf",
+          "name": "CBS Sports Golazo Network"
+        },
+        {
+          "id": "93c88b78def7519e7293f58d",
+          "name": "CBS Sports Golazo Network (720p)"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:00:00Z"
+    },
+    "football_401880100": {
+      "eventId": "football_401880100",
+      "homeTeam": "Blackburn Rovers",
+      "awayTeam": "Derby County",
+      "homeNorm": "blackburn rovers",
+      "awayNorm": "derby county",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "eng.2",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "7b408a2c7072a68db3120561",
+        "3b55972a364d58383ee13248",
+        "b0a9a83e4583e33e022a2d5c",
+        "4d70013095e34b55040caa6c",
+        "da30db71ec0f83de63f95daf",
+        "93c88b78def7519e7293f58d"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "7b408a2c7072a68db3120561",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "b0a9a83e4583e33e022a2d5c",
+          "name": "Golazo Network (720p)"
+        },
+        {
+          "id": "4d70013095e34b55040caa6c",
+          "name": "Sky Sports Football"
+        },
+        {
+          "id": "da30db71ec0f83de63f95daf",
+          "name": "CBS Sports Golazo Network"
+        },
+        {
+          "id": "93c88b78def7519e7293f58d",
+          "name": "CBS Sports Golazo Network (720p)"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:00:00Z"
+    },
+    "football_401882288": {
+      "eventId": "football_401882288",
+      "homeTeam": "Real Oviedo",
+      "awayTeam": "Real Sociedad II",
+      "homeNorm": "real oviedo",
+      "awayNorm": "real sociedad ii",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T17:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T23:30:00Z"
+    },
+    "football_401882289": {
+      "eventId": "football_401882289",
+      "homeTeam": "Eldense",
+      "awayTeam": "FC Andorra",
+      "homeNorm": "eldense",
+      "awayNorm": "fc andorra",
+      "matchDateUtc": "2026-12-14",
+      "startTimeUtc": "2026-12-14T19:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-15T01:30:00Z"
+    },
+    "football_401882767": {
+      "eventId": "football_401882767",
+      "homeTeam": "Villarreal",
+      "awayTeam": "Rayo Vallecano",
+      "homeNorm": "villarreal",
+      "awayNorm": "rayo vallecano",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:15:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "esp.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN Deportes",
+        "ESPN+"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3b3ed0c1ad176dfbeb49b277",
+        "ec5f84d32f9a5b9853561fc2",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3b3ed0c1ad176dfbeb49b277",
+          "name": "Max Sport 4"
+        },
+        {
+          "id": "ec5f84d32f9a5b9853561fc2",
+          "name": "ESPN 2 Latin America Colombia ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:15:00Z"
+    },
+    "football_401882768": {
+      "eventId": "football_401882768",
+      "homeTeam": "Real Sociedad",
+      "awayTeam": "Getafe",
+      "homeNorm": "real sociedad",
+      "awayNorm": "getafe",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T17:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "esp.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN Deportes",
+        "ESPN+"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3b3ed0c1ad176dfbeb49b277",
+        "ec5f84d32f9a5b9853561fc2",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3b3ed0c1ad176dfbeb49b277",
+          "name": "Max Sport 4"
+        },
+        {
+          "id": "ec5f84d32f9a5b9853561fc2",
+          "name": "ESPN 2 Latin America Colombia ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T23:30:00Z"
+    },
+    "football_401882769": {
+      "eventId": "football_401882769",
+      "homeTeam": "Real Madrid",
+      "awayTeam": "Osasuna",
+      "homeNorm": "real madrid",
+      "awayNorm": "osasuna",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T20:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "esp.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN Deportes",
+        "ESPN+"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3b3ed0c1ad176dfbeb49b277",
+        "ec5f84d32f9a5b9853561fc2",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3b3ed0c1ad176dfbeb49b277",
+          "name": "Max Sport 4"
+        },
+        {
+          "id": "ec5f84d32f9a5b9853561fc2",
+          "name": "ESPN 2 Latin America Colombia ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-14T02:00:00Z"
+    },
+    "football_401882770": {
+      "eventId": "football_401882770",
+      "homeTeam": "Málaga",
+      "awayTeam": "Barcelona",
+      "homeNorm": "malaga",
+      "awayNorm": "barcelona",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T17:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "esp.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN Deportes",
+        "ESPN+"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3b3ed0c1ad176dfbeb49b277",
+        "ec5f84d32f9a5b9853561fc2",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3b3ed0c1ad176dfbeb49b277",
+          "name": "Max Sport 4"
+        },
+        {
+          "id": "ec5f84d32f9a5b9853561fc2",
+          "name": "ESPN 2 Latin America Colombia ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T23:30:00Z"
+    },
+    "football_401882771": {
+      "eventId": "football_401882771",
+      "homeTeam": "Levante",
+      "awayTeam": "Alavés",
+      "homeNorm": "levante",
+      "awayNorm": "alaves",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T13:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "esp.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN Deportes",
+        "ESPN+"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3b3ed0c1ad176dfbeb49b277",
+        "ec5f84d32f9a5b9853561fc2",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3b3ed0c1ad176dfbeb49b277",
+          "name": "Max Sport 4"
+        },
+        {
+          "id": "ec5f84d32f9a5b9853561fc2",
+          "name": "ESPN 2 Latin America Colombia ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T19:00:00Z"
+    },
+    "football_401882772": {
+      "eventId": "football_401882772",
+      "homeTeam": "Espanyol",
+      "awayTeam": "Celta Vigo",
+      "homeNorm": "espanyol",
+      "awayNorm": "celta vigo",
+      "matchDateUtc": "2026-12-14",
+      "startTimeUtc": "2026-12-14T20:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "esp.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN Deportes",
+        "ESPN+"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3b3ed0c1ad176dfbeb49b277",
+        "ec5f84d32f9a5b9853561fc2",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3b3ed0c1ad176dfbeb49b277",
+          "name": "Max Sport 4"
+        },
+        {
+          "id": "ec5f84d32f9a5b9853561fc2",
+          "name": "ESPN 2 Latin America Colombia ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-15T02:00:00Z"
+    },
+    "football_401882774": {
+      "eventId": "football_401882774",
+      "homeTeam": "Deportivo",
+      "awayTeam": "Athletic Club",
+      "homeNorm": "deportivo",
+      "awayNorm": "athletic club",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T15:15:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "esp.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN Deportes",
+        "ESPN+"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3b3ed0c1ad176dfbeb49b277",
+        "ec5f84d32f9a5b9853561fc2",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3b3ed0c1ad176dfbeb49b277",
+          "name": "Max Sport 4"
+        },
+        {
+          "id": "ec5f84d32f9a5b9853561fc2",
+          "name": "ESPN 2 Latin America Colombia ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T21:15:00Z"
+    },
+    "football_401882775": {
+      "eventId": "football_401882775",
+      "homeTeam": "Real Betis",
+      "awayTeam": "Racing Santander",
+      "homeNorm": "real betis",
+      "awayNorm": "racing santander",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T20:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "esp.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN Deportes",
+        "ESPN+"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3b3ed0c1ad176dfbeb49b277",
+        "ec5f84d32f9a5b9853561fc2",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3b3ed0c1ad176dfbeb49b277",
+          "name": "Max Sport 4"
+        },
+        {
+          "id": "ec5f84d32f9a5b9853561fc2",
+          "name": "ESPN 2 Latin America Colombia ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T02:00:00Z"
+    },
+    "football_401882776": {
+      "eventId": "football_401882776",
+      "homeTeam": "Atlético Madrid",
+      "awayTeam": "Valencia",
+      "homeNorm": "atletico madrid",
+      "awayNorm": "valencia",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T13:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "esp.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN Deportes",
+        "ESPN+"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3b3ed0c1ad176dfbeb49b277",
+        "ec5f84d32f9a5b9853561fc2",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "a93c8f5b1d056897d728f1b3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3b3ed0c1ad176dfbeb49b277",
+          "name": "Max Sport 4"
+        },
+        {
+          "id": "ec5f84d32f9a5b9853561fc2",
+          "name": "ESPN 2 Latin America Colombia ()"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "a93c8f5b1d056897d728f1b3",
+          "name": "Digi Sport 2"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T19:00:00Z"
+    },
+    "football_401883088": {
+      "eventId": "football_401883088",
+      "homeTeam": "Mallorca",
+      "awayTeam": "Burgos",
+      "homeNorm": "mallorca",
+      "awayNorm": "burgos",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T17:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T23:30:00Z"
+    },
+    "football_401883089": {
+      "eventId": "football_401883089",
+      "homeTeam": "Leganés",
+      "awayTeam": "Ceuta",
+      "homeNorm": "leganes",
+      "awayNorm": "ceuta",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T13:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T19:00:00Z"
+    },
+    "football_401883090": {
+      "eventId": "football_401883090",
+      "homeTeam": "Granada",
+      "awayTeam": "Girona",
+      "homeNorm": "granada",
+      "awayNorm": "girona",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T15:15:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T21:15:00Z"
+    },
+    "football_401883092": {
+      "eventId": "football_401883092",
+      "homeTeam": "Córdoba",
+      "awayTeam": "Castellón",
+      "homeNorm": "cordoba",
+      "awayNorm": "castellon",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T17:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T23:30:00Z"
+    },
+    "football_401883093": {
+      "eventId": "football_401883093",
+      "homeTeam": "Cádiz",
+      "awayTeam": "CD Sabadell",
+      "homeNorm": "cadiz",
+      "awayNorm": "cd sabadell",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T15:15:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T21:15:00Z"
+    },
+    "football_401883301": {
+      "eventId": "football_401883301",
+      "homeTeam": "Las Palmas",
+      "awayTeam": "RC Celta Fortuna",
+      "homeNorm": "las palmas",
+      "awayNorm": "rc celta fortuna",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T20:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T02:00:00Z"
+    },
+    "football_401884701": {
+      "eventId": "football_401884701",
+      "homeTeam": "SC Paderborn 07",
+      "awayTeam": "SV Elversberg",
+      "homeNorm": "sc paderborn 07",
+      "awayNorm": "sv elversberg",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T14:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ger.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Fandango"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "b3ad27f6c4fcddef46d880d7",
+        "da753254f6711815dc88de1e"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        },
+        {
+          "id": "da753254f6711815dc88de1e",
+          "name": "Eleven Sports 2 HD"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T20:30:00Z"
+    },
+    "football_401884702": {
+      "eventId": "football_401884702",
+      "homeTeam": "Werder Bremen",
+      "awayTeam": "Bayer Leverkusen",
+      "homeNorm": "werder bremen",
+      "awayNorm": "bayer leverkusen",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T18:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ger.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Fandango"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "b3ad27f6c4fcddef46d880d7",
+        "da753254f6711815dc88de1e"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        },
+        {
+          "id": "da753254f6711815dc88de1e",
+          "name": "Eleven Sports 2 HD"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-14T00:30:00Z"
+    },
+    "football_401884703": {
+      "eventId": "football_401884703",
+      "homeTeam": "FC Cologne",
+      "awayTeam": "RB Leipzig",
+      "homeNorm": "fc cologne",
+      "awayNorm": "rb leipzig",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T14:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ger.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Fandango"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "b3ad27f6c4fcddef46d880d7",
+        "da753254f6711815dc88de1e"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        },
+        {
+          "id": "da753254f6711815dc88de1e",
+          "name": "Eleven Sports 2 HD"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T20:30:00Z"
+    },
+    "football_401884705": {
+      "eventId": "football_401884705",
+      "homeTeam": "Borussia Mönchengladbach",
+      "awayTeam": "Eintracht Frankfurt",
+      "homeNorm": "borussia monchengladbach",
+      "awayNorm": "eintracht frankfurt",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T17:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ger.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Fandango"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "b3ad27f6c4fcddef46d880d7",
+        "da753254f6711815dc88de1e"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        },
+        {
+          "id": "da753254f6711815dc88de1e",
+          "name": "Eleven Sports 2 HD"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T23:30:00Z"
+    },
+    "football_401884706": {
+      "eventId": "football_401884706",
+      "homeTeam": "Mainz",
+      "awayTeam": "SC Freiburg",
+      "homeNorm": "mainz",
+      "awayNorm": "sc freiburg",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T14:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ger.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Fandango"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "b3ad27f6c4fcddef46d880d7",
+        "da753254f6711815dc88de1e"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        },
+        {
+          "id": "da753254f6711815dc88de1e",
+          "name": "Eleven Sports 2 HD"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T20:30:00Z"
+    },
+    "football_401884707": {
+      "eventId": "football_401884707",
+      "homeTeam": "TSG Hoffenheim",
+      "awayTeam": "Bayern Munich",
+      "homeNorm": "tsg hoffenheim",
+      "awayNorm": "bayern munich",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T16:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ger.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Fandango"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "b3ad27f6c4fcddef46d880d7",
+        "da753254f6711815dc88de1e"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        },
+        {
+          "id": "da753254f6711815dc88de1e",
+          "name": "Eleven Sports 2 HD"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T22:30:00Z"
+    },
+    "football_401884708": {
+      "eventId": "football_401884708",
+      "homeTeam": "VfB Stuttgart",
+      "awayTeam": "1. FC Union Berlin",
+      "homeNorm": "vfb stuttgart",
+      "awayNorm": "1 fc union berlin",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T14:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ger.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Fandango"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "b3ad27f6c4fcddef46d880d7",
+        "da753254f6711815dc88de1e"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        },
+        {
+          "id": "da753254f6711815dc88de1e",
+          "name": "Eleven Sports 2 HD"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T20:30:00Z"
+    },
+    "football_401884709": {
+      "eventId": "football_401884709",
+      "homeTeam": "Borussia Dortmund",
+      "awayTeam": "FC Augsburg",
+      "homeNorm": "borussia dortmund",
+      "awayNorm": "fc augsburg",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T14:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ger.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Fandango"
+      ],
+      "matchedChannelIds": [
+        "215dd8a85f463bc88fbcdacd",
+        "ff3bd9598eb17943cc841a68",
+        "3a546d619fc16c1d3b1466fc",
+        "d8e8b6013243192fd7dd6f28",
+        "cd5840d218b108697a660ae5",
+        "cbd491d2ec10802246fe9d18",
+        "b3ad27f6c4fcddef46d880d7",
+        "da753254f6711815dc88de1e"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "215dd8a85f463bc88fbcdacd",
+          "name": "Eleven Sports 1 Ⓢ"
+        },
+        {
+          "id": "ff3bd9598eb17943cc841a68",
+          "name": "Eleven Sports 2 (1080p)"
+        },
+        {
+          "id": "3a546d619fc16c1d3b1466fc",
+          "name": "Eleven Sports 1"
+        },
+        {
+          "id": "d8e8b6013243192fd7dd6f28",
+          "name": "Eleven Sports 2 ()"
+        },
+        {
+          "id": "cd5840d218b108697a660ae5",
+          "name": "Digi Sport 1"
+        },
+        {
+          "id": "cbd491d2ec10802246fe9d18",
+          "name": "Prima Sport 1 ()"
+        },
+        {
+          "id": "b3ad27f6c4fcddef46d880d7",
+          "name": "Eleven Sports 1 HD"
+        },
+        {
+          "id": "da753254f6711815dc88de1e",
+          "name": "Eleven Sports 2 HD"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T20:30:00Z"
+    },
+    "football_401892123": {
+      "eventId": "football_401892123",
+      "homeTeam": "Western Sydney Wanderers FC",
+      "awayTeam": "Wellington Phoenix",
+      "homeNorm": "western sydney wanderers fc",
+      "awayNorm": "wellington phoenix",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T08:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T14:00:00Z"
+    },
+    "football_401892124": {
+      "eventId": "football_401892124",
+      "homeTeam": "Melbourne Victory",
+      "awayTeam": "Newcastle Jets",
+      "homeNorm": "melbourne victory",
+      "awayNorm": "newcastle jets",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T08:40:00Z",
+      "status": "LIVE",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T14:40:00Z"
+    },
+    "football_401900855": {
+      "eventId": "football_401900855",
+      "homeTeam": "Neom SC",
+      "awayTeam": "Al Taawoun",
+      "homeNorm": "neom sc",
+      "awayNorm": "al taawoun",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T12:40:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ksa.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "5de0a43977e0215932fbb1eb",
+        "4a3b6e4cfa5c97c0e6e9592d",
+        "38abe0be13ab0ea0ca1923ce",
+        "d7344778687d245166858e9a",
+        "f677a105b9ea26edaffe2222",
+        "98cc922c134cc5d398a5d3b4",
+        "699fd7eaa2e7d7591c07ab94",
+        "bf4b8005187e22150da8c70f"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "5de0a43977e0215932fbb1eb",
+          "name": "Sportitalia Solocalcio ()"
+        },
+        {
+          "id": "4a3b6e4cfa5c97c0e6e9592d",
+          "name": "BAND SPORTS"
+        },
+        {
+          "id": "38abe0be13ab0ea0ca1923ce",
+          "name": "Fox Sports 1 ()"
+        },
+        {
+          "id": "d7344778687d245166858e9a",
+          "name": "DAZN 1 HD"
+        },
+        {
+          "id": "f677a105b9ea26edaffe2222",
+          "name": "Band Sports (1080p)"
+        },
+        {
+          "id": "98cc922c134cc5d398a5d3b4",
+          "name": "Fox Sports 1 (720p)"
+        },
+        {
+          "id": "699fd7eaa2e7d7591c07ab94",
+          "name": "HTSpor TV (1080p)"
+        },
+        {
+          "id": "bf4b8005187e22150da8c70f",
+          "name": "Band Sports (720p)"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T18:40:00Z"
+    },
+    "football_401900858": {
+      "eventId": "football_401900858",
+      "homeTeam": "Al Nassr",
+      "awayTeam": "Al Shabab",
+      "homeNorm": "al nassr",
+      "awayNorm": "al shabab",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T16:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ksa.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "5de0a43977e0215932fbb1eb",
+        "4a3b6e4cfa5c97c0e6e9592d",
+        "38abe0be13ab0ea0ca1923ce",
+        "d7344778687d245166858e9a",
+        "f677a105b9ea26edaffe2222",
+        "98cc922c134cc5d398a5d3b4",
+        "699fd7eaa2e7d7591c07ab94",
+        "bf4b8005187e22150da8c70f"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "5de0a43977e0215932fbb1eb",
+          "name": "Sportitalia Solocalcio ()"
+        },
+        {
+          "id": "4a3b6e4cfa5c97c0e6e9592d",
+          "name": "BAND SPORTS"
+        },
+        {
+          "id": "38abe0be13ab0ea0ca1923ce",
+          "name": "Fox Sports 1 ()"
+        },
+        {
+          "id": "d7344778687d245166858e9a",
+          "name": "DAZN 1 HD"
+        },
+        {
+          "id": "f677a105b9ea26edaffe2222",
+          "name": "Band Sports (1080p)"
+        },
+        {
+          "id": "98cc922c134cc5d398a5d3b4",
+          "name": "Fox Sports 1 (720p)"
+        },
+        {
+          "id": "699fd7eaa2e7d7591c07ab94",
+          "name": "HTSpor TV (1080p)"
+        },
+        {
+          "id": "bf4b8005187e22150da8c70f",
+          "name": "Band Sports (720p)"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T22:00:00Z"
+    },
+    "football_401900861": {
+      "eventId": "football_401900861",
+      "homeTeam": "Al Ettifaq",
+      "awayTeam": "Al Hazem",
+      "homeNorm": "al ettifaq",
+      "awayNorm": "al hazem",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T14:25:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "ksa.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [],
+      "matchedChannelIds": [
+        "5de0a43977e0215932fbb1eb",
+        "4a3b6e4cfa5c97c0e6e9592d",
+        "38abe0be13ab0ea0ca1923ce",
+        "d7344778687d245166858e9a",
+        "f677a105b9ea26edaffe2222",
+        "98cc922c134cc5d398a5d3b4",
+        "699fd7eaa2e7d7591c07ab94",
+        "bf4b8005187e22150da8c70f"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "5de0a43977e0215932fbb1eb",
+          "name": "Sportitalia Solocalcio ()"
+        },
+        {
+          "id": "4a3b6e4cfa5c97c0e6e9592d",
+          "name": "BAND SPORTS"
+        },
+        {
+          "id": "38abe0be13ab0ea0ca1923ce",
+          "name": "Fox Sports 1 ()"
+        },
+        {
+          "id": "d7344778687d245166858e9a",
+          "name": "DAZN 1 HD"
+        },
+        {
+          "id": "f677a105b9ea26edaffe2222",
+          "name": "Band Sports (1080p)"
+        },
+        {
+          "id": "98cc922c134cc5d398a5d3b4",
+          "name": "Fox Sports 1 (720p)"
+        },
+        {
+          "id": "699fd7eaa2e7d7591c07ab94",
+          "name": "HTSpor TV (1080p)"
+        },
+        {
+          "id": "bf4b8005187e22150da8c70f",
+          "name": "Band Sports (720p)"
+        }
+      ],
+      "coverageSource": "COMPETITION_FALLBACK",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T20:25:00Z"
+    },
+    "football_401902845": {
+      "eventId": "football_401902845",
+      "homeTeam": "West Ham United",
+      "awayTeam": "Aston Villa",
+      "homeNorm": "west ham united",
+      "awayNorm": "aston villa",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T14:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T20:00:00Z"
+    },
+    "football_401902847": {
+      "eventId": "football_401902847",
+      "homeTeam": "Crystal Palace",
+      "awayTeam": "Manchester City",
+      "homeNorm": "crystal palace",
+      "awayNorm": "manchester city",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T12:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T18:00:00Z"
+    },
+    "football_401902848": {
+      "eventId": "football_401902848",
+      "homeTeam": "Chelsea",
+      "awayTeam": "London City Lionesses",
+      "homeNorm": "chelsea",
+      "awayNorm": "london city lionesses",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T12:45:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T18:45:00Z"
+    },
+    "football_401902849": {
+      "eventId": "football_401902849",
+      "homeTeam": "Birmingham City",
+      "awayTeam": "Liverpool",
+      "homeNorm": "birmingham city",
+      "awayNorm": "liverpool",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T14:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T20:00:00Z"
+    },
+    "football_401902850": {
+      "eventId": "football_401902850",
+      "homeTeam": "Manchester United",
+      "awayTeam": "Brighton & Hove Albion",
+      "homeNorm": "manchester united",
+      "awayNorm": "brighton and hove albion",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T12:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Paramount+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T18:00:00Z"
+    },
+    "football_401913221": {
+      "eventId": "football_401913221",
+      "homeTeam": "Central Coast Mariners",
+      "awayTeam": "Brisbane Roar",
+      "homeNorm": "central coast mariners",
+      "awayNorm": "brisbane roar",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T06:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T12:00:00Z"
+    },
+    "football_401913222": {
+      "eventId": "football_401913222",
+      "homeTeam": "Perth Glory",
+      "awayTeam": "Melbourne City",
+      "homeNorm": "perth glory",
+      "awayNorm": "melbourne city",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T09:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN+"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T15:00:00Z"
+    },
+    "football_401930977": {
+      "eventId": "football_401930977",
+      "homeTeam": "United States",
+      "awayTeam": "Jamaica",
+      "homeNorm": "united states",
+      "awayNorm": "jamaica",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T20:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "TNT"
+      ],
+      "matchedChannelIds": [
+        "4bc6c56e4c4f9d17deffdc89",
+        "a671d02c7bc676212c2629cc",
+        "560b3640afe55e31f38a158d",
+        "d367d67075e147dfbede8a0f",
+        "cb7de334e49410b670b8f83b",
+        "08e8101f849ccf6f458845de",
+        "ee16bcef85cb87e4d5c48ee7",
+        "9771df6dac3b6ff36493c5d1"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "4bc6c56e4c4f9d17deffdc89",
+          "name": "TNT Sports Premium ArgentinaHD ()"
+        },
+        {
+          "id": "a671d02c7bc676212c2629cc",
+          "name": "TNT Sports (Argentina)"
+        },
+        {
+          "id": "560b3640afe55e31f38a158d",
+          "name": "TNT Sports (Argentina)"
+        },
+        {
+          "id": "d367d67075e147dfbede8a0f",
+          "name": "TNT Sports (Argentina) SD (576p)"
+        },
+        {
+          "id": "cb7de334e49410b670b8f83b",
+          "name": "TNT Sports Premium ArgentinaHD (1080p)"
+        },
+        {
+          "id": "08e8101f849ccf6f458845de",
+          "name": "TNT Sport 1 UK TEST"
+        },
+        {
+          "id": "ee16bcef85cb87e4d5c48ee7",
+          "name": "TNT Sport 2 UK TEST"
+        },
+        {
+          "id": "9771df6dac3b6ff36493c5d1",
+          "name": "TNT Sport 3 UK TEST"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-14T02:30:00Z"
+    },
+    "football_401931575": {
+      "eventId": "football_401931575",
+      "homeTeam": "Palmeiras",
+      "awayTeam": "Mamelodi Sundowns",
+      "homeNorm": "palmeiras",
+      "awayNorm": "mamelodi sundowns",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T17:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "beIn Sports"
+      ],
+      "matchedChannelIds": [
+        "43c1d5296245c6c20556d5d0",
+        "f01c004a3ebd8fb3029feaa4",
+        "5357d9664df8ff1774853a16",
+        "016eb0a10eb4b5fc7afb7470",
+        "1318ce1d7781a7c99df65225",
+        "f0d22a5eb18adb38f7ff40b6",
+        "668591a4597058b4bc1a773b",
+        "f990bfb758bbc94d17828269",
+        "1557a12eb3a9f1012e76eb07",
+        "0c59d09947a29935ff3d5d25",
+        "3b55972a364d58383ee13248",
+        "6c8464c22fa5cfe7b9f666a1",
+        "a679b634da71e88034eb14ec",
+        "6bfbb78d3a89fa347bd7d905",
+        "aa7db48cd9e3f1f4ae72d4fd",
+        "7727d9b6c28376f7da1389e4",
+        "ecf79fc5cbef18efe15b7643",
+        "5486074c343e8c53539055c3"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "43c1d5296245c6c20556d5d0",
+          "name": "BeIN Sports XTRA (1080p)"
+        },
+        {
+          "id": "f01c004a3ebd8fb3029feaa4",
+          "name": "beIN SPORTS XTRA (1080p)"
+        },
+        {
+          "id": "5357d9664df8ff1774853a16",
+          "name": "BeIN Sports XTRA (1080p)"
+        },
+        {
+          "id": "016eb0a10eb4b5fc7afb7470",
+          "name": "beIN SPORTS XTRA (1080p)"
+        },
+        {
+          "id": "1318ce1d7781a7c99df65225",
+          "name": "BeIN Sports XTRA en Espanol (1080p)"
+        },
+        {
+          "id": "f0d22a5eb18adb38f7ff40b6",
+          "name": "beIN Sports XTRA en Espanol (1080p)"
+        },
+        {
+          "id": "668591a4597058b4bc1a773b",
+          "name": "BeIN SPORTS XTRA () [Geo-blocked]"
+        },
+        {
+          "id": "f990bfb758bbc94d17828269",
+          "name": "BeIN Sports XTRA ()"
+        },
+        {
+          "id": "1557a12eb3a9f1012e76eb07",
+          "name": "beIN SPORTS XTRA ()"
+        },
+        {
+          "id": "0c59d09947a29935ff3d5d25",
+          "name": "beIN SPORTS XTRA en Espanol ()"
+        },
+        {
+          "id": "3b55972a364d58383ee13248",
+          "name": "beIN Sports English 1 (576p)"
+        },
+        {
+          "id": "6c8464c22fa5cfe7b9f666a1",
+          "name": "beIN Sports English 2 (576p)"
+        },
+        {
+          "id": "a679b634da71e88034eb14ec",
+          "name": "beIN Sports English 3 (576p)"
+        },
+        {
+          "id": "6bfbb78d3a89fa347bd7d905",
+          "name": "BeIN SPORTS XTRA (1080p) [Geo-blocked]"
+        },
+        {
+          "id": "aa7db48cd9e3f1f4ae72d4fd",
+          "name": "BeIN SPORTS XTRA en Espanol (720p) [Geo-blocked]"
+        },
+        {
+          "id": "7727d9b6c28376f7da1389e4",
+          "name": "beIN Sports USA (576p)"
+        },
+        {
+          "id": "ecf79fc5cbef18efe15b7643",
+          "name": "Bein Sport Xtra ñ"
+        },
+        {
+          "id": "5486074c343e8c53539055c3",
+          "name": "Bein Sport Xtra ñ"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T23:00:00Z"
+    },
+    "football_401932625": {
+      "eventId": "football_401932625",
+      "homeTeam": "Marshall",
+      "awayTeam": "Oregon State",
+      "homeNorm": "marshall",
+      "awayNorm": "oregon state",
+      "matchDateUtc": "2026-12-15",
+      "startTimeUtc": "2026-12-15T00:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPNU"
+      ],
+      "matchedChannelIds": [
+        "5915d4848f73f120deb9754e",
+        "b78dc65c4f77428a461eb4e9"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "5915d4848f73f120deb9754e",
+          "name": "ESPNU ()"
+        },
+        {
+          "id": "b78dc65c4f77428a461eb4e9",
+          "name": "ESPNU HD (720p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-15T06:00:00Z"
+    },
+    "football_401932693": {
+      "eventId": "football_401932693",
+      "homeTeam": "Vanderbilt",
+      "awayTeam": "Duke",
+      "homeNorm": "vanderbilt",
+      "awayNorm": "duke",
+      "matchDateUtc": "2026-12-14",
+      "startTimeUtc": "2026-12-14T00:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "ESPN2"
+      ],
+      "matchedChannelIds": [
+        "f78bdd775c66c1bacaf79bea",
+        "ec5f84d32f9a5b9853561fc2",
+        "bf3996d88bf13d7c763ed9ad",
+        "d5283a568cd89a56f893e315",
+        "0a6883681249084adc4ad474",
+        "0bad550f74bf50d9e0071463"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "f78bdd775c66c1bacaf79bea",
+          "name": "ESPN 2 HD (720p)"
+        },
+        {
+          "id": "ec5f84d32f9a5b9853561fc2",
+          "name": "ESPN 2 Latin America Colombia ()"
+        },
+        {
+          "id": "bf3996d88bf13d7c763ed9ad",
+          "name": "ESPN 2 (United States) ()"
+        },
+        {
+          "id": "d5283a568cd89a56f893e315",
+          "name": "ESPN 2 Latin America Argentina"
+        },
+        {
+          "id": "0a6883681249084adc4ad474",
+          "name": "ESPN 2 Latin America Colombia (1080p)"
+        },
+        {
+          "id": "0bad550f74bf50d9e0071463",
+          "name": "ESPN 2 Latin America Colombia (1080p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-14T06:00:00Z"
+    },
+    "football_401938605": {
+      "eventId": "football_401938605",
+      "homeTeam": "Lexington SC",
+      "awayTeam": "Sporting Jax",
+      "homeNorm": "lexington sc",
+      "awayNorm": "sporting jax",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T17:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Peacock"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-12T23:00:00Z"
+    },
+    "football_401938766": {
+      "eventId": "football_401938766",
+      "homeTeam": "New England Revolution",
+      "awayTeam": "Charlotte FC",
+      "homeNorm": "new england revolution",
+      "awayNorm": "charlotte fc",
+      "matchDateUtc": "2026-12-12",
+      "startTimeUtc": "2026-12-12T23:30:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "usa.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Apple TV"
+      ],
+      "matchedChannelIds": [
+        "38abe0be13ab0ea0ca1923ce",
+        "98cc922c134cc5d398a5d3b4",
+        "8ffe5ec35e3717b3caf6042c"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "38abe0be13ab0ea0ca1923ce",
+          "name": "Fox Sports 1 ()"
+        },
+        {
+          "id": "98cc922c134cc5d398a5d3b4",
+          "name": "Fox Sports 1 (720p)"
+        },
+        {
+          "id": "8ffe5ec35e3717b3caf6042c",
+          "name": "Fox Deportes (720p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T05:30:00Z"
+    },
+    "football_401938810": {
+      "eventId": "football_401938810",
+      "homeTeam": "Vancouver Whitecaps",
+      "awayTeam": "St. Louis CITY SC",
+      "homeNorm": "vancouver whitecaps",
+      "awayNorm": "st louis city sc",
+      "matchDateUtc": "2026-12-13",
+      "startTimeUtc": "2026-12-13T02:00:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "usa.1",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Apple TV"
+      ],
+      "matchedChannelIds": [
+        "38abe0be13ab0ea0ca1923ce",
+        "98cc922c134cc5d398a5d3b4",
+        "8ffe5ec35e3717b3caf6042c"
+      ],
+      "matchedChannelRefs": [
+        {
+          "id": "38abe0be13ab0ea0ca1923ce",
+          "name": "Fox Sports 1 ()"
+        },
+        {
+          "id": "98cc922c134cc5d398a5d3b4",
+          "name": "Fox Sports 1 (720p)"
+        },
+        {
+          "id": "8ffe5ec35e3717b3caf6042c",
+          "name": "Fox Deportes (720p)"
+        }
+      ],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-13T08:00:00Z"
+    },
+    "football_401938872": {
+      "eventId": "football_401938872",
+      "homeTeam": "Guadalajara",
+      "awayTeam": "Cruz Azul",
+      "homeNorm": "guadalajara",
+      "awayNorm": "cruz azul",
+      "matchDateUtc": "2026-12-14",
+      "startTimeUtc": "2026-12-14T02:07:00Z",
+      "status": "UPCOMING",
+      "competitionSlug": "all",
+      "liveSoccerTvUrl": "",
+      "broadcastChannels": [
+        "Tele"
+      ],
+      "matchedChannelIds": [],
+      "matchedChannelRefs": [],
+      "coverageSource": "ESPN",
+      "updatedAtUtc": "2026-12-12T08:51:07Z",
+      "expiresAtUtc": "2026-12-14T08:07:00Z"
+    }
+  }
+}

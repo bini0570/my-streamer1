@@ -1,0 +1,6 @@
+{
+  "name": "Bini Stream",
+  "description": "Broadcast-grade IPTV player with bundled M3U channel browsing and a real-time Football, Basketball, and UFC sports center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

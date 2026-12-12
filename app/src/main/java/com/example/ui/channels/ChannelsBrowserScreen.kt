@@ -1,0 +1,646 @@
+package com.example.ui.channels
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.R
+import com.example.data.cache.PermanentIconRequests
+import com.example.data.epg.EpgIndex
+import com.example.data.local.entities.ChannelEntity
+import com.example.ui.components.ChannelLogoBox
+import com.example.ui.components.EmptyStatePanel
+import com.example.ui.components.LocalHasFixedTopBanner
+import com.example.ui.theme.BroadcastAmber
+import com.example.ui.theme.BroadcastBannerTop
+import com.example.ui.theme.BroadcastDeepEmerald
+import com.example.ui.theme.BroadcastElevated
+import com.example.ui.theme.BroadcastEmerald
+import com.example.ui.theme.BroadcastHairline
+import com.example.ui.theme.BroadcastObsidian
+import com.example.ui.theme.BroadcastOnAccent
+import com.example.ui.theme.BroadcastSurface
+import com.example.ui.theme.BroadcastTextPrimary
+import com.example.ui.theme.BroadcastTextSecondary
+import com.example.ui.theme.BroadcastTextTertiary
+import com.example.ui.theme.LocalBroadcastPalette
+
+private const val CHIP_ALL = "__ALL__"
+private const val CHIP_TODAY_GAMES = "__TODAY_GAMES__"
+private const val CHIP_FAVORITES = "__FAVORITES__"
+
+@Composable
+fun ChannelsBrowserScreen(
+    channels: List<ChannelEntity>,
+    epgIndex: EpgIndex,
+    onChannelClick: (ChannelEntity) -> Unit,
+    onToggleFavoriteChannel: (ChannelEntity) -> Unit,
+    onBack: (() -> Unit)? = null,
+    hasPlaylistChannels: Boolean = channels.isNotEmpty(),
+    isLoadingMatches: Boolean = false,
+    matchLabelsByChannelId: Map<String, String> = emptyMap(),
+    precomputedBrandIndex: TvBrandIndex? = null,
+    modifier: Modifier = Modifier
+) {
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var selectedChip by rememberSaveable { mutableStateOf(CHIP_ALL) }
+    val palette = LocalBroadcastPalette.current
+    val hasFixedBanner = LocalHasFixedTopBanner.current
+
+    val brandIndex by produceState(
+        initialValue = precomputedBrandIndex ?: if (channels.size <= 150) {
+            TvBrandClassifier.buildBrandIndex(channels)
+        } else {
+            TvBrandIndex(emptyList(), emptyMap())
+        },
+        key1 = channels,
+        key2 = precomputedBrandIndex
+    ) {
+        value = precomputedBrandIndex ?: if (channels.size <= 150) {
+            TvBrandClassifier.buildBrandIndex(channels)
+        } else {
+            withContext(Dispatchers.Default) {
+                TvBrandClassifier.buildBrandIndex(channels)
+            }
+        }
+    }
+
+    val brandCategories = brandIndex.categories
+
+    val hasMixedPlaylistAndMatches = remember(channels, matchLabelsByChannelId) {
+        matchLabelsByChannelId.isNotEmpty() && channels.any { it.id !in matchLabelsByChannelId }
+    }
+
+    LaunchedEffect(brandCategories, hasMixedPlaylistAndMatches) {
+        if (selectedChip != CHIP_ALL &&
+            selectedChip != CHIP_FAVORITES &&
+            !(selectedChip == CHIP_TODAY_GAMES && hasMixedPlaylistAndMatches) &&
+            brandCategories.none { it.name.equals(selectedChip, ignoreCase = true) }
+        ) {
+            selectedChip = CHIP_ALL
+        }
+    }
+
+    val favoritesCount = remember(channels) {
+        channels.count { it.isFavorite }
+    }
+
+    val filteredChannels by produceState(
+        initialValue = if (channels.size <= 150) {
+            filterAndSortChannels(channels, searchQuery, selectedChip, matchLabelsByChannelId, brandIndex)
+        } else {
+            channels
+        },
+        key1 = channels,
+        key2 = Triple(searchQuery, selectedChip, matchLabelsByChannelId),
+        key3 = brandIndex
+    ) {
+        value = if (channels.size <= 150) {
+            filterAndSortChannels(channels, searchQuery, selectedChip, matchLabelsByChannelId, brandIndex)
+        } else {
+            withContext(Dispatchers.Default) {
+                filterAndSortChannels(channels, searchQuery, selectedChip, matchLabelsByChannelId, brandIndex)
+            }
+        }
+    }
+
+    val appContext = LocalContext.current.applicationContext
+    val visibleChannelLogos = remember(filteredChannels) {
+        filteredChannels.asSequence()
+            .mapNotNull { it.logoUrl?.trim()?.takeIf { url -> url.isNotEmpty() } }
+            .distinct()
+            .take(36)
+            .toList()
+    }
+    LaunchedEffect(visibleChannelLogos) {
+        if (visibleChannelLogos.isNotEmpty()) {
+            PermanentIconRequests.prefetchPermanentIcons(
+                context = appContext,
+                urls = visibleChannelLogos,
+                sizePx = 96,
+                maxToEnqueue = 36
+            )
+        }
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .then(if (!hasFixedBanner) Modifier.statusBarsPadding() else Modifier)
+            .testTag("channels_browser_screen"),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // Header bar
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Brush.verticalGradient(listOf(BroadcastBannerTop, BroadcastObsidian)))
+        ) {
+            Row(
+                modifier = Modifier
+                    .widthIn(max = 680.dp)
+                    .fillMaxWidth()
+                    .align(Alignment.CenterHorizontally)
+                    .padding(
+                        horizontal = if (onBack != null) 8.dp else 16.dp,
+                        vertical = if (onBack != null) 6.dp else 10.dp
+                    ),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (onBack != null) {
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .testTag("channels_back_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.cd_back),
+                            tint = BroadcastTextPrimary
+                        )
+                    }
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.channels_title),
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = BroadcastTextPrimary
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = stringResource(R.string.channels_subtitle_count, filteredChannels.size),
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = BroadcastTextSecondary,
+                            fontFeatureSettings = "tnum"
+                        ),
+                        maxLines = 1
+                    )
+                }
+            }
+            HorizontalDivider(color = BroadcastHairline, thickness = 0.75.dp)
+        }
+
+        // Search bar
+        Surface(
+            color = BroadcastSurface,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(
+                width = 0.75.dp,
+                color = if (searchQuery.isNotEmpty()) BroadcastEmerald.copy(alpha = 0.6f) else BroadcastHairline
+            ),
+            shadowElevation = if (palette.isDark) 0.dp else 1.dp,
+            modifier = Modifier
+                .widthIn(max = 680.dp)
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .height(44.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Search,
+                    contentDescription = stringResource(R.string.cd_search),
+                    tint = if (searchQuery.isNotEmpty()) BroadcastEmerald else BroadcastTextTertiary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Box(
+                    modifier = Modifier.weight(1f),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    if (searchQuery.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.channels_search_hint),
+                            color = BroadcastTextTertiary,
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.5.sp),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    BasicTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        singleLine = true,
+                        textStyle = MaterialTheme.typography.bodySmall.copy(
+                            fontSize = 13.5.sp,
+                            color = BroadcastTextPrimary
+                        ),
+                        cursorBrush = SolidColor(BroadcastEmerald),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("channels_search_input")
+                    )
+                }
+                if (searchQuery.isNotEmpty()) {
+                    IconButton(
+                        onClick = { searchQuery = "" },
+                        modifier = Modifier
+                            .size(32.dp)
+                            .testTag("channels_clear_search_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Close,
+                            contentDescription = stringResource(R.string.cd_clear_search),
+                            tint = BroadcastTextSecondary,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
+            }
+        }
+
+        // Filter chips: All | Favorites | TV Network Brand Names (ESPN, TNT Sports, Sky Sports, ...)
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .widthIn(max = 680.dp)
+                .fillMaxWidth()
+        ) {
+            item(key = "chip_all") {
+                ChannelFilterChip(
+                    label = stringResource(R.string.channels_filter_all),
+                    selected = selectedChip == CHIP_ALL,
+                    leadingStar = false,
+                    onClick = { selectedChip = CHIP_ALL },
+                    testTag = "channels_chip_all"
+                )
+            }
+            if (hasMixedPlaylistAndMatches) {
+                item(key = "chip_today_games") {
+                    ChannelFilterChip(
+                        label = stringResource(R.string.channels_filter_today_games),
+                        selected = selectedChip == CHIP_TODAY_GAMES,
+                        leadingStar = false,
+                        onClick = {
+                            selectedChip = if (selectedChip == CHIP_TODAY_GAMES) CHIP_ALL else CHIP_TODAY_GAMES
+                        },
+                        testTag = "channels_chip_today_games"
+                    )
+                }
+            }
+            item(key = "chip_favorites") {
+                val favLabel = if (favoritesCount > 0) {
+                    stringResource(R.string.channels_filter_favorites_count, favoritesCount)
+                } else {
+                    stringResource(R.string.channels_filter_favorites)
+                }
+                ChannelFilterChip(
+                    label = favLabel,
+                    selected = selectedChip == CHIP_FAVORITES,
+                    leadingStar = true,
+                    onClick = {
+                        selectedChip = if (selectedChip == CHIP_FAVORITES) CHIP_ALL else CHIP_FAVORITES
+                    },
+                    testTag = "channels_chip_favorites"
+                )
+            }
+            items(brandCategories, key = { "brand_${it.name}" }) { brand ->
+                val isSelected = selectedChip.equals(brand.name, ignoreCase = true)
+                ChannelFilterChip(
+                    label = brand.name,
+                    selected = isSelected,
+                    leadingStar = false,
+                    onClick = {
+                        selectedChip = if (isSelected) CHIP_ALL else brand.name
+                    },
+                    testTag = "channels_chip_brand_${brand.name}"
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        if (filteredChannels.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .widthIn(max = 680.dp)
+                    .fillMaxSize()
+                    .padding(horizontal = 16.dp, vertical = 20.dp),
+                contentAlignment = Alignment.TopCenter
+            ) {
+                EmptyStatePanel(
+                    icon = Icons.Filled.LiveTv,
+                    title = when {
+                        !hasPlaylistChannels -> stringResource(R.string.channels_empty_playlist_title)
+                        selectedChip == CHIP_FAVORITES -> stringResource(R.string.channels_empty_favorites_title)
+                        channels.isEmpty() && isLoadingMatches -> stringResource(R.string.channels_loading_today_title)
+                        channels.isEmpty() -> stringResource(R.string.channels_empty_today_title)
+                        else -> stringResource(R.string.channels_empty_search_title)
+                    },
+                    description = when {
+                        !hasPlaylistChannels -> stringResource(R.string.channels_empty_playlist_desc)
+                        selectedChip == CHIP_FAVORITES -> stringResource(R.string.channels_empty_favorites_desc)
+                        channels.isEmpty() && isLoadingMatches -> stringResource(R.string.channels_loading_today_desc)
+                        channels.isEmpty() -> stringResource(R.string.channels_empty_today_desc)
+                        else -> stringResource(R.string.channels_empty_search_desc)
+                    },
+                    actionLabel = if (searchQuery.isNotEmpty() || selectedChip != CHIP_ALL) {
+                        stringResource(R.string.channels_reset_filters)
+                    } else null,
+                    onAction = if (searchQuery.isNotEmpty() || selectedChip != CHIP_ALL) {
+                        {
+                            searchQuery = ""
+                            selectedChip = CHIP_ALL
+                        }
+                    } else null
+                )
+            }
+        } else {
+            LazyColumn(
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier
+                    .widthIn(max = 680.dp)
+                    .fillMaxSize()
+                    .testTag("channels_list")
+            ) {
+                items(filteredChannels, key = { "ch_row_${it.id}" }) { ch ->
+                    val nowProgramme = remember(ch.id, epgIndex) {
+                        epgIndex.currentProgrammeForChannel(ch.tvgId, ch.name)?.title
+                    }
+                    ChannelBrowserCard(
+                        channel = ch,
+                        nowPlayingTitle = nowProgramme,
+                        matchLabel = matchLabelsByChannelId[ch.id],
+                        onClick = { onChannelClick(ch) },
+                        onToggleFavorite = { onToggleFavoriteChannel(ch) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChannelFilterChip(
+    label: String,
+    selected: Boolean,
+    leadingStar: Boolean,
+    onClick: () -> Unit,
+    testTag: String
+) {
+    val bgColor by animateColorAsState(
+        targetValue = if (selected) BroadcastEmerald else BroadcastSurface,
+        animationSpec = tween(160),
+        label = "ch_chip_bg"
+    )
+    val textColor by animateColorAsState(
+        targetValue = if (selected) BroadcastOnAccent else BroadcastTextSecondary,
+        animationSpec = tween(160),
+        label = "ch_chip_fg"
+    )
+
+    Surface(
+        onClick = onClick,
+        color = bgColor,
+        shape = CircleShape,
+        border = BorderStroke(
+            width = 0.75.dp,
+            color = if (selected) BroadcastEmerald else BroadcastHairline
+        ),
+        modifier = Modifier
+            .height(36.dp)
+            .testTag(testTag)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            if (leadingStar) {
+                Icon(
+                    imageVector = Icons.Filled.Star,
+                    contentDescription = null,
+                    tint = if (selected) BroadcastOnAccent else BroadcastAmber,
+                    modifier = Modifier.size(14.dp)
+                )
+            }
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                    color = textColor,
+                    fontFeatureSettings = "tnum"
+                ),
+                maxLines = 1
+            )
+        }
+    }
+}
+
+@Composable
+private fun ChannelBrowserCard(
+    channel: ChannelEntity,
+    nowPlayingTitle: String?,
+    matchLabel: String?,
+    onClick: () -> Unit,
+    onToggleFavorite: () -> Unit
+) {
+    Surface(
+        color = BroadcastSurface,
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(
+            width = 0.75.dp,
+            color = if (channel.isFavorite) BroadcastAmber.copy(alpha = 0.45f) else BroadcastHairline
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .testTag("channel_row_${channel.id}")
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 12.dp, end = 6.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            ChannelLogoBox(
+                logoUrl = channel.logoUrl,
+                channelName = channel.name,
+                size = 44.dp,
+                cornerRadius = 10.dp,
+                isOffline = channel.isOffline
+            )
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = channel.name,
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        color = BroadcastTextPrimary
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                val isLiveMatch = matchLabel?.startsWith("LIVE · ") == true
+                val subtitle = buildString {
+                    if (!matchLabel.isNullOrBlank()) {
+                        append(matchLabel)
+                        if (channel.groupTitle.isNotBlank()) {
+                            append(" · ")
+                            append(channel.groupTitle)
+                        }
+                    } else {
+                        if (channel.groupTitle.isNotBlank()) {
+                            append(channel.groupTitle)
+                        }
+                        if (!nowPlayingTitle.isNullOrBlank()) {
+                            if (isNotEmpty()) append(" · ")
+                            append(nowPlayingTitle)
+                        }
+                    }
+                }
+                if (subtitle.isNotBlank()) {
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = if (isLiveMatch) BroadcastEmerald else BroadcastTextSecondary,
+                            fontWeight = if (isLiveMatch) FontWeight.SemiBold else FontWeight.Normal
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            IconButton(
+                onClick = onToggleFavorite,
+                modifier = Modifier
+                    .minimumInteractiveComponentSize()
+                    .testTag("channel_star_${channel.id}")
+            ) {
+                Icon(
+                    imageVector = if (channel.isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                    contentDescription = if (channel.isFavorite) {
+                        stringResource(R.string.cd_unfavorite_channel)
+                    } else {
+                        stringResource(R.string.cd_favorite_channel)
+                    },
+                    tint = if (channel.isFavorite) BroadcastAmber else BroadcastTextTertiary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+
+            Surface(
+                color = BroadcastDeepEmerald,
+                shape = CircleShape,
+                modifier = Modifier.size(34.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = Icons.Filled.PlayArrow,
+                        contentDescription = stringResource(R.string.match_watch_action),
+                        tint = BroadcastEmerald,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun filterAndSortChannels(
+    channels: List<ChannelEntity>,
+    searchQuery: String,
+    selectedChip: String,
+    matchLabelsByChannelId: Map<String, String>,
+    brandIndex: TvBrandIndex
+): List<ChannelEntity> {
+    val q = searchQuery.trim()
+    return channels.asSequence()
+        .filter { ch ->
+            when (selectedChip) {
+                CHIP_ALL -> true
+                CHIP_TODAY_GAMES -> matchLabelsByChannelId.containsKey(ch.id)
+                CHIP_FAVORITES -> ch.isFavorite
+                else -> brandIndex.brandFor(ch).equals(selectedChip, ignoreCase = true)
+            }
+        }
+        .filter { ch ->
+            if (q.isEmpty()) true
+            else ch.name.contains(q, ignoreCase = true) ||
+                brandIndex.brandFor(ch).contains(q, ignoreCase = true) ||
+                ch.groupTitle.contains(q, ignoreCase = true) ||
+                (matchLabelsByChannelId[ch.id]?.contains(q, ignoreCase = true) == true)
+        }
+        .sortedWith(
+            compareByDescending<ChannelEntity> { it.isFavorite }
+                .thenBy { it.isOffline }
+                .thenByDescending { matchLabelsByChannelId.containsKey(it.id) }
+                .thenBy { it.sortOrder }
+                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.name }
+        )
+        .toList()
+}
