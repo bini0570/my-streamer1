@@ -359,6 +359,7 @@ fun OneLiveApp(
                                 playlists = playlists,
                                 importState = importState,
                                 tvGuideUiState = tvGuideUiState,
+                                onSelectTheme = viewModel::setThemeMode,
                                 onToggleDataSaver = viewModel::setDataSaver,
                                 onToggleShowBuiltIn = viewModel::setShowBuiltInPlaylist,
                                 onToggleHideWebFeeds = viewModel::setHideWebFeeds,

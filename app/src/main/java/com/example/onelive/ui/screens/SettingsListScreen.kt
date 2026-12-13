@@ -26,7 +26,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -51,6 +50,7 @@ import com.example.onelive.data.OneLivePreferences
 import com.example.onelive.data.PlaylistEntity
 import com.example.onelive.tvguide.TvGuideSource
 import com.example.onelive.tvguide.TvGuideUiState
+import com.example.onelive.ui.theme.AppThemeMode
 import com.example.onelive.ui.theme.EmeraldLive
 import com.example.onelive.ui.theme.HairlineGray
 import com.example.onelive.ui.theme.InkMuted
@@ -68,6 +68,7 @@ fun SettingsListScreen(
     playlists: List<PlaylistEntity>,
     importState: PlaylistImportUiState,
     tvGuideUiState: TvGuideUiState = TvGuideUiState(),
+    onSelectTheme: ((AppThemeMode) -> Unit)? = null,
     onToggleDataSaver: (Boolean) -> Unit,
     onToggleShowBuiltIn: (Boolean) -> Unit,
     onToggleHideWebFeeds: (Boolean) -> Unit,
@@ -88,7 +89,56 @@ fun SettingsListScreen(
             .testTag("settings_list_screen")
     ) {
         item("hdr_playback") {
-            SectionCaption("PLAYBACK & STREAMING")
+            SectionCaption("APPEARANCE & PLAYBACK")
+        }
+
+        if (onSelectTheme != null) {
+            item("row_theme_mode") {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(PaperWhite)
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "App Theme",
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(SoftSlateRail, RoundedCornerShape(8.dp))
+                            .padding(3.dp),
+                        horizontalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        AppThemeMode.entries.forEach { mode ->
+                            val active = preferences.themeMode == mode
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .background(
+                                        color = if (active) PaperWhite else Color.Transparent,
+                                        shape = RoundedCornerShape(6.dp)
+                                    )
+                                    .clickable { onSelectTheme(mode) }
+                                    .padding(vertical = 8.dp)
+                                    .testTag("settings_theme_${mode.name.lowercase()}"),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = mode.label,
+                                    style = MaterialTheme.typography.labelMedium.copy(
+                                        color = if (active) VermilionRed else InkSecondary,
+                                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium
+                                    )
+                                )
+                            }
+                        }
+                    }
+                }
+                HorizontalDivider(color = HairlineGray, thickness = 0.65.dp)
+            }
         }
 
         item("row_data_saver") {

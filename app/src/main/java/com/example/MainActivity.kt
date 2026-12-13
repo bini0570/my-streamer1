@@ -11,10 +11,14 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.example.onelive.navigation.OneLiveApp
+import com.example.onelive.ui.theme.AppThemeMode
 import com.example.onelive.ui.theme.OneLiveTheme
 import com.example.onelive.viewmodel.OneLiveViewModel
 
@@ -24,14 +28,36 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-        )
-        window.decorView.setBackgroundColor(0xFFF6F7F9.toInt())
+        enableEdgeToEdge()
 
         setContent {
-            OneLiveTheme {
+            val prefs by viewModel.preferences.collectAsState()
+            val systemDark = isSystemInDarkTheme()
+            val useDark = when (prefs.themeMode) {
+                AppThemeMode.SYSTEM -> systemDark
+                AppThemeMode.DARK -> true
+                AppThemeMode.LIGHT -> false
+            }
+
+            LaunchedEffect(useDark) {
+                enableEdgeToEdge(
+                    statusBarStyle = if (useDark) {
+                        SystemBarStyle.dark(Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    },
+                    navigationBarStyle = if (useDark) {
+                        SystemBarStyle.dark(Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    }
+                )
+                window.decorView.setBackgroundColor(
+                    if (useDark) 0xFF0A0C10.toInt() else 0xFFF6F7F9.toInt()
+                )
+            }
+
+            OneLiveTheme(themeMode = prefs.themeMode) {
                 OneLiveApp(
                     viewModel = viewModel,
                     isInPipMode = isInPipState,

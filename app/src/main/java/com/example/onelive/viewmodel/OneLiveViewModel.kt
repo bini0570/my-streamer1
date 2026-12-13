@@ -22,6 +22,7 @@ import com.example.onelive.sports.StandingRow
 import com.example.onelive.tvguide.MultiSourceTvGuideStore
 import com.example.onelive.tvguide.SavedGuideEntry
 import com.example.onelive.tvguide.TvGuideUiState
+import com.example.onelive.ui.theme.AppThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -212,6 +213,10 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             playlistRepo.removePlaylist(playlistId)
         }
+    }
+
+    fun setThemeMode(mode: AppThemeMode) {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) { prefsRepo.setThemeMode(mode) }
     }
 
     fun setDataSaver(enabled: Boolean) {

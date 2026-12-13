@@ -35,6 +35,10 @@ import com.example.onelive.ui.screens.LeaguesTableScreen
 import com.example.onelive.ui.screens.MatchCenterScreen
 import com.example.onelive.ui.screens.MatchesEditorialScreen
 import com.example.onelive.ui.screens.SettingsListScreen
+import com.example.onelive.ui.theme.AppThemeMode
+import com.example.onelive.ui.theme.DarkOneLivePalette
+import com.example.onelive.ui.theme.LightOneLivePalette
+import com.example.onelive.ui.theme.LocalOneLivePalette
 import com.example.onelive.ui.theme.OneLiveTheme
 import com.example.onelive.viewmodel.PlaylistImportUiState
 import kotlinx.coroutines.flow.first
@@ -373,5 +377,33 @@ class OneLiveUnitTests {
         }
         composeRule.onNodeWithTag("onelive_intro_overlay").assertIsDisplayed().performClick()
         assertTrue(finished)
+    }
+
+    @Test
+    fun themeModeSwitchesDarkLightSystemAndUpdatesPaletteAndSettings() {
+        var selectedTheme: AppThemeMode? = null
+        composeRule.setContent {
+            OneLiveTheme(themeMode = AppThemeMode.DARK) {
+                val activePalette = LocalOneLivePalette.current
+                assertEquals(DarkOneLivePalette, activePalette)
+                assertTrue(activePalette.isDark)
+
+                SettingsListScreen(
+                    preferences = OneLivePreferences(themeMode = AppThemeMode.DARK),
+                    playlists = emptyList(),
+                    importState = PlaylistImportUiState.Idle,
+                    onSelectTheme = { selectedTheme = it },
+                    onToggleDataSaver = {},
+                    onToggleShowBuiltIn = {},
+                    onToggleHideWebFeeds = {},
+                    onImportPlaylistUrl = {},
+                    onRemovePlaylist = {}
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_theme_system").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_theme_light").assertIsDisplayed().performClick()
+        assertEquals(AppThemeMode.LIGHT, selectedTheme)
     }
 }
