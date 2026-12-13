@@ -246,7 +246,6 @@ fun OneLiveApp(
                     sharedPlayer.playChannel(
                         channel = ch,
                         subtitle = matchLabelsByChannelId[ch.id],
-                        preferredEngine = preferences.preferredEngine,
                         dataSaver = preferences.dataSaverEnabled
                     )
                 },
@@ -286,7 +285,6 @@ fun OneLiveApp(
                             sharedPlayer.playChannel(
                                 channel = ch,
                                 subtitle = matchLabelsByChannelId[ch.id],
-                                preferredEngine = preferences.preferredEngine,
                                 dataSaver = preferences.dataSaverEnabled
                             )
                         },
@@ -310,7 +308,6 @@ fun OneLiveApp(
                                 sharedPlayer.playChannel(
                                     channel = ch,
                                     subtitle = "${activeMatch.home.shortName} vs ${activeMatch.away.shortName}",
-                                    preferredEngine = preferences.preferredEngine,
                                     dataSaver = preferences.dataSaverEnabled
                                 )
                             }
@@ -325,7 +322,6 @@ fun OneLiveApp(
                                     sharedPlayer.playChannel(
                                         channel = ch,
                                         subtitle = matchLabelsByChannelId[ch.id],
-                                        preferredEngine = preferences.preferredEngine,
                                         dataSaver = preferences.dataSaverEnabled
                                     )
                                 },
@@ -343,7 +339,6 @@ fun OneLiveApp(
                                     sharedPlayer.playChannel(
                                         channel = ch,
                                         subtitle = "${match.home.shortName} vs ${match.away.shortName}",
-                                        preferredEngine = preferences.preferredEngine,
                                         dataSaver = preferences.dataSaverEnabled
                                     )
                                 },
@@ -364,7 +359,6 @@ fun OneLiveApp(
                                 playlists = playlists,
                                 importState = importState,
                                 tvGuideUiState = tvGuideUiState,
-                                onSelectEngine = viewModel::setPreferredEngine,
                                 onToggleDataSaver = viewModel::setDataSaver,
                                 onToggleShowBuiltIn = viewModel::setShowBuiltInPlaylist,
                                 onToggleHideWebFeeds = viewModel::setHideWebFeeds,

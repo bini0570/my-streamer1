@@ -49,7 +49,6 @@ import com.example.BuildConfig
 import com.example.R
 import com.example.onelive.data.OneLivePreferences
 import com.example.onelive.data.PlaylistEntity
-import com.example.onelive.data.PreferredEngine
 import com.example.onelive.tvguide.TvGuideSource
 import com.example.onelive.tvguide.TvGuideUiState
 import com.example.onelive.ui.theme.EmeraldLive
@@ -69,7 +68,6 @@ fun SettingsListScreen(
     playlists: List<PlaylistEntity>,
     importState: PlaylistImportUiState,
     tvGuideUiState: TvGuideUiState = TvGuideUiState(),
-    onSelectEngine: (PreferredEngine) -> Unit,
     onToggleDataSaver: (Boolean) -> Unit,
     onToggleShowBuiltIn: (Boolean) -> Unit,
     onToggleHideWebFeeds: (Boolean) -> Unit,
@@ -91,50 +89,6 @@ fun SettingsListScreen(
     ) {
         item("hdr_playback") {
             SectionCaption("PLAYBACK & STREAMING")
-        }
-
-        item("row_engine") {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(PaperWhite)
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text("Default Video Engine", style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(SoftSlateRail, RoundedCornerShape(8.dp))
-                        .padding(3.dp),
-                    horizontalArrangement = Arrangement.spacedBy(3.dp)
-                ) {
-                    PreferredEngine.entries.forEach { eng ->
-                        val active = preferences.preferredEngine == eng
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .background(
-                                    color = if (active) PaperWhite else Color.Transparent,
-                                    shape = RoundedCornerShape(6.dp)
-                                )
-                                .clickable { onSelectEngine(eng) }
-                                .padding(vertical = 8.dp)
-                                .testTag("settings_engine_${eng.name.lowercase()}"),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = eng.name,
-                                style = MaterialTheme.typography.labelMedium.copy(
-                                    color = if (active) VermilionRed else InkSecondary,
-                                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium
-                                )
-                            )
-                        }
-                    }
-                }
-            }
-            HorizontalDivider(color = HairlineGray, thickness = 0.65.dp)
         }
 
         item("row_data_saver") {
@@ -350,7 +304,7 @@ fun SettingsListScreen(
                     style = MaterialTheme.typography.bodyMedium.copy(color = EmeraldLive, fontWeight = FontWeight.SemiBold)
                 )
                 Text(
-                    text = "14s stream timeout failover, off-thread VLC stop, and instant crash recovery keep OneLive responsive.",
+                    text = "14s stream timeout recovery and instant crash protection keep OneLive smooth and lightweight.",
                     style = MaterialTheme.typography.bodySmall
                 )
                 if (onClearCaches != null) {
@@ -371,7 +325,7 @@ fun SettingsListScreen(
         item("footer") {
             Spacer(Modifier.height(14.dp))
             Text(
-                text = "OneLive v${BuildConfig.VERSION_NAME} · Dual ExoPlayer + LibVLC",
+                text = "OneLive v${BuildConfig.VERSION_NAME} · Media3 ExoPlayer",
                 style = MaterialTheme.typography.labelSmall.copy(color = InkMuted),
                 modifier = Modifier.padding(horizontal = 16.dp)
             )

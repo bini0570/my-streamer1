@@ -93,10 +93,8 @@ import com.example.onelive.ui.components.LivePulseDot
 import com.example.onelive.ui.theme.AmberGold
 import com.example.onelive.ui.theme.CharcoalPanel
 import com.example.onelive.ui.theme.CharcoalStage
-import com.example.onelive.ui.theme.EmeraldLive
 import com.example.onelive.ui.theme.VermilionRed
 import kotlinx.coroutines.delay
-import org.videolan.libvlc.util.VLCVideoLayout
 
 /**
  * Single persistent top theater surface that transitions seamlessly between
@@ -123,7 +121,6 @@ fun OneLiveVideoStage(
     val activeChannel by playerEngine.activeChannel.collectAsState()
     val subtitle by playerEngine.activeSubtitle.collectAsState()
     val playerState by playerEngine.state.collectAsState()
-    val activeEngine by playerEngine.activeEngine.collectAsState()
     val aspectMode by playerEngine.aspectMode.collectAsState()
 
     var showControls by remember { mutableStateOf(true) }
@@ -220,7 +217,7 @@ fun OneLiveVideoStage(
             }
             .testTag("onelive_video_stage")
     ) {
-        // Persistent Media3 Texture Surface
+        // Persistent Media3 ExoPlayer Surface
         AndroidView(
             factory = { ctx ->
                 (LayoutInflater.from(ctx).inflate(R.layout.view_exo_surface, null, false) as PlayerView).also {
@@ -228,7 +225,7 @@ fun OneLiveVideoStage(
                 }
             },
             update = { view ->
-                view.visibility = if (activeEngine == VideoEngine.EXO) View.VISIBLE else View.GONE
+                view.visibility = View.VISIBLE
                 view.resizeMode = when (aspectMode) {
                     AspectMode.FIT -> AspectRatioFrameLayout.RESIZE_MODE_FIT
                     AspectMode.FILL -> AspectRatioFrameLayout.RESIZE_MODE_ZOOM
@@ -237,18 +234,6 @@ fun OneLiveVideoStage(
                 if (view.player !== playerEngine.exoPlayer) {
                     view.player = playerEngine.exoPlayer
                 }
-            },
-            modifier = Modifier.fillMaxSize()
-        )
-
-        // Persistent LibVLC Surface
-        AndroidView(
-            factory = { ctx ->
-                VLCVideoLayout(ctx).also { playerEngine.attachVlcLayout(it) }
-            },
-            update = { layout ->
-                playerEngine.attachVlcLayout(layout)
-                layout.visibility = if (activeEngine == VideoEngine.VLC) View.VISIBLE else View.GONE
             },
             modifier = Modifier.fillMaxSize()
         )
@@ -306,16 +291,6 @@ fun OneLiveVideoStage(
                                 Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
                                 Spacer(Modifier.width(4.dp))
                                 Text("Retry", style = MaterialTheme.typography.labelMedium)
-                            }
-                            Button(
-                                onClick = { playerEngine.switchEngine() },
-                                colors = ButtonDefaults.buttonColors(containerColor = EmeraldLive),
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
-                            ) {
-                                Text(
-                                    text = if (activeEngine == VideoEngine.EXO) "Try VLC" else "Try EXO",
-                                    style = MaterialTheme.typography.labelMedium
-                                )
                             }
                         }
                     }
@@ -418,28 +393,12 @@ fun OneLiveVideoStage(
                     }
                 }
 
-                // Top Right: Engine Switch + Close
+                // Top Right: Favorite + Close
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     modifier = Modifier.align(Alignment.TopEnd)
                 ) {
-                    Surface(
-                        onClick = { playerEngine.switchEngine() },
-                        color = if (activeEngine == VideoEngine.VLC) EmeraldLive else Color.White.copy(alpha = 0.18f),
-                        shape = CircleShape,
-                        modifier = Modifier.testTag("player_engine_toggle")
-                    ) {
-                        Text(
-                            text = if (activeEngine == VideoEngine.VLC) "VLC" else "EXO",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                color = Color.White,
-                                fontWeight = FontWeight.ExtraBold
-                            ),
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-                        )
-                    }
-
                     if (ch != null) {
                         IconButton(onClick = { onToggleFavorite(ch) }, modifier = Modifier.size(30.dp)) {
                             Icon(

@@ -15,7 +15,6 @@ import com.example.onelive.data.M3uParser
 import com.example.onelive.data.OneLiveDatabase
 import com.example.onelive.data.OneLivePreferences
 import com.example.onelive.data.PlaylistEntity
-import com.example.onelive.data.PreferredEngine
 import com.example.onelive.sports.EspnSportsClient
 import com.example.onelive.sports.LeagueItem
 import com.example.onelive.sports.LiveMatch
@@ -208,10 +207,9 @@ class OneLiveUnitTests {
                         modifier = androidx.compose.ui.Modifier.weight(1f)
                     )
                     SettingsListScreen(
-                        preferences = OneLivePreferences(preferredEngine = PreferredEngine.EXO),
+                        preferences = OneLivePreferences(dataSaverEnabled = true),
                         playlists = emptyList(),
                         importState = PlaylistImportUiState.Idle,
-                        onSelectEngine = {},
                         onToggleDataSaver = {},
                         onToggleShowBuiltIn = {},
                         onToggleHideWebFeeds = {},

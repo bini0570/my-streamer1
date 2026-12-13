@@ -10,7 +10,6 @@ import com.example.onelive.data.OneLivePreferencesRepository
 import com.example.onelive.data.PlaylistEntity
 import com.example.onelive.data.PlaylistImportResult
 import com.example.onelive.data.PlaylistRepository
-import com.example.onelive.data.PreferredEngine
 import com.example.onelive.safety.CrashShield
 import com.example.onelive.sports.EspnSportsClient
 import com.example.onelive.sports.LeagueItem
@@ -213,10 +212,6 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             playlistRepo.removePlaylist(playlistId)
         }
-    }
-
-    fun setPreferredEngine(engine: PreferredEngine) {
-        viewModelScope.launch(CrashShield.safeCoroutineHandler) { prefsRepo.setPreferredEngine(engine) }
     }
 
     fun setDataSaver(enabled: Boolean) {
