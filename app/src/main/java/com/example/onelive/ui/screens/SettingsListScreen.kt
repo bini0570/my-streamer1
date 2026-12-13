@@ -48,6 +48,8 @@ import com.example.R
 import com.example.onelive.data.OneLivePreferences
 import com.example.onelive.data.PlaylistEntity
 import com.example.onelive.data.PreferredEngine
+import com.example.onelive.tvguide.TvGuideSource
+import com.example.onelive.tvguide.TvGuideUiState
 import com.example.onelive.ui.theme.EmeraldLive
 import com.example.onelive.ui.theme.HairlineGray
 import com.example.onelive.ui.theme.InkMuted
@@ -64,12 +66,15 @@ fun SettingsListScreen(
     preferences: OneLivePreferences,
     playlists: List<PlaylistEntity>,
     importState: PlaylistImportUiState,
+    tvGuideUiState: TvGuideUiState = TvGuideUiState(),
     onSelectEngine: (PreferredEngine) -> Unit,
     onToggleDataSaver: (Boolean) -> Unit,
     onToggleShowBuiltIn: (Boolean) -> Unit,
     onToggleHideWebFeeds: (Boolean) -> Unit,
     onImportPlaylistUrl: (String) -> Unit,
     onRemovePlaylist: (String) -> Unit,
+    onCheckGuideUpdates: (() -> Unit)? = null,
+    onApplyGuideUpdate: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var urlInput by rememberSaveable { mutableStateOf("") }
@@ -159,6 +164,67 @@ fun SettingsListScreen(
                 onCheckedChange = onToggleShowBuiltIn,
                 tag = "settings_builtin_switch"
             )
+            HorizontalDivider(color = HairlineGray, thickness = 0.65.dp)
+        }
+
+        item("hdr_guide") {
+            SectionCaption("WORLDWIDE TV GUIDE (6 SITES)")
+        }
+
+        item("row_guide_sync") {
+            val hasPending = tvGuideUiState.pendingDiff?.hasChanges == true
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(PaperWhite)
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = TvGuideSource.entries.joinToString(" · ") { it.displayName },
+                    style = MaterialTheme.typography.labelSmall.copy(color = InkSecondary, fontWeight = FontWeight.SemiBold)
+                )
+                Text(
+                    text = if (tvGuideUiState.savedMatchCount > 0) {
+                        "${tvGuideUiState.savedMatchCount} matches & ${tvGuideUiState.savedChannelCount} broadcast entries saved locally"
+                    } else {
+                        "Fetches worldwide football channels once per day and saves offline"
+                    },
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Button(
+                    onClick = {
+                        if (hasPending) onApplyGuideUpdate?.invoke() else onCheckGuideUpdates?.invoke()
+                    },
+                    enabled = !tvGuideUiState.isSyncing && (onCheckGuideUpdates != null || hasPending),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (hasPending) EmeraldLive else InkPrimary
+                    ),
+                    shape = RoundedCornerShape(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("settings_sync_tv_guide_btn")
+                ) {
+                    if (tvGuideUiState.isSyncing) {
+                        CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                    } else {
+                        Text(
+                            text = if (hasPending) {
+                                "Apply Incremental Update (+${tvGuideUiState.pendingDiff?.addedMatches ?: 0})"
+                            } else {
+                                "Check 6-Site TV Guide Updates"
+                            },
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+                tvGuideUiState.statusMessage?.let { msg ->
+                    Text(
+                        text = msg,
+                        style = MaterialTheme.typography.labelSmall.copy(color = EmeraldLive, fontWeight = FontWeight.SemiBold)
+                    )
+                }
+            }
             HorizontalDivider(color = HairlineGray, thickness = 0.65.dp)
         }
 

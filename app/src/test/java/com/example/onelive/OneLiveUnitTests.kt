@@ -26,6 +26,10 @@ import com.example.onelive.sports.MatchesFeed
 import com.example.onelive.sports.SmartChannelMatcher
 import com.example.onelive.sports.StandingRow
 import com.example.onelive.sports.TeamSide
+import com.example.onelive.tvguide.SavedGuideEntry
+import com.example.onelive.tvguide.SixSiteTvGuideParsers
+import com.example.onelive.tvguide.TeamNameNormalizer
+import com.example.onelive.tvguide.TvGuideSource
 import com.example.onelive.ui.screens.ChannelsSplitScreen
 import com.example.onelive.ui.screens.LeaguesTableScreen
 import com.example.onelive.ui.screens.MatchCenterScreen
@@ -263,5 +267,83 @@ class OneLiveUnitTests {
         composeRule.onNodeWithTag("match_center_screen").assertIsDisplayed()
         composeRule.onNodeWithTag("mc_tab_stats").performClick()
         composeRule.onNodeWithTag("leagues_table_screen").assertIsDisplayed()
+    }
+
+    @Test
+    fun allSixWorldwideTvGuideParsersExtractMatchesAndChannels() {
+        // 1. LiveSoccerTV
+        val lstv = SixSiteTvGuideParsers.parseBySource(
+            TvGuideSource.LIVE_SOCCER_TV,
+            """<tr id="583" class="matchrow" data-has-tv="1"><td class="matchcol"><div class="match-name-col"><a href="/match/x">Arsenal vs Chelsea</a></div><div class="mchannels"><a href="/channels/ss/">SuperSport Premier League</a></div></td></tr>"""
+        )
+        assertEquals(1, lstv.size)
+        assertEquals("SuperSport Premier League", lstv[0].channels[0])
+
+        // 2. LiveOnSat
+        val los = SixSiteTvGuideParsers.parseBySource(
+            TvGuideSource.LIVE_ON_SAT,
+            """<div class=fLeft style="width:270px;background-color:#ffd379">Sunderland v Nottingham Forest</div><td class=chan_col><a href="#" class = chan_live_not_free>Arena Sport 1</a>"""
+        )
+        assertEquals(1, los.size)
+        assertEquals("Arena Sport 1", los[0].channels[0])
+
+        // 3. Live-FootballOnTV
+        val lfotv = SixSiteTvGuideParsers.parseBySource(
+            TvGuideSource.LIVE_FOOTBALL_ON_TV,
+            """<div class="fixture"><div class="fixture__teams">Liverpool v Tottenham</div><div class="fixture__channel"><span class="channel-pill">Sky Sports Main Event</span></div></div>"""
+        )
+        assertEquals(1, lfotv.size)
+        assertEquals("Sky Sports Main Event", lfotv[0].channels[0])
+
+        // 4. FutbolEnLaTV
+        val fetv = SixSiteTvGuideParsers.parseBySource(
+            TvGuideSource.FUTBOL_EN_LA_TV,
+            """<tr><td class="canales"><meta itemprop="name" content="At. Madrid - Valencia CF"/><ul class="listaCanales"><li title="DAZN LaLiga (M55 O113)">DAZN LaLiga</li></ul></td></tr>"""
+        )
+        assertEquals(1, fetv.size)
+        assertEquals("DAZN LaLiga", fetv[0].channels[0])
+
+        // 5. Fussballgucken
+        val fg = SixSiteTvGuideParsers.parseBySource(
+            TvGuideSource.FUSSBALLGUCKEN,
+            """<div id="match-200" class="row match"><div class="team-home"><a href="/t/1">Bayern Munchen</a></div><div class="team-guest"><a href="/t/2">Borussia Dortmund</a></div><div class="coverage-list"><a href="/sender/dazn-2">DAZN 2</a></div></div>"""
+        )
+        assertEquals(1, fg.size)
+        assertEquals("DAZN 2", fg[0].channels[0])
+
+        // 6. TVMatchen
+        val tvm = SixSiteTvGuideParsers.parseBySource(
+            TvGuideSource.TV_MATCHEN,
+            """<div class="rt-teams__line"><span class="rt-teams__name">Man City - Everton</span></div><div class="match-details-channels-rt"><a class="rt-channel-link" aria-label="Viaplay SE"></a></div>"""
+        )
+        assertEquals(1, tvm.size)
+        assertEquals("Viaplay SE", tvm[0].channels[0])
+    }
+
+    @Test
+    fun smartChannelMatcherUsesSavedSixSiteGuideChannels() {
+        val key = TeamNameNormalizer.matchKey("Sunderland", "Nottingham Forest")
+        val guideMap = mapOf(
+            key to SavedGuideEntry(
+                matchKey = key,
+                homeTeam = "Sunderland",
+                awayTeam = "Nottingham Forest",
+                channels = listOf("Arena Sport 1", "Viaplay SE"),
+                sources = listOf("LiveOnSat", "TVMatchen")
+            )
+        )
+        val match = LiveMatch(
+            id = "m_sun",
+            leagueSlug = "eng.1",
+            leagueName = "Premier League",
+            status = MatchStatus.LIVE,
+            statusClock = "30'",
+            startEpochMs = 1_000L,
+            home = TeamSide("1", "Sunderland AFC", "SUN", "1", null),
+            away = TeamSide("2", "Nottingham Forest", "NFO", "0", null)
+        )
+        val arenaCh = ChannelEntity("a1", "p1", "Arena Sport 1 HD", "https://cdn/a1.m3u8", null, "Arena", "RS", "", "Arena Sport 1", "Arena Sport", "{}")
+        val matched = SmartChannelMatcher.matchAll(listOf(match), listOf(arenaCh), guideMap)
+        assertEquals(listOf("a1"), matched["m_sun"]?.map { it.id })
     }
 }

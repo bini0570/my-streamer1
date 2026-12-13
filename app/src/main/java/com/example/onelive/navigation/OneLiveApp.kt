@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.onelive.player.OneLivePlayerEngine
 import com.example.onelive.player.OneLiveVideoStage
+import com.example.onelive.sports.SmartChannelMatcher
 import com.example.onelive.ui.components.LivePulseDot
 import com.example.onelive.ui.screens.ChannelsSplitScreen
 import com.example.onelive.ui.screens.LeaguesTableScreen
@@ -108,6 +109,8 @@ fun OneLiveApp(
     val matchCenterData by viewModel.matchCenterData.collectAsState()
     val isLoadingMatchCenter by viewModel.isLoadingMatchCenter.collectAsState()
     val importState by viewModel.importState.collectAsState()
+    val guideByKey by viewModel.guideByKey.collectAsState()
+    val tvGuideUiState by viewModel.tvGuideUiState.collectAsState()
     val matchedChannelsByMatchId by viewModel.matchedChannelsByMatchId.collectAsState()
     val matchLabelsByChannelId by viewModel.matchLabelsByChannelId.collectAsState()
 
@@ -280,6 +283,7 @@ fun OneLiveApp(
                             data = matchCenterData,
                             isLoading = isLoadingMatchCenter,
                             matchedChannels = matchedChannelsByMatchId[activeMatch.id].orEmpty(),
+                            globalGuideEntry = SmartChannelMatcher.resolveGuideForMatch(activeMatch, guideByKey),
                             onBack = viewModel::closeMatchCenter,
                             onPlayChannel = { ch ->
                                 sharedPlayer.playChannel(
@@ -311,6 +315,7 @@ fun OneLiveApp(
                                 feed = matchesFeed,
                                 matchedChannelsByMatchId = matchedChannelsByMatchId,
                                 remindedMatchIds = preferences.remindedMatchIds,
+                                guideUiState = tvGuideUiState,
                                 onRefresh = viewModel::refreshSports,
                                 onMatchClick = viewModel::openMatchCenter,
                                 onWatchChannel = { match, ch ->
@@ -321,7 +326,9 @@ fun OneLiveApp(
                                         dataSaver = preferences.dataSaverEnabled
                                     )
                                 },
-                                onToggleReminder = viewModel::toggleMatchReminder
+                                onToggleReminder = viewModel::toggleMatchReminder,
+                                onSyncTvGuide = { viewModel.syncGlobalTvGuides(checkOnlyIncremental = true) },
+                                onApplyGuideUpdate = viewModel::applyPendingTvGuideUpdate
                             )
 
                             OneLiveSection.TABLES -> LeaguesTableScreen(
@@ -335,12 +342,15 @@ fun OneLiveApp(
                                 preferences = preferences,
                                 playlists = playlists,
                                 importState = importState,
+                                tvGuideUiState = tvGuideUiState,
                                 onSelectEngine = viewModel::setPreferredEngine,
                                 onToggleDataSaver = viewModel::setDataSaver,
                                 onToggleShowBuiltIn = viewModel::setShowBuiltInPlaylist,
                                 onToggleHideWebFeeds = viewModel::setHideWebFeeds,
                                 onImportPlaylistUrl = viewModel::importPlaylistUrl,
-                                onRemovePlaylist = viewModel::removeCustomPlaylist
+                                onRemovePlaylist = viewModel::removeCustomPlaylist,
+                                onCheckGuideUpdates = { viewModel.syncGlobalTvGuides(checkOnlyIncremental = true) },
+                                onApplyGuideUpdate = viewModel::applyPendingTvGuideUpdate
                             )
                         }
                     }

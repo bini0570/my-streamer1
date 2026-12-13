@@ -47,6 +47,7 @@ import com.example.onelive.data.ChannelEntity
 import com.example.onelive.sports.LiveMatch
 import com.example.onelive.sports.MatchCenterData
 import com.example.onelive.sports.MatchStatus
+import com.example.onelive.tvguide.SavedGuideEntry
 import com.example.onelive.ui.components.ChannelLogo
 import com.example.onelive.ui.components.LivePulseDot
 import com.example.onelive.ui.components.TeamCrest
@@ -74,6 +75,7 @@ fun MatchCenterScreen(
     data: MatchCenterData?,
     isLoading: Boolean,
     matchedChannels: List<ChannelEntity>,
+    globalGuideEntry: SavedGuideEntry? = null,
     onBack: () -> Unit,
     onPlayChannel: (ChannelEntity) -> Unit,
     modifier: Modifier = Modifier
@@ -234,20 +236,31 @@ fun MatchCenterScreen(
         ) {
             when (activeTab) {
                 CenterTab.WATCH -> {
-                    val broadcasts = data?.broadcasts?.takeIf { it.isNotEmpty() } ?: match.broadcastNames
+                    val broadcasts = (
+                        globalGuideEntry?.channels.orEmpty() +
+                            data?.broadcasts.orEmpty() +
+                            match.broadcastNames
+                        ).distinct()
                     if (broadcasts.isNotEmpty()) {
                         item("official_tv") {
-                            Row(
+                            Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .background(SoftSlateRail)
                                     .padding(horizontal = 14.dp, vertical = 9.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                                verticalArrangement = Arrangement.spacedBy(3.dp)
                             ) {
                                 Text(
-                                    text = "Official TV: ${broadcasts.joinToString(" · ")}",
-                                    style = MaterialTheme.typography.labelSmall.copy(color = InkSecondary, fontWeight = FontWeight.SemiBold)
+                                    text = "Global TV Channels: ${broadcasts.joinToString(" · ")}",
+                                    style = MaterialTheme.typography.labelSmall.copy(color = InkPrimary, fontWeight = FontWeight.SemiBold)
                                 )
+                                val sources = globalGuideEntry?.sources.orEmpty()
+                                if (sources.isNotEmpty()) {
+                                    Text(
+                                        text = "Verified via: ${sources.joinToString(", ")}",
+                                        style = MaterialTheme.typography.labelSmall.copy(color = InkSecondary, fontSize = 10.sp)
+                                    )
+                                }
                             }
                         }
                     }

@@ -59,6 +59,7 @@ import com.example.onelive.sports.LiveMatch
 import com.example.onelive.sports.MatchDayTab
 import com.example.onelive.sports.MatchStatus
 import com.example.onelive.sports.MatchesFeed
+import com.example.onelive.tvguide.TvGuideUiState
 import com.example.onelive.ui.components.LivePulseDot
 import com.example.onelive.ui.components.TeamCrest
 import com.example.onelive.ui.theme.AmberGold
@@ -88,10 +89,13 @@ fun MatchesEditorialScreen(
     feed: MatchesFeed,
     matchedChannelsByMatchId: Map<String, List<ChannelEntity>>,
     remindedMatchIds: Set<String>,
+    guideUiState: TvGuideUiState = TvGuideUiState(),
     onRefresh: () -> Unit,
     onMatchClick: (LiveMatch) -> Unit,
     onWatchChannel: (LiveMatch, ChannelEntity) -> Unit,
     onToggleReminder: (String) -> Unit,
+    onSyncTvGuide: (() -> Unit)? = null,
+    onApplyGuideUpdate: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(MatchDayTab.TODAY) }
@@ -232,6 +236,51 @@ fun MatchesEditorialScreen(
             }
         }
         HorizontalDivider(color = HairlineGray, thickness = 0.65.dp)
+
+        // Subtle 6-Site Global TV Guide Status / Incremental Update Bar
+        if (guideUiState.savedMatchCount > 0 || guideUiState.isSyncing || guideUiState.pendingDiff?.hasChanges == true) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(SoftSlateRail)
+                    .padding(horizontal = 14.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                val info = when {
+                    guideUiState.isSyncing -> "Syncing LiveSoccerTV + 5 global TV guides…"
+                    guideUiState.pendingDiff?.hasChanges == true ->
+                        "TV Guide update ready (+${guideUiState.pendingDiff.addedMatches} new)"
+                    else ->
+                        "6-Site TV Guide: ${guideUiState.savedMatchCount} matches cached"
+                }
+                Text(
+                    text = info,
+                    style = MaterialTheme.typography.labelSmall.copy(color = InkSecondary),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                if (guideUiState.pendingDiff?.hasChanges == true && onApplyGuideUpdate != null) {
+                    Text(
+                        text = "Apply",
+                        style = MaterialTheme.typography.labelSmall.copy(color = EmeraldLive, fontWeight = FontWeight.Bold),
+                        modifier = Modifier
+                            .clickable(onClick = onApplyGuideUpdate)
+                            .padding(start = 8.dp)
+                    )
+                } else if (!guideUiState.isSyncing && onSyncTvGuide != null) {
+                    Text(
+                        text = "Check Updates",
+                        style = MaterialTheme.typography.labelSmall.copy(color = VermilionRed, fontWeight = FontWeight.Bold),
+                        modifier = Modifier
+                            .clickable(onClick = onSyncTvGuide)
+                            .padding(start = 8.dp)
+                    )
+                }
+            }
+            HorizontalDivider(color = HairlineGray, thickness = 0.65.dp)
+        }
 
         // League Strip
         if (leagues.size > 2) {

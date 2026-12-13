@@ -19,6 +19,9 @@ import com.example.onelive.sports.MatchStatus
 import com.example.onelive.sports.MatchesFeed
 import com.example.onelive.sports.SmartChannelMatcher
 import com.example.onelive.sports.StandingRow
+import com.example.onelive.tvguide.MultiSourceTvGuideStore
+import com.example.onelive.tvguide.SavedGuideEntry
+import com.example.onelive.tvguide.TvGuideUiState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,8 +49,8 @@ sealed interface PlaylistImportUiState {
 class OneLiveViewModel(application: Application) : AndroidViewModel(application) {
 
     val httpClient: OkHttpClient = OkHttpClient.Builder()
-        .connectTimeout(12, TimeUnit.SECONDS)
-        .readTimeout(20, TimeUnit.SECONDS)
+        .connectTimeout(14, TimeUnit.SECONDS)
+        .readTimeout(24, TimeUnit.SECONDS)
         .followRedirects(true)
         .followSslRedirects(true)
         .build()
@@ -56,6 +59,7 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
     private val playlistRepo = PlaylistRepository(application, database, httpClient)
     private val prefsRepo = OneLivePreferencesRepository(application)
     private val sportsClient = EspnSportsClient(application, httpClient)
+    private val tvGuideStore = MultiSourceTvGuideStore(application, httpClient)
 
     val preferences: StateFlow<OneLivePreferences> = prefsRepo.preferences
         .stateIn(viewModelScope, SharingStarted.Eagerly, OneLivePreferences())
@@ -70,6 +74,9 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
             playlistRepo.observeChannels(includeBuiltIn, hideWebFeeds)
         }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    val guideByKey: StateFlow<Map<String, SavedGuideEntry>> = tvGuideStore.guideByKey
+    val tvGuideUiState: StateFlow<TvGuideUiState> = tvGuideStore.uiState
 
     private val _matchesFeed = MutableStateFlow(MatchesFeed(isLoading = true))
     val matchesFeed: StateFlow<MatchesFeed> = _matchesFeed.asStateFlow()
@@ -96,9 +103,9 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
     val importState: StateFlow<PlaylistImportUiState> = _importState.asStateFlow()
 
     val matchedChannelsByMatchId: StateFlow<Map<String, List<ChannelEntity>>> =
-        combine(_matchesFeed, channels) { feed, chList ->
+        combine(_matchesFeed, channels, guideByKey) { feed, chList, guideMap ->
             val relevant = (feed.liveNow + feed.today + feed.tomorrow).distinctBy { it.id }
-            SmartChannelMatcher.matchAll(relevant, chList)
+            SmartChannelMatcher.matchAll(relevant, chList, guideMap)
         }
             .flowOn(Dispatchers.Default)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
@@ -125,6 +132,9 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
             playlistRepo.ensureBuiltInPlaylistLoaded()
         }
         viewModelScope.launch {
+            tvGuideStore.ensureDailyGuideSynced()
+        }
+        viewModelScope.launch {
             val leagues = sportsClient.fetchWorldLeagues()
             _worldLeagues.value = leagues
             leagues.firstOrNull()?.let { loadStandings(it.slug) }
@@ -137,6 +147,16 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
             _matchesFeed.value = _matchesFeed.value.copy(isLoading = true, error = null)
             _matchesFeed.value = sportsClient.fetchMatchesFeed()
         }
+    }
+
+    fun syncGlobalTvGuides(checkOnlyIncremental: Boolean = false) {
+        viewModelScope.launch {
+            tvGuideStore.syncAllSites(applyImmediately = !checkOnlyIncremental)
+        }
+    }
+
+    fun applyPendingTvGuideUpdate() {
+        tvGuideStore.applyPendingDiff()
     }
 
     fun openMatchCenter(match: LiveMatch) {
