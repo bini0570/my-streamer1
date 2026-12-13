@@ -187,7 +187,9 @@ fun MatchPlayerScreen(
     onToggleMatchReminder: ((SportEvent) -> Unit)? = null,
     onFetchMatchSummary: (suspend (SportEvent, Boolean, ((MatchSummaryDetails) -> Unit)?) -> Result<MatchSummaryDetails>)? = null,
     onEnsureTvCoverage: ((SportEvent) -> Unit)? = null,
-    onFullscreenChanged: (Boolean) -> Unit = {}
+    onFullscreenChanged: (Boolean) -> Unit = {},
+    playerManagerOverride: PlayerManager? = null,
+    onMiniPlayerSessionUpdate: ((MiniPlayerSession?) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val activity = remember(context) { context.findHostActivity() }
@@ -350,8 +352,8 @@ fun MatchPlayerScreen(
     }
     var previousNonZeroVolume by remember { mutableFloatStateOf(volumeFraction.coerceAtLeast(0.4f)) }
 
-    val playerManager = remember {
-        PlayerManager(
+    val playerManager = remember(playerManagerOverride) {
+        playerManagerOverride ?: PlayerManager(
             context = context,
             httpClient = httpClient,
             onStreamReady = onChannelReady,
@@ -359,6 +361,7 @@ fun MatchPlayerScreen(
         )
     }
     val playbackState by playerManager.playbackState.collectAsStateWithLifecycle()
+    val activeEngine by playerManager.activeEngine.collectAsStateWithLifecycle()
     val qualityOptions by playerManager.qualityOptions.collectAsStateWithLifecycle()
     val selectedQualityId by playerManager.selectedQualityId.collectAsStateWithLifecycle()
     val activeResolution by playerManager.activeResolution.collectAsStateWithLifecycle()
@@ -372,13 +375,29 @@ fun MatchPlayerScreen(
     var autoRetryCount by remember(selectedMatch?.id) { mutableIntStateOf(0) }
     var isAutoSwitching by remember(selectedMatch?.id) { mutableStateOf(false) }
 
-    LaunchedEffect(playbackState, activeChannel, canStreamTv, playbackStartedByUser) {
+    LaunchedEffect(playbackState, activeChannel, canStreamTv, playbackStartedByUser, selectedMatch?.title) {
         val playing = canStreamTv &&
             playbackStartedByUser &&
             activeChannel != null &&
             playbackState is PlaybackUiState.Playing &&
             !(playbackState as PlaybackUiState.Playing).isPaused
         setPipPlaybackActive(playing)
+        val ch = activeChannel
+        val match = selectedMatch
+        if (canStreamTv && playbackStartedByUser && ch != null &&
+            (playbackState is PlaybackUiState.Playing || playbackState is PlaybackUiState.Loading || playbackState is PlaybackUiState.Buffering)
+        ) {
+            onMiniPlayerSessionUpdate?.invoke(
+                MiniPlayerSession(
+                    channelId = ch.id,
+                    eventId = match?.id,
+                    title = match?.title ?: ch.name,
+                    subtitle = ch.name,
+                    logoUrl = ch.logoUrl,
+                    isLive = match?.isConfirmedLive ?: true
+                )
+            )
+        }
     }
     DisposableEffect(Unit) {
         onDispose { setPipPlaybackActive(false) }
@@ -478,7 +497,9 @@ fun MatchPlayerScreen(
                     setSystemBarsVisible(act, visible = true)
                 }
             }
-            playerManager.release()
+            if (playerManagerOverride == null) {
+                playerManager.release()
+            }
         }
     }
 
@@ -759,6 +780,35 @@ fun MatchPlayerScreen(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                 }
+                            }
+                            Surface(
+                                onClick = {
+                                    playerManager.switchEngine(preferences.dataSaverEnabled)
+                                    interactionTick++
+                                },
+                                color = if (activeEngine == PlaybackEngine.LIB_VLC) {
+                                    BroadcastAmber.copy(alpha = 0.24f)
+                                } else {
+                                    BroadcastDeepEmerald.copy(alpha = 0.92f)
+                                },
+                                shape = RoundedCornerShape(8.dp),
+                                border = BorderStroke(
+                                    0.75.dp,
+                                    if (activeEngine == PlaybackEngine.LIB_VLC) BroadcastAmber else BroadcastBrightEmerald
+                                ),
+                                modifier = Modifier
+                                    .padding(end = 6.dp)
+                                    .testTag("player_engine_toggle_button")
+                            ) {
+                                Text(
+                                    text = if (activeEngine == PlaybackEngine.LIB_VLC) "VLC" else "EXO",
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = if (activeEngine == PlaybackEngine.LIB_VLC) BroadcastAmber else BroadcastBrightEmerald
+                                    ),
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+                                )
                             }
                             if (matchedChannels.size > 1) {
                                 Surface(

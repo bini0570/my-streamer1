@@ -40,10 +40,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.SportsSoccer
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -551,10 +553,12 @@ fun LazyListScope.fotMobLeagueItems(
     showDateInBadge: Boolean = false,
     showWatchColumn: Boolean = true,
     favoriteTeams: Set<String> = emptySet(),
+    remindedEventIds: Set<String> = emptySet(),
     isPinned: Boolean = false,
     isCollapsed: Boolean = false,
     onToggleCollapse: () -> Unit,
     onTogglePin: (() -> Unit)? = null,
+    onToggleReminder: ((SportEvent) -> Unit)? = null,
     onMatchClick: (SportEvent) -> Unit,
     onWatchClick: (SportEvent, List<ChannelEntity>) -> Unit,
     itemModifier: Modifier = Modifier
@@ -616,6 +620,8 @@ fun LazyListScope.fotMobLeagueItems(
                     showDateInBadge = showDateInBadge,
                     showWatchColumn = showWatchColumn,
                     favoriteTeams = favoriteTeams,
+                    isReminded = event.id in remindedEventIds,
+                    onToggleReminder = onToggleReminder?.let { cb -> ({ cb(event) }) },
                     onClick = { onMatchClick(event) },
                     onWatchClick = { onWatchClick(event, matchedChannels) }
                 )
@@ -853,6 +859,8 @@ fun FotMobTeamSportRow(
     showDateInBadge: Boolean,
     showWatchColumn: Boolean = true,
     favoriteTeams: Set<String> = emptySet(),
+    isReminded: Boolean = false,
+    onToggleReminder: (() -> Unit)? = null,
     onClick: () -> Unit,
     onWatchClick: () -> Unit
 ) {
@@ -1064,16 +1072,37 @@ fun FotMobTeamSportRow(
                         )
                     }
                     else -> {
-                        Text(
-                            text = kickoffClock,
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                fontFeatureSettings = "tnum",
-                                color = BroadcastTextPrimary
-                            ),
-                            maxLines = 1
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(3.dp)
+                        ) {
+                            Text(
+                                text = kickoffClock,
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    fontFeatureSettings = "tnum",
+                                    color = BroadcastTextPrimary
+                                ),
+                                maxLines = 1
+                            )
+                            if (onToggleReminder != null) {
+                                Icon(
+                                    imageVector = if (isReminded) {
+                                        Icons.Filled.NotificationsActive
+                                    } else {
+                                        Icons.Outlined.NotificationsNone
+                                    },
+                                    contentDescription = if (isReminded) "Cancel reminder" else "Remind me",
+                                    tint = if (isReminded) BroadcastAmber else BroadcastTextTertiary,
+                                    modifier = Modifier
+                                        .size(14.dp)
+                                        .clip(CircleShape)
+                                        .clickable(onClick = onToggleReminder)
+                                        .testTag("match_bell_${event.id}")
+                                )
+                            }
+                        }
                         Text(
                             text = compactDate,
                             style = MaterialTheme.typography.labelSmall.copy(

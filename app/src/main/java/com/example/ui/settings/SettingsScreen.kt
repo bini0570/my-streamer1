@@ -12,8 +12,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -69,6 +71,7 @@ import com.example.data.playlist.CustomPlaylistLoadUiState
 import com.example.data.preferences.AppPreferences
 import com.example.data.sports.TvGuideUpdateStatus
 import com.example.data.sports.TvGuideUpdateUiState
+import com.example.ui.components.LocalHasFixedTopBanner
 import com.example.ui.components.formatTvGuideDiffSummary
 import com.example.ui.theme.BroadcastBrightEmerald
 import com.example.ui.theme.BroadcastCoral
@@ -79,11 +82,15 @@ import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
 import com.example.ui.theme.BroadcastHairline
 import com.example.ui.theme.BroadcastNavBar
+import com.example.ui.theme.BroadcastObsidian
 import com.example.ui.theme.BroadcastOnAccent
 import com.example.ui.theme.BroadcastSurface
 import com.example.ui.theme.BroadcastTextPrimary
 import com.example.ui.theme.BroadcastTextSecondary
 import com.example.ui.theme.BroadcastTextTertiary
+import com.example.ui.theme.LuxuryGold
+import com.example.ui.theme.LuxuryGoldContainer
+import com.example.ui.theme.LuxuryGoldText
 import com.example.ui.theme.PremiumGlassCard
 import com.example.ui.theme.RussoOneFamily
 import com.example.ui.theme.StudioSectionHeader
@@ -104,7 +111,9 @@ fun SettingsScreen(
     onRemoveCustomPlaylist: ((String) -> Unit)? = null,
     tvGuideUpdateState: TvGuideUpdateUiState = TvGuideUpdateUiState(),
     onCheckTvGuideUpdates: (() -> Unit)? = null,
-    onApplyTvGuideUpdate: (() -> Unit)? = null
+    onApplyTvGuideUpdate: (() -> Unit)? = null,
+    totalChannelCount: Int = 0,
+    totalLeagueCount: Int = 0
 ) {
 
     val activeNotifCategories = listOf(
@@ -133,79 +142,130 @@ fun SettingsScreen(
 
     val aboutDesc = stringResource(R.string.settings_app_version_format, BuildConfig.VERSION_NAME)
 
+    val hasFixedBanner = LocalHasFixedTopBanner.current
+
     Box(
         modifier = modifier
             .fillMaxSize()
+            .then(if (!hasFixedBanner) Modifier.statusBarsPadding() else Modifier)
             .testTag("settings_main_screen"),
         contentAlignment = Alignment.TopCenter
     ) {
         LazyColumn(
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 128.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier
                 .widthIn(max = 680.dp)
                 .fillMaxSize()
+                .navigationBarsPadding()
                 .testTag("settings_lazy_column")
         ) {
             item(key = "settings_header") {
                 PremiumGlassCard(
-                    accentColor = BroadcastCyan,
-                    shape = RoundedCornerShape(22.dp)
+                    accentColor = LuxuryGold,
+                    shape = RoundedCornerShape(24.dp)
                 ) {
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(44.dp)
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(
-                                    Brush.linearGradient(
-                                        colors = listOf(BroadcastEmerald, BroadcastCyan)
+                            .background(
+                                Brush.linearGradient(
+                                    colors = listOf(
+                                        LuxuryGoldContainer.copy(alpha = 0.35f),
+                                        BroadcastNavBar,
+                                        BroadcastDeepEmerald.copy(alpha = 0.45f)
                                     )
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.SportsSoccer,
-                                contentDescription = null,
-                                tint = BroadcastOnAccent,
-                                modifier = Modifier.size(22.dp)
+                                )
                             )
+                            .padding(horizontal = 16.dp, vertical = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(46.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(
+                                        Brush.linearGradient(
+                                            colors = listOf(LuxuryGold, LuxuryGoldText)
+                                        )
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.SportsSoccer,
+                                    contentDescription = null,
+                                    tint = BroadcastObsidian,
+                                    modifier = Modifier.size(23.dp)
+                                )
+                            }
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
+                            ) {
+                                Text(
+                                    text = "CONTROL ROOM · ${stringResource(R.string.settings_title).uppercase()}",
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontWeight = FontWeight.ExtraBold,
+                                        letterSpacing = 1.3.sp,
+                                        color = LuxuryGoldText
+                                    )
+                                )
+                                Text(
+                                    text = "BINI STREAM STUDIO",
+                                    style = MaterialTheme.typography.titleMedium.copy(
+                                        fontFamily = RussoOneFamily,
+                                        fontWeight = FontWeight.Normal,
+                                        letterSpacing = 0.5.sp,
+                                        color = BroadcastTextPrimary
+                                    )
+                                )
+                                Text(
+                                    text = "v${BuildConfig.VERSION_NAME} · ExoPlayer + LibVLC Engine",
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        color = BroadcastTextSecondary,
+                                        fontFeatureSettings = "tnum"
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
+
+                        // Live Telemetry Strip
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("settings_telemetry_strip"),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text(
-                                text = stringResource(R.string.settings_title).uppercase(),
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.ExtraBold,
-                                    letterSpacing = 1.2.sp,
-                                    color = BroadcastCyanText
-                                )
+                            TelemetryStatPill(
+                                label = "CHANNELS",
+                                value = if (totalChannelCount > 0) "$totalChannelCount" else "${tvGuideUpdateState.savedChannelCount}",
+                                accent = BroadcastBrightEmerald,
+                                modifier = Modifier.weight(1f)
                             )
-                            Text(
-                                text = "BINI STREAM STUDIO",
-                                style = MaterialTheme.typography.titleMedium.copy(
-                                    fontFamily = RussoOneFamily,
-                                    fontWeight = FontWeight.Normal,
-                                    letterSpacing = 0.5.sp,
-                                    color = BroadcastTextPrimary
-                                )
+                            TelemetryStatPill(
+                                label = "TV GUIDE",
+                                value = "${tvGuideUpdateState.savedMatchCount}",
+                                accent = LuxuryGoldText,
+                                modifier = Modifier.weight(1f)
                             )
-                            Text(
-                                text = "Dual-Engine ExoPlayer + LibVLC · v${BuildConfig.VERSION_NAME}",
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    color = BroadcastTextSecondary,
-                                    fontFeatureSettings = "tnum"
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                            TelemetryStatPill(
+                                label = "LEAGUES",
+                                value = if (totalLeagueCount > 0) "$totalLeagueCount" else "ALL",
+                                accent = BroadcastCyanText,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TelemetryStatPill(
+                                label = "ENGINES",
+                                value = "EXO+VLC",
+                                accent = UpdateSuccessGreen,
+                                modifier = Modifier.weight(1f)
                             )
                         }
                     }
@@ -382,71 +442,43 @@ private fun DataSaverBentoTile(
 }
 
 @Composable
-private fun DataSaverSettingsCard(
-    enabled: Boolean,
-    onToggle: (Boolean) -> Unit
+private fun TelemetryStatPill(
+    label: String,
+    value: String,
+    accent: Color,
+    modifier: Modifier = Modifier
 ) {
-    PremiumGlassCard(
-        modifier = Modifier.testTag("settings_data_saver_card")
+    Surface(
+        color = BroadcastObsidian.copy(alpha = 0.78f),
+        shape = RoundedCornerShape(14.dp),
+        border = BorderStroke(0.75.dp, BroadcastHairline),
+        modifier = modifier
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { onToggle(!enabled) }
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
+                .padding(horizontal = 8.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            Surface(
-                color = BroadcastDeepEmerald,
-                shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(0.75.dp, BroadcastEmerald.copy(alpha = 0.4f)),
-                modifier = Modifier.size(42.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Filled.DataSaverOn,
-                        contentDescription = null,
-                        tint = BroadcastBrightEmerald,
-                        modifier = Modifier.size(21.dp)
-                    )
-                }
-            }
-
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_data_saver_title),
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        color = BroadcastTextPrimary
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = stringResource(R.string.settings_data_saver_desc),
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        color = BroadcastTextSecondary
-                    ),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-
-            Switch(
-                checked = enabled,
-                onCheckedChange = onToggle,
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = Color.White,
-                    checkedTrackColor = BroadcastEmerald,
-                    uncheckedThumbColor = BroadcastTextSecondary,
-                    uncheckedTrackColor = BroadcastElevated,
-                    uncheckedBorderColor = BroadcastHairline
+            Text(
+                text = value,
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontWeight = FontWeight.ExtraBold,
+                    color = accent,
+                    fontFeatureSettings = "tnum"
                 ),
-                modifier = Modifier.testTag("settings_data_saver_switch")
+                maxLines = 1
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 8.5.sp,
+                    letterSpacing = 0.7.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = BroadcastTextSecondary
+                ),
+                maxLines = 1
             )
         }
     }
@@ -886,71 +918,6 @@ private fun TvGuideSettingsCard(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun SettingsNavigationRow(
-    icon: ImageVector,
-    title: String,
-    description: String,
-    onClick: () -> Unit,
-    testTag: String
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp)
-            .testTag(testTag),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        Surface(
-            color = BroadcastDeepEmerald,
-            shape = RoundedCornerShape(12.dp),
-            border = BorderStroke(0.75.dp, BroadcastEmerald.copy(alpha = 0.4f)),
-            modifier = Modifier.size(42.dp)
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = BroadcastBrightEmerald,
-                    modifier = Modifier.size(21.dp)
-                )
-            }
-        }
-
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.SemiBold,
-                    color = BroadcastTextPrimary
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall.copy(
-                    color = BroadcastTextSecondary
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-
-        Icon(
-            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
-            tint = BroadcastTextTertiary,
-            modifier = Modifier.size(22.dp)
-        )
     }
 }
 

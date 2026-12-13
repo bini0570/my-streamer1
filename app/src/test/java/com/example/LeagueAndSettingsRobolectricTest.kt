@@ -624,7 +624,7 @@ class LeagueAndSettingsRobolectricTest {
     }
 
     @Test
-    fun liveScreenHasAlwaysVisibleSearchAndTvOnlyHeroCarousel() {
+    fun liveScreenHasHeroStageGlobalSearchAndWatchColumn() {
         val now = Instant.now()
         val liveWithTv = SportEvent(
             id = "live_tv",
@@ -683,6 +683,9 @@ class LeagueAndSettingsRobolectricTest {
             sortOrder = 0
         )
 
+        var searchOpened = false
+        var remindedId: String? = null
+
         composeRule.setContent {
             SportSkyTheme(ThemeMode.LIGHT) {
                 LiveScreen(
@@ -701,31 +704,94 @@ class LeagueAndSettingsRobolectricTest {
                     onTogglePinLeague = {},
                     onManualRefresh = {},
                     onMatchClick = {},
-                    onWatchMatchChannel = { _, _ -> }
+                    onWatchMatchChannel = { _, _ -> },
+                    onToggleMatchReminder = { remindedId = it.id },
+                    onOpenGlobalSearch = { searchOpened = true }
                 )
             }
         }
 
-        // Always-visible search bar present without a toggle button
-        composeRule.onNodeWithTag("live_search_input").assertIsDisplayed()
-        composeRule.onNodeWithTag("live_search_toggle").assertDoesNotExist()
+        // Cluttered inline search bar moved to single floating Global Search trigger
+        composeRule.onNodeWithTag("live_search_input").assertDoesNotExist()
+        composeRule.onNodeWithTag("global_search_trigger").assertIsDisplayed().performClick()
+        assertTrue(searchOpened)
 
-        // Big featured hero carousel is removed; Watch column reserves uniform space across all rows
-        composeRule.onNodeWithTag("hero_live_card_live_tv").assertDoesNotExist()
-        composeRule.onNodeWithTag("hero_live_card_live_no_tv").assertDoesNotExist()
+        // Hero stage showcases featured matches; Watch column preserves uniform spacing
+        composeRule.onNodeWithTag("arena_hero_pager").assertIsDisplayed()
+        composeRule.onNodeWithTag("arena_hero_card_live_tv").assertExists()
         composeRule.onAllNodesWithTag("watch_button_live_tv").onFirst().assertIsDisplayed().assertIsEnabled()
         composeRule.onNodeWithTag("watch_button_live_no_tv", useUnmergedTree = true).assertDoesNotExist()
         composeRule.onAllNodesWithTag("watch_spacer_live_no_tv", useUnmergedTree = true).onFirst().assertExists()
         composeRule.onNodeWithTag("watch_upcoming_upcoming_tv", useUnmergedTree = true).assertIsDisplayed().assertIsNotEnabled()
         composeRule.onAllNodesWithTag("live_matches_list")[1].performScrollToKey("today_top_ev_upcoming_1")
         composeRule.onNodeWithTag("watch_spacer_upcoming_1", useUnmergedTree = true).assertExists()
-        composeRule.onNodeWithTag("watch_icon_live_tv").assertDoesNotExist()
-        composeRule.onNodeWithTag("scheduled_tv_icon_upcoming_1").assertDoesNotExist()
+        composeRule.onNodeWithTag("match_bell_upcoming_1", useUnmergedTree = true).performClick()
+        assertEquals("upcoming_1", remindedId)
+    }
 
-        // Search input filters and clear button appears
-        composeRule.onNodeWithTag("live_search_input").performTextInput("Arsenal")
-        composeRule.onNodeWithTag("live_clear_search_button").assertIsDisplayed().performClick()
-        composeRule.onAllNodesWithTag("watch_button_live_tv").onFirst().assertIsDisplayed()
+    @Test
+    fun globalSearchSheetAndMiniPlayerBarRespondCorrectly() {
+        var expanded = false
+        var playPauseClicked = false
+        var closed = false
+        var clickedMatchId: String? = null
+        val showSearch = androidx.compose.runtime.mutableStateOf(false)
+        val sampleMatch = SportEvent(
+            id = "gs_ev_1",
+            sportType = SportType.FOOTBALL,
+            competitionName = "Premier League",
+            title = "Arsenal vs Liverpool",
+            startTimeUtc = Instant.now(),
+            status = EventStatus.LIVE,
+            statusDetail = "55'",
+            homeTeam = TeamInfo(id = "359", name = "Arsenal", shortName = "ARS", score = "1"),
+            awayTeam = TeamInfo(id = "364", name = "Liverpool", shortName = "LIV", score = "1")
+        )
+
+        composeRule.setContent {
+            SportSkyTheme(ThemeMode.DARK) {
+                if (!showSearch.value) {
+                    com.example.player.PersistentMiniPlayerBar(
+                        session = com.example.player.MiniPlayerSession(
+                            channelId = "ch_1",
+                            eventId = "gs_ev_1",
+                            title = "beIN Sports 1",
+                            subtitle = "Arsenal vs Liverpool",
+                            isLive = true
+                        ),
+                        playbackState = com.example.player.PlaybackUiState.Playing(isPaused = false),
+                        activeEngine = com.example.player.PlaybackEngine.EXO_PLAYER,
+                        onExpand = { expanded = true },
+                        onTogglePlayPause = { playPauseClicked = true },
+                        onClose = { closed = true }
+                    )
+                } else {
+                    com.example.ui.components.GlobalSearchSheet(
+                        matches = listOf(sampleMatch),
+                        channels = emptyList(),
+                        leagues = emptyList(),
+                        matchedChannelsByEventId = emptyMap(),
+                        onDismiss = { showSearch.value = false },
+                        onMatchClick = { clickedMatchId = it.id },
+                        onChannelClick = {},
+                        onLeagueClick = {}
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("mini_player_bar").assertIsDisplayed().performClick()
+        assertTrue(expanded)
+        composeRule.onNodeWithTag("mini_player_play_pause").performClick()
+        assertTrue(playPauseClicked)
+        composeRule.onNodeWithTag("mini_player_close").performClick()
+        assertTrue(closed)
+
+        composeRule.runOnUiThread { showSearch.value = true }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("global_search_input").assertIsDisplayed().performTextInput("Arsenal")
+        composeRule.onNodeWithTag("global_search_match_gs_ev_1").assertIsDisplayed().performClick()
+        assertEquals("gs_ev_1", clickedMatchId)
     }
 
     @Test

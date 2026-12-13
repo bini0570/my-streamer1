@@ -357,11 +357,63 @@ class PlayerManager(
         return fresh
     }
 
+    fun hasActiveSession(): Boolean {
+        val state = _playbackState.value
+        return currentChannel != null &&
+            (state is PlaybackUiState.Playing ||
+                state is PlaybackUiState.Loading ||
+                state is PlaybackUiState.Buffering)
+    }
+
+    fun switchEngine(dataSaverEnabled: Boolean) {
+        val ch = currentChannel ?: return
+        loadingWatchdogJob?.cancel()
+        stoppedForBackground = false
+        hasReportedReady = false
+        engineFailoverAttempted = true
+        currentDataSaverEnabled = dataSaverEnabled
+        val target = if (currentPlaybackEngine == PlaybackEngine.EXO_PLAYER) {
+            PlaybackEngine.LIB_VLC
+        } else {
+            PlaybackEngine.EXO_PLAYER
+        }
+        val profile = activeProfileOrder.getOrElse(currentHeaderProfileIndex) {
+            StreamHeaderProfile.DEFAULT
+        }
+        stopActiveEnginesInternal()
+        _playbackState.value = PlaybackUiState.Loading
+        setActiveEngine(target)
+        startLoadingWatchdog(ch)
+        if (target == PlaybackEngine.LIB_VLC) {
+            prepareVlcForChannel(
+                channel = ch,
+                dataSaverEnabled = dataSaverEnabled,
+                profile = profile
+            )
+        } else {
+            prepareMediaSourceForChannel(
+                channel = ch,
+                dataSaverEnabled = dataSaverEnabled,
+                profile = profile
+            )
+        }
+    }
+
     fun playChannel(
         channel: ChannelEntity,
         dataSaverEnabled: Boolean,
         bypassProbeCache: Boolean = false
     ) {
+        if (!bypassProbeCache &&
+            currentChannel?.id == channel.id &&
+            !stoppedForBackground &&
+            hasActiveSession()
+        ) {
+            if (currentPlaybackEngine == PlaybackEngine.LIB_VLC) {
+                ensureVlcAttached()
+            }
+            return
+        }
         loadingWatchdogJob?.cancel()
         currentChannel = channel
         activePlaybackUrl = null

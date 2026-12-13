@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -24,6 +25,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -91,6 +94,9 @@ import com.example.ui.theme.BroadcastTextPrimary
 import com.example.ui.theme.BroadcastTextSecondary
 import com.example.ui.theme.BroadcastTextTertiary
 import com.example.ui.theme.LocalBroadcastPalette
+import com.example.ui.theme.LuxuryGold
+import com.example.ui.theme.LuxuryGoldContainer
+import com.example.ui.theme.LuxuryGoldText
 import com.example.ui.theme.StudioSectionHeader
 import com.example.ui.theme.UpdateSuccessGreen
 import com.example.ui.theme.glassSpecularBorder
@@ -110,6 +116,7 @@ fun ChannelsBrowserScreen(
     isLoadingMatches: Boolean = false,
     matchLabelsByChannelId: Map<String, String> = emptyMap(),
     precomputedBrandIndex: TvBrandIndex? = null,
+    onOpenGlobalSearch: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var searchQuery by rememberSaveable { mutableStateOf("") }
@@ -240,22 +247,65 @@ fun ChannelsBrowserScreen(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(R.string.channels_title),
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            color = BroadcastTextPrimary
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = stringResource(R.string.channels_subtitle_count, filteredChannels.size),
+                        text = "BROADCAST STUDIO",
                         style = MaterialTheme.typography.labelSmall.copy(
-                            color = BroadcastTextSecondary,
-                            fontFeatureSettings = "tnum"
+                            fontSize = 9.5.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            letterSpacing = 1.4.sp,
+                            color = LuxuryGoldText
                         ),
                         maxLines = 1
                     )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.channels_title),
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                color = BroadcastTextPrimary
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Surface(
+                            color = BroadcastElevated,
+                            shape = CircleShape,
+                            border = BorderStroke(0.75.dp, BroadcastHairline)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.channels_subtitle_count, filteredChannels.size),
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    color = BroadcastTextSecondary,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontFeatureSettings = "tnum"
+                                ),
+                                maxLines = 1,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                }
+                if (onOpenGlobalSearch != null) {
+                    Surface(
+                        onClick = onOpenGlobalSearch,
+                        color = BroadcastSurface,
+                        shape = CircleShape,
+                        border = glassSpecularBorder(accentColor = LuxuryGold.copy(alpha = 0.45f), width = 0.85.dp),
+                        modifier = Modifier
+                            .size(40.dp)
+                            .testTag("global_search_trigger")
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Filled.Search,
+                                contentDescription = stringResource(R.string.cd_search),
+                                tint = BroadcastTextPrimary,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+                    }
                 }
             }
             if (onBack != null) {
@@ -263,101 +313,95 @@ fun ChannelsBrowserScreen(
             }
         }
 
-        // Studio Search Capsule
-        Surface(
-            color = BroadcastSurface,
-            shape = RoundedCornerShape(18.dp),
-            border = glassSpecularBorder(
-                accentColor = if (searchQuery.isNotEmpty()) BroadcastCyan else null,
-                width = 0.85.dp
-            ),
-            modifier = Modifier
-                .widthIn(max = 680.dp)
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-                .height(46.dp)
-        ) {
-            Row(
+        // Keep inline search input only when GlobalSearchSheet is not provided (e.g., standalone tests/preview)
+        if (onOpenGlobalSearch == null) {
+            Surface(
+                color = BroadcastSurface,
+                shape = RoundedCornerShape(18.dp),
+                border = glassSpecularBorder(
+                    accentColor = if (searchQuery.isNotEmpty()) BroadcastCyan else null,
+                    width = 0.85.dp
+                ),
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    .widthIn(max = 680.dp)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .height(46.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Filled.Search,
-                    contentDescription = stringResource(R.string.cd_search),
-                    tint = if (searchQuery.isNotEmpty()) BroadcastCyan else BroadcastTextTertiary,
-                    modifier = Modifier.size(18.dp)
-                )
-                Box(
-                    modifier = Modifier.weight(1f),
-                    contentAlignment = Alignment.CenterStart
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    if (searchQuery.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.channels_search_hint),
-                            color = BroadcastTextTertiary,
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.5.sp),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                    Icon(
+                        imageVector = Icons.Filled.Search,
+                        contentDescription = stringResource(R.string.cd_search),
+                        tint = if (searchQuery.isNotEmpty()) BroadcastCyan else BroadcastTextTertiary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Box(
+                        modifier = Modifier.weight(1f),
+                        contentAlignment = Alignment.CenterStart
+                    ) {
+                        if (searchQuery.isEmpty()) {
+                            Text(
+                                text = stringResource(R.string.channels_search_hint),
+                                color = BroadcastTextTertiary,
+                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.5.sp),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        BasicTextField(
+                            value = searchQuery,
+                            onValueChange = { searchQuery = it },
+                            singleLine = true,
+                            textStyle = MaterialTheme.typography.bodySmall.copy(
+                                fontSize = 13.5.sp,
+                                color = BroadcastTextPrimary
+                            ),
+                            cursorBrush = SolidColor(BroadcastCyan),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("channels_search_input")
                         )
                     }
-                    BasicTextField(
-                        value = searchQuery,
-                        onValueChange = { searchQuery = it },
-                        singleLine = true,
-                        textStyle = MaterialTheme.typography.bodySmall.copy(
-                            fontSize = 13.5.sp,
-                            color = BroadcastTextPrimary
-                        ),
-                        cursorBrush = SolidColor(BroadcastCyan),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("channels_search_input")
-                    )
-                }
-                if (searchQuery.isNotEmpty()) {
-                    IconButton(
-                        onClick = { searchQuery = "" },
-                        modifier = Modifier
-                            .size(32.dp)
-                            .testTag("channels_clear_search_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = stringResource(R.string.cd_clear_search),
-                            tint = BroadcastTextSecondary,
-                            modifier = Modifier.size(16.dp)
-                        )
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(
+                            onClick = { searchQuery = "" },
+                            modifier = Modifier
+                                .size(32.dp)
+                                .testTag("channels_clear_search_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Close,
+                                contentDescription = stringResource(R.string.cd_clear_search),
+                                tint = BroadcastTextSecondary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
                     }
                 }
             }
         }
 
-        // Filter chips: All | Favorites | TV Network Brand Names (ESPN, TNT Sports, Sky Sports, ...)
+        // Curated Scope Selector + Sports Network Brand Strip
         LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier
                 .widthIn(max = 680.dp)
                 .fillMaxWidth()
         ) {
-            item(key = "chip_all") {
-                ChannelFilterChip(
-                    label = stringResource(R.string.channels_filter_all),
-                    selected = selectedChip == CHIP_ALL,
-                    leadingStar = false,
-                    onClick = { selectedChip = CHIP_ALL },
-                    testTag = "channels_chip_all"
-                )
-            }
             if (hasMixedPlaylistAndMatches) {
                 item(key = "chip_today_games") {
                     ChannelFilterChip(
                         label = stringResource(R.string.channels_filter_today_games),
                         selected = selectedChip == CHIP_TODAY_GAMES,
                         leadingStar = false,
+                        accentGold = true,
                         onClick = {
                             selectedChip = if (selectedChip == CHIP_TODAY_GAMES) CHIP_ALL else CHIP_TODAY_GAMES
                         },
@@ -375,16 +419,26 @@ fun ChannelsBrowserScreen(
                     label = favLabel,
                     selected = selectedChip == CHIP_FAVORITES,
                     leadingStar = true,
+                    accentGold = true,
                     onClick = {
                         selectedChip = if (selectedChip == CHIP_FAVORITES) CHIP_ALL else CHIP_FAVORITES
                     },
                     testTag = "channels_chip_favorites"
                 )
             }
+            item(key = "chip_all") {
+                ChannelFilterChip(
+                    label = stringResource(R.string.channels_filter_all),
+                    selected = selectedChip == CHIP_ALL,
+                    leadingStar = false,
+                    onClick = { selectedChip = CHIP_ALL },
+                    testTag = "channels_chip_all"
+                )
+            }
             items(brandCategories, key = { "brand_${it.name}" }) { brand ->
                 val isSelected = selectedChip.equals(brand.name, ignoreCase = true)
                 ChannelFilterChip(
-                    label = brand.name,
+                    label = "${brand.name} · ${brand.count}",
                     selected = isSelected,
                     leadingStar = false,
                     onClick = {
@@ -450,52 +504,58 @@ fun ChannelsBrowserScreen(
                     filteredChannels.chunked(columns)
                 }
                 LazyColumn(
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 128.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier
                         .fillMaxSize()
+                        .navigationBarsPadding()
                         .testTag("channels_list")
                 ) {
                     if (spotlightGameChannels.isNotEmpty()) {
-                        item(key = "channels_live_games_rail", contentType = "live_tv_rail") {
+                        item(key = "channels_live_games_rail", contentType = "live_tv_cinema_pager") {
+                            val pagerState = rememberPagerState(pageCount = { spotlightGameChannels.size })
                             Column(
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
                                 modifier = Modifier.padding(bottom = 6.dp)
                             ) {
                                 StudioSectionHeader(
-                                    title = "On Air Now · Match Feeds",
+                                    title = "Featured On Air · Cinema Feeds",
                                     badge = "${spotlightGameChannels.size}",
-                                    accentColor = BroadcastCoral
+                                    accentColor = LuxuryGold
                                 )
-                                LazyRow(
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    items(spotlightGameChannels, key = { "spot_${it.id}" }) { ch ->
-                                        val gameTitle = matchLabelsByChannelId[ch.id].orEmpty()
-                                        Surface(
-                                            onClick = { onChannelClick(ch) },
-                                            color = BroadcastSurface,
-                                            shape = RoundedCornerShape(18.dp),
-                                            border = glassSpecularBorder(accentColor = BroadcastCyan, width = 0.9.dp),
+                                HorizontalPager(
+                                    state = pagerState,
+                                    pageSpacing = 12.dp,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .testTag("tv_cinema_pager")
+                                ) { page ->
+                                    val ch = spotlightGameChannels[page]
+                                    val gameTitle = matchLabelsByChannelId[ch.id].orEmpty()
+                                    Surface(
+                                        onClick = { onChannelClick(ch) },
+                                        color = BroadcastSurface,
+                                        shape = RoundedCornerShape(22.dp),
+                                        border = glassSpecularBorder(accentColor = LuxuryGold, width = 1.dp),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("tv_spotlight_${ch.id}")
+                                    ) {
+                                        Box(
                                             modifier = Modifier
-                                                .width(236.dp)
-                                                .testTag("tv_spotlight_${ch.id}")
-                                        ) {
-                                            Column(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .background(
-                                                        Brush.verticalGradient(
-                                                            colors = listOf(
-                                                                BroadcastDeepEmerald.copy(alpha = 0.72f),
-                                                                BroadcastSurface
-                                                            )
+                                                .fillMaxWidth()
+                                                .background(
+                                                    Brush.linearGradient(
+                                                        colors = listOf(
+                                                            BroadcastDeepEmerald.copy(alpha = 0.85f),
+                                                            BroadcastNavBar,
+                                                            LuxuryGoldContainer.copy(alpha = 0.55f)
                                                         )
                                                     )
-                                                    .padding(12.dp),
-                                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                                            ) {
+                                                )
+                                                .padding(16.dp)
+                                        ) {
+                                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                                 Row(
                                                     verticalAlignment = Alignment.CenterVertically,
                                                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -503,49 +563,68 @@ fun ChannelsBrowserScreen(
                                                 ) {
                                                     Row(
                                                         verticalAlignment = Alignment.CenterVertically,
-                                                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
                                                         modifier = Modifier
                                                             .clip(CircleShape)
-                                                            .background(BroadcastCoral.copy(alpha = 0.16f))
-                                                            .padding(horizontal = 7.dp, vertical = 2.5.dp)
+                                                            .background(BroadcastCoral.copy(alpha = 0.18f))
+                                                            .padding(horizontal = 9.dp, vertical = 4.dp)
                                                     ) {
-                                                        PulsingLiveDot(size = 5.dp, color = BroadcastCoral)
+                                                        PulsingLiveDot(size = 6.dp, color = BroadcastCoral)
                                                         Text(
-                                                            text = "ON AIR",
+                                                            text = "ON AIR NOW",
                                                             style = MaterialTheme.typography.labelSmall.copy(
-                                                                fontSize = 9.sp,
+                                                                fontSize = 10.sp,
                                                                 fontWeight = FontWeight.ExtraBold,
-                                                                letterSpacing = 0.6.sp,
+                                                                letterSpacing = 0.8.sp,
                                                                 color = BroadcastCoral
                                                             )
                                                         )
                                                     }
-                                                    Icon(
-                                                        imageVector = Icons.Filled.PlayArrow,
-                                                        contentDescription = null,
-                                                        tint = BroadcastCyan,
-                                                        modifier = Modifier.size(16.dp)
-                                                    )
+                                                    Surface(
+                                                        color = LuxuryGold,
+                                                        shape = CircleShape
+                                                    ) {
+                                                        Row(
+                                                            verticalAlignment = Alignment.CenterVertically,
+                                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                                        ) {
+                                                            Icon(
+                                                                imageVector = Icons.Filled.PlayArrow,
+                                                                contentDescription = null,
+                                                                tint = BroadcastObsidian,
+                                                                modifier = Modifier.size(14.dp)
+                                                            )
+                                                            Text(
+                                                                text = "WATCH",
+                                                                style = MaterialTheme.typography.labelSmall.copy(
+                                                                    fontSize = 10.sp,
+                                                                    fontWeight = FontWeight.ExtraBold,
+                                                                    color = BroadcastObsidian
+                                                                )
+                                                            )
+                                                        }
+                                                    }
                                                 }
                                                 Row(
                                                     verticalAlignment = Alignment.CenterVertically,
-                                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                                                 ) {
                                                     ChannelLogoBox(
                                                         logoUrl = ch.logoUrl,
                                                         channelName = ch.name,
-                                                        size = 38.dp,
-                                                        cornerRadius = 10.dp,
+                                                        size = 54.dp,
+                                                        cornerRadius = 14.dp,
                                                         isOffline = ch.isOffline
                                                     )
                                                     Column(
                                                         modifier = Modifier.weight(1f),
-                                                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                                                        verticalArrangement = Arrangement.spacedBy(4.dp)
                                                     ) {
                                                         Text(
                                                             text = ch.name,
-                                                            style = MaterialTheme.typography.labelLarge.copy(
-                                                                fontWeight = FontWeight.Bold,
+                                                            style = MaterialTheme.typography.titleMedium.copy(
+                                                                fontWeight = FontWeight.ExtraBold,
                                                                 color = BroadcastTextPrimary
                                                             ),
                                                             maxLines = 1,
@@ -553,17 +632,35 @@ fun ChannelsBrowserScreen(
                                                         )
                                                         Text(
                                                             text = gameTitle,
-                                                            style = MaterialTheme.typography.labelSmall.copy(
-                                                                fontSize = 10.5.sp,
+                                                            style = MaterialTheme.typography.bodySmall.copy(
                                                                 color = BroadcastCyanText,
                                                                 fontWeight = FontWeight.SemiBold
                                                             ),
-                                                            maxLines = 1,
+                                                            maxLines = 2,
                                                             overflow = TextOverflow.Ellipsis
                                                         )
                                                     }
                                                 }
                                             }
+                                        }
+                                    }
+                                }
+                                if (spotlightGameChannels.size > 1) {
+                                    Row(
+                                        horizontalArrangement = Arrangement.Center,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        repeat(spotlightGameChannels.size.coerceAtMost(8)) { idx ->
+                                            val active = pagerState.currentPage == idx
+                                            Box(
+                                                modifier = Modifier
+                                                    .padding(horizontal = 3.dp)
+                                                    .size(width = if (active) 18.dp else 6.dp, height = 5.dp)
+                                                    .clip(CircleShape)
+                                                    .background(
+                                                        if (active) LuxuryGold else BroadcastHairline
+                                                    )
+                                            )
                                         }
                                     }
                                 }
@@ -617,11 +714,14 @@ private fun ChannelFilterChip(
     label: String,
     selected: Boolean,
     leadingStar: Boolean,
+    accentGold: Boolean = false,
     onClick: () -> Unit,
     testTag: String
 ) {
+    val activeInk = if (accentGold) BroadcastObsidian else BroadcastOnAccent
+    val activeAccent = if (accentGold) LuxuryGold else BroadcastCyan
     val textColor by animateColorAsState(
-        targetValue = if (selected) BroadcastOnAccent else BroadcastTextSecondary,
+        targetValue = if (selected) activeInk else BroadcastTextSecondary,
         animationSpec = tween(160),
         label = "ch_chip_fg"
     )
@@ -631,8 +731,8 @@ private fun ChannelFilterChip(
         color = Color.Transparent,
         shape = CircleShape,
         border = BorderStroke(
-            width = 0.8.dp,
-            color = if (selected) BroadcastCyan.copy(alpha = 0.85f) else BroadcastHairline
+            width = 0.85.dp,
+            color = if (selected) activeAccent else BroadcastHairline
         ),
         modifier = Modifier
             .height(36.dp)
@@ -644,7 +744,11 @@ private fun ChannelFilterChip(
                     if (selected) {
                         Modifier.background(
                             Brush.horizontalGradient(
-                                colors = listOf(BroadcastEmerald, BroadcastCyan.copy(alpha = 0.85f))
+                                colors = if (accentGold) {
+                                    listOf(LuxuryGold, LuxuryGoldText)
+                                } else {
+                                    listOf(BroadcastEmerald, BroadcastBrightEmerald)
+                                }
                             )
                         )
                     } else {
@@ -659,7 +763,7 @@ private fun ChannelFilterChip(
                 Icon(
                     imageVector = Icons.Filled.Star,
                     contentDescription = null,
-                    tint = if (selected) BroadcastOnAccent else BroadcastAmber,
+                    tint = if (selected) activeInk else LuxuryGold,
                     modifier = Modifier.size(14.dp)
                 )
             }

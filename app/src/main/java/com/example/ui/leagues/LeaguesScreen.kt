@@ -26,9 +26,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -83,6 +85,7 @@ import com.example.data.sports.LeaguePriority
 import com.example.data.sports.SportEvent
 import com.example.data.sports.SportsFeedSnapshot
 import com.example.ui.components.EmptyStatePanel
+import com.example.ui.components.LocalHasFixedTopBanner
 import com.example.ui.components.PulsingLiveDot
 import com.example.ui.theme.BroadcastAmber
 import com.example.ui.theme.BroadcastBrightEmerald
@@ -94,12 +97,16 @@ import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
 import com.example.ui.theme.BroadcastHairline
 import com.example.ui.theme.BroadcastNavBar
+import com.example.ui.theme.BroadcastObsidian
 import com.example.ui.theme.BroadcastOnAccent
 import com.example.ui.theme.BroadcastSurface
 import com.example.ui.theme.BroadcastTextPrimary
 import com.example.ui.theme.BroadcastTextSecondary
 import com.example.ui.theme.BroadcastTextTertiary
 import com.example.ui.theme.LocalBroadcastPalette
+import com.example.ui.theme.LuxuryGold
+import com.example.ui.theme.LuxuryGoldContainer
+import com.example.ui.theme.LuxuryGoldText
 import com.example.ui.theme.PremiumGlassCard
 import com.example.ui.theme.StudioSectionHeader
 import com.example.ui.theme.glassSpecularBorder
@@ -110,6 +117,53 @@ private enum class LeaguesDayFilter(val labelRes: Int, val tag: String) {
     ALL(R.string.leagues_filter_all, "leagues_filter_all"),
     TODAY(R.string.leagues_filter_today, "leagues_filter_today"),
     TOMORROW(R.string.leagues_filter_tomorrow, "leagues_filter_tomorrow")
+}
+
+private enum class ConfederationHub(val label: String, val badge: String) {
+    ALL("All Regions", "ALL"),
+    WORLD("World & FIFA", "FIFA"),
+    EUROPE("Europe · UEFA", "UEFA"),
+    AMERICAS("Americas", "CONMEBOL / CONCACAF"),
+    AFRICA_MENA("Africa & Middle East", "CAF / MENA"),
+    ASIA_OCEANIA("Asia & Oceania", "AFC / OFC")
+}
+
+private fun classifyConfederation(countrySection: String, region: String): ConfederationHub {
+    val combined = "$countrySection $region".lowercase(Locale.US)
+    return when {
+        combined.contains("world") || combined.contains("fifa") || combined.contains("international") ||
+            combined.contains("club") || combined.contains("friendl") -> ConfederationHub.WORLD
+        combined.contains("england") || combined.contains("uk") || combined.contains("spain") ||
+            combined.contains("italy") || combined.contains("germany") || combined.contains("france") ||
+            combined.contains("portugal") || combined.contains("netherlands") || combined.contains("belgium") ||
+            combined.contains("scotland") || combined.contains("turkey") || combined.contains("greece") ||
+            combined.contains("switzerland") || combined.contains("austria") || combined.contains("denmark") ||
+            combined.contains("norway") || combined.contains("sweden") || combined.contains("poland") ||
+            combined.contains("europe") || combined.contains("uefa") || combined.contains("croatia") ||
+            combined.contains("czech") || combined.contains("russia") || combined.contains("ukraine") ||
+            combined.contains("romania") || combined.contains("serbia") || combined.contains("ireland") ||
+            combined.contains("wales") || combined.contains("finland") || combined.contains("hungary") ->
+            ConfederationHub.EUROPE
+        combined.contains("usa") || combined.contains("united states") || combined.contains("america") ||
+            combined.contains("mexico") || combined.contains("canada") || combined.contains("brazil") ||
+            combined.contains("argentina") || combined.contains("colombia") || combined.contains("chile") ||
+            combined.contains("uruguay") || combined.contains("peru") || combined.contains("ecuador") ||
+            combined.contains("paraguay") || combined.contains("costa rica") || combined.contains("concacaf") ||
+            combined.contains("conmebol") -> ConfederationHub.AMERICAS
+        combined.contains("africa") || combined.contains("caf") || combined.contains("saudi") ||
+            combined.contains("egypt") || combined.contains("morocco") || combined.contains("algeria") ||
+            combined.contains("tunisia") || combined.contains("nigeria") || combined.contains("south africa") ||
+            combined.contains("ethiopia") || combined.contains("kenya") || combined.contains("ghana") ||
+            combined.contains("qatar") || combined.contains("uae") || combined.contains("emirates") ||
+            combined.contains("israel") || combined.contains("iran") || combined.contains("arab") ->
+            ConfederationHub.AFRICA_MENA
+        combined.contains("asia") || combined.contains("afc") || combined.contains("japan") ||
+            combined.contains("korea") || combined.contains("china") || combined.contains("australia") ||
+            combined.contains("india") || combined.contains("thailand") || combined.contains("indonesia") ||
+            combined.contains("new zealand") || combined.contains("oceania") ->
+            ConfederationHub.ASIA_OCEANIA
+        else -> ConfederationHub.EUROPE
+    }
 }
 
 private data class DayCompetitionSummary(
@@ -127,11 +181,14 @@ fun LeaguesScreen(
     onLeagueClick: (LeagueDirectoryItem) -> Unit,
     onToggleFavoriteLeague: (LeagueDirectoryItem) -> Unit,
     onRefresh: () -> Unit,
+    onOpenGlobalSearch: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var selectedFilter by rememberSaveable { mutableStateOf(LeaguesDayFilter.ALL) }
+    var selectedHub by rememberSaveable { mutableStateOf(ConfederationHub.ALL) }
     var isPullRefreshing by remember { mutableStateOf(false) }
+    val hasFixedBanner = LocalHasFixedTopBanner.current
 
     LaunchedEffect(isPullRefreshing, snapshot.isLoading, snapshot.fetchedAtEpochMs) {
         if (isPullRefreshing && !snapshot.isLoading) {
@@ -228,69 +285,168 @@ fun LeaguesScreen(
         directory.filter { it.name in favoriteLeagues || it.slug in favoriteLeagues }
     }
 
-    val groupedByCountry = remember(filteredAll) {
-        filteredAll.groupBy { it.countrySection }.entries.toList()
+    val internationalCups = remember(filteredAll) {
+        filteredAll.filter { item ->
+            item.isCup && (
+                classifyConfederation(item.countrySection, item.region) == ConfederationHub.WORLD ||
+                    item.name.contains("Champions", ignoreCase = true) ||
+                    item.name.contains("Europa", ignoreCase = true) ||
+                    item.name.contains("Libertadores", ignoreCase = true) ||
+                    item.name.contains("AFCON", ignoreCase = true) ||
+                    item.name.contains("World", ignoreCase = true)
+                )
+        }.take(16)
+    }
+
+    val groupedByCountry = remember(filteredAll, selectedHub) {
+        filteredAll
+            .groupBy { it.countrySection }
+            .entries
+            .filter { (country, list) ->
+                selectedHub == ConfederationHub.ALL ||
+                    classifyConfederation(country, list.firstOrNull()?.region.orEmpty()) == selectedHub
+            }
+            .toList()
+    }
+
+    val groupedByHub = remember(groupedByCountry) {
+        groupedByCountry.groupBy { (country, list) ->
+            classifyConfederation(country, list.firstOrNull()?.region.orEmpty())
+        }
     }
 
     Column(
         modifier = modifier
             .fillMaxSize()
+            .then(if (!hasFixedBanner) Modifier.statusBarsPadding() else Modifier)
             .testTag("leagues_discovery_screen"),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Search bar
-        OutlinedTextField(
-            value = searchQuery,
-            onValueChange = { searchQuery = it },
-            placeholder = {
-                Text(
-                    text = stringResource(R.string.leagues_search_hint),
-                    color = BroadcastTextTertiary,
-                    style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            },
-            leadingIcon = {
-                Icon(
-                    imageVector = Icons.Filled.Search,
-                    contentDescription = stringResource(R.string.leagues_search_cd),
-                    tint = BroadcastBrightEmerald,
-                    modifier = Modifier.size(20.dp)
-                )
-            },
-            trailingIcon = if (searchQuery.isNotEmpty()) {
-                {
-                    IconButton(
-                        onClick = { searchQuery = "" },
-                        modifier = Modifier.testTag("leagues_clear_search")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = stringResource(R.string.cd_clear_search),
-                            tint = BroadcastTextSecondary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-            } else null,
-            singleLine = true,
-            shape = RoundedCornerShape(18.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = BroadcastSurface,
-                unfocusedContainerColor = BroadcastSurface,
-                focusedBorderColor = BroadcastCyan,
-                unfocusedBorderColor = BroadcastHairline,
-                focusedTextColor = BroadcastTextPrimary,
-                unfocusedTextColor = BroadcastTextPrimary,
-                cursorColor = BroadcastCyan
-            ),
+        // Floating Studio Header (Edge-to-Edge)
+        Row(
             modifier = Modifier
                 .widthIn(max = 680.dp)
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-                .testTag("leagues_search_input")
-        )
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "WORLD COMPETITIONS",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontSize = 9.5.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 1.4.sp,
+                        color = LuxuryGoldText
+                    ),
+                    maxLines = 1
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.nav_leagues),
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            fontWeight = FontWeight.ExtraBold,
+                            color = BroadcastTextPrimary
+                        ),
+                        maxLines = 1
+                    )
+                    Surface(
+                        color = BroadcastElevated,
+                        shape = CircleShape,
+                        border = BorderStroke(0.75.dp, BroadcastHairline)
+                    ) {
+                        Text(
+                            text = "${directory.size}",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = BroadcastTextSecondary,
+                                fontWeight = FontWeight.Bold,
+                                fontFeatureSettings = "tnum"
+                            ),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+            }
+            if (onOpenGlobalSearch != null) {
+                Surface(
+                    onClick = onOpenGlobalSearch,
+                    color = BroadcastSurface,
+                    shape = CircleShape,
+                    border = glassSpecularBorder(accentColor = LuxuryGold.copy(alpha = 0.45f), width = 0.85.dp),
+                    modifier = Modifier
+                        .size(40.dp)
+                        .testTag("global_search_trigger")
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = Icons.Filled.Search,
+                            contentDescription = stringResource(R.string.leagues_search_cd),
+                            tint = BroadcastTextPrimary,
+                            modifier = Modifier.size(19.dp)
+                        )
+                    }
+                }
+            }
+        }
+
+        // Inline search fallback only when standalone without GlobalSearchSheet
+        if (onOpenGlobalSearch == null) {
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                placeholder = {
+                    Text(
+                        text = stringResource(R.string.leagues_search_hint),
+                        color = BroadcastTextTertiary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Filled.Search,
+                        contentDescription = stringResource(R.string.leagues_search_cd),
+                        tint = BroadcastBrightEmerald,
+                        modifier = Modifier.size(20.dp)
+                    )
+                },
+                trailingIcon = if (searchQuery.isNotEmpty()) {
+                    {
+                        IconButton(
+                            onClick = { searchQuery = "" },
+                            modifier = Modifier.testTag("leagues_clear_search")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Close,
+                                contentDescription = stringResource(R.string.cd_clear_search),
+                                tint = BroadcastTextSecondary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                } else null,
+                singleLine = true,
+                shape = RoundedCornerShape(18.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = BroadcastSurface,
+                    unfocusedContainerColor = BroadcastSurface,
+                    focusedBorderColor = BroadcastCyan,
+                    unfocusedBorderColor = BroadcastHairline,
+                    focusedTextColor = BroadcastTextPrimary,
+                    unfocusedTextColor = BroadcastTextPrimary,
+                    cursorColor = BroadcastCyan
+                ),
+                modifier = Modifier
+                    .widthIn(max = 680.dp)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .testTag("leagues_search_input")
+            )
+        }
 
         // 3-Option Top Filter Row: All · Today · Tomorrow
         LeaguesDayFilterBar(
@@ -318,11 +474,12 @@ fun LeaguesScreen(
                 .fillMaxWidth()
         ) {
             LazyColumn(
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 28.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 128.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxSize()
+                    .navigationBarsPadding()
                     .testTag("leagues_list")
             ) {
                 when (selectedFilter) {
@@ -459,6 +616,79 @@ fun LeaguesScreen(
                             }
                         }
 
+                        // Horizontal International Cups Carousel
+                        if (trimmedQuery.isEmpty() && internationalCups.isNotEmpty()) {
+                            item(key = "section_international_cups") {
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                                    modifier = Modifier
+                                        .widthIn(max = 680.dp)
+                                        .fillMaxWidth()
+                                ) {
+                                    StudioSectionHeader(
+                                        title = "Major Cups & Tournaments",
+                                        badge = "${internationalCups.size}",
+                                        accentColor = LuxuryGold
+                                    )
+                                    LazyRow(
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("leagues_cups_carousel")
+                                    ) {
+                                        items(internationalCups, key = { "cup_card_${it.slug}" }) { cup ->
+                                            FavoriteLeagueShowcaseCard(
+                                                item = cup,
+                                                onClick = { onLeagueClick(cup) },
+                                                onToggleFavorite = { onToggleFavoriteLeague(cup) }
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // World Confederation Hub Selector Strip
+                        item(key = "confederation_hub_strip") {
+                            LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier
+                                    .widthIn(max = 680.dp)
+                                    .fillMaxWidth()
+                                    .testTag("confederation_filter_strip")
+                            ) {
+                                items(ConfederationHub.entries, key = { "hub_chip_${it.name}" }) { hub ->
+                                    val selected = selectedHub == hub
+                                    Surface(
+                                        onClick = { selectedHub = hub },
+                                        color = if (selected) LuxuryGold else BroadcastSurface,
+                                        shape = CircleShape,
+                                        border = BorderStroke(
+                                            0.85.dp,
+                                            if (selected) LuxuryGold else BroadcastHairline
+                                        ),
+                                        modifier = Modifier
+                                            .height(34.dp)
+                                            .testTag("hub_chip_${hub.name.lowercase()}")
+                                    ) {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            modifier = Modifier.padding(horizontal = 12.dp)
+                                        ) {
+                                            Text(
+                                                text = hub.label,
+                                                style = MaterialTheme.typography.labelMedium.copy(
+                                                    fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold,
+                                                    color = if (selected) BroadcastObsidian else BroadcastTextSecondary
+                                                ),
+                                                maxLines = 1
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         if (groupedByCountry.isEmpty()) {
                             item(key = "empty_leagues") {
                                 EmptyStatePanel(
@@ -466,38 +696,60 @@ fun LeaguesScreen(
                                     title = stringResource(R.string.leagues_empty_title),
                                     description = stringResource(R.string.leagues_empty_desc),
                                     actionLabel = stringResource(R.string.leagues_reset_filters),
-                                    onAction = { searchQuery = "" },
+                                    onAction = {
+                                        searchQuery = ""
+                                        selectedHub = ConfederationHub.ALL
+                                    },
                                     modifier = Modifier.widthIn(max = 680.dp)
                                 )
                             }
                         } else {
-                            item(key = "world_directory_hdr") {
-                                StudioSectionHeader(
-                                    title = "Competitions Directory",
-                                    badge = "${filteredAll.size}",
-                                    accentColor = BroadcastCyan,
-                                    modifier = Modifier
-                                        .widthIn(max = 680.dp)
-                                        .padding(top = 4.dp)
-                                )
-                            }
-                            items(groupedByCountry, key = { (country, _) -> "country_$country" }) { (country, items) ->
-                                var manualExpanded by rememberSaveable(country) { mutableStateOf<Boolean?>(null) }
-                                val isExpanded = if (trimmedQuery.isNotEmpty()) {
-                                    true
-                                } else {
-                                    manualExpanded ?: (groupedByCountry.indexOfFirst { it.first == country } < 3)
+                            val hubOrder = listOf(
+                                ConfederationHub.WORLD,
+                                ConfederationHub.EUROPE,
+                                ConfederationHub.AMERICAS,
+                                ConfederationHub.AFRICA_MENA,
+                                ConfederationHub.ASIA_OCEANIA
+                            )
+                            var globalCountryIndex = 0
+                            for (hub in hubOrder) {
+                                val hubCountries = groupedByHub[hub].orEmpty()
+                                if (hubCountries.isEmpty()) continue
+                                item(key = "hub_hdr_${hub.name}") {
+                                    StudioSectionHeader(
+                                        title = hub.label,
+                                        badge = "${hubCountries.sumOf { it.second.size }}",
+                                        accentColor = if (hub == ConfederationHub.WORLD || hub == ConfederationHub.EUROPE) {
+                                            LuxuryGold
+                                        } else {
+                                            BroadcastBrightEmerald
+                                        },
+                                        modifier = Modifier
+                                            .widthIn(max = 680.dp)
+                                            .padding(top = 6.dp)
+                                    )
                                 }
-                                ExpandableCountryFolderCard(
-                                    country = country,
-                                    leagues = items,
-                                    isExpanded = isExpanded,
-                                    onToggleExpand = { manualExpanded = !isExpanded },
-                                    isFav = isFav,
-                                    onLeagueClick = onLeagueClick,
-                                    onToggleFavoriteLeague = onToggleFavoriteLeague,
-                                    modifier = Modifier.widthIn(max = 680.dp)
-                                )
+                                val startIdx = globalCountryIndex
+                                items(hubCountries, key = { (country, _) -> "country_$country" }) { (country, items) ->
+                                    var manualExpanded by rememberSaveable(country) { mutableStateOf<Boolean?>(null) }
+                                    val defaultExpanded = (startIdx == 0 && hubCountries.indexOfFirst { it.first == country } < 2)
+                                    val isExpanded = if (trimmedQuery.isNotEmpty() || selectedHub != ConfederationHub.ALL) {
+                                        true
+                                    } else {
+                                        manualExpanded ?: defaultExpanded
+                                    }
+                                    ExpandableCountryFolderCard(
+                                        country = country,
+                                        leagues = items,
+                                        isExpanded = isExpanded,
+                                        onToggleExpand = { manualExpanded = !isExpanded },
+                                        isFav = isFav,
+                                        onLeagueClick = onLeagueClick,
+                                        onToggleFavoriteLeague = onToggleFavoriteLeague,
+                                        modifier = Modifier.widthIn(max = 680.dp)
+                                    )
+                                }
+                                globalCountryIndex += hubCountries.size
                             }
                         }
                     }

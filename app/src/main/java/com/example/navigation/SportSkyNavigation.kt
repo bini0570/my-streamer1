@@ -64,6 +64,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -89,9 +90,13 @@ import com.example.data.sports.SportsDateFilter
 import com.example.player.ChannelStreamPlayerScreen
 import com.example.player.LocalIsInPipMode
 import com.example.player.MatchPlayerScreen
+import com.example.player.MiniPlayerSession
+import com.example.player.PersistentMiniPlayerBar
+import com.example.player.PlayerManager
 import com.example.ui.channels.ChannelsBrowserScreen
 import com.example.ui.components.CloudflareChallengeBanner
 import com.example.ui.components.CloudflareVerificationDialog
+import com.example.ui.components.GlobalSearchSheet
 import com.example.ui.components.LocalHasFixedTopBanner
 import com.example.ui.components.PulsingLiveDot
 import com.example.ui.components.TvGuideUpdateBanner
@@ -113,11 +118,13 @@ import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
 import com.example.ui.theme.BroadcastHairline
 import com.example.ui.theme.BroadcastNavBar
+import com.example.ui.theme.BroadcastObsidian
 import com.example.ui.theme.BroadcastOnAccent
 import com.example.ui.theme.BroadcastSurface
 import com.example.ui.theme.BroadcastTextPrimary
 import com.example.ui.theme.BroadcastTextSecondary
 import com.example.ui.theme.BroadcastTextTertiary
+import com.example.ui.theme.LuxuryGold
 import com.example.ui.theme.RussoOneFamily
 import com.example.ui.theme.arenaBackdrop
 import com.example.ui.theme.glassSpecularBorder
@@ -208,6 +215,25 @@ fun SportSkyApp(
     val allLeagueDirectory by viewModel.allLeagueDirectory.collectAsStateWithLifecycle()
     val cloudflareState by viewModel.cloudflareVerificationState.collectAsStateWithLifecycle()
     val tvGuideUpdateState by viewModel.tvGuideUpdateState.collectAsStateWithLifecycle()
+    val activeChannels by viewModel.activeChannels.collectAsStateWithLifecycle()
+    val globalMatchedChannels by viewModel.matchedChannelsByEventId.collectAsStateWithLifecycle()
+
+    val appContext = LocalContext.current.applicationContext
+    val sharedPlayerManager = remember(appContext, httpClient) {
+        PlayerManager(
+            context = appContext,
+            httpClient = httpClient,
+            onStreamReady = viewModel::onChannelReady,
+            onStreamFailed = viewModel::onChannelFailed
+        )
+    }
+    DisposableEffect(sharedPlayerManager) {
+        onDispose { sharedPlayerManager.release() }
+    }
+    val miniPlaybackState by sharedPlayerManager.playbackState.collectAsStateWithLifecycle()
+    val miniActiveEngine by sharedPlayerManager.activeEngine.collectAsStateWithLifecycle()
+    var miniPlayerSession by remember { mutableStateOf<MiniPlayerSession?>(null) }
+    var showGlobalSearch by remember { mutableStateOf(false) }
 
     var isPlayerFullscreen by remember { mutableStateOf(false) }
 
@@ -268,8 +294,9 @@ fun SportSkyApp(
         }
     }
 
-    // Top banner and bottom navigation stay fixed across all non-fullscreen screens
-    val showTopBanner = !isFullscreenOrPip
+    // Edge-to-edge Pitch Black architecture: Zero Fixed Top Bar (Hero & Studio headers melt under status bar);
+    // Floating Glass Bottom Dock + Persistent Mini-Player stay docked across non-fullscreen views.
+    val showTopBanner = false
     val showTopLevelNav = !isFullscreenOrPip
 
     val navigateToTopTab: (TopNavTab) -> Unit = { tab ->
@@ -314,11 +341,57 @@ fun SportSkyApp(
                     }
                 },
                 bottomBar = {
-                    if (showTopLevelNav && !useNavigationRail) {
-                        SportSkyBottomBar(
-                            activeTab = activeTab,
-                            onSelectTab = navigateToTopTab
-                        )
+                    if (showTopLevelNav) {
+                        val activeMini = miniPlayerSession?.takeIf {
+                            !isPlayerDestination && sharedPlayerManager.hasActiveSession()
+                        }
+                        if (activeMini != null || !useNavigationRail) {
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                if (activeMini != null) {
+                                    PersistentMiniPlayerBar(
+                                        session = activeMini,
+                                        playbackState = miniPlaybackState,
+                                        activeEngine = miniActiveEngine,
+                                        onExpand = {
+                                            if (activeMini.eventId != null) {
+                                                navController.navigate(
+                                                    MatchPlayerRoute(
+                                                        eventId = activeMini.eventId,
+                                                        initialChannelId = activeMini.channelId
+                                                    )
+                                                )
+                                            } else {
+                                                navController.navigate(
+                                                    ChannelPlayerRoute(activeMini.channelId)
+                                                )
+                                            }
+                                        },
+                                        onTogglePlayPause = { sharedPlayerManager.togglePlayPause() },
+                                        onClose = {
+                                            sharedPlayerManager.stopPlayback()
+                                            miniPlayerSession = null
+                                        },
+                                        modifier = Modifier
+                                            .padding(bottom = 6.dp)
+                                            .then(
+                                                if (useNavigationRail) {
+                                                    Modifier
+                                                        .navigationBarsPadding()
+                                                        .padding(bottom = 10.dp)
+                                                } else {
+                                                    Modifier
+                                                }
+                                            )
+                                    )
+                                }
+                                if (!useNavigationRail) {
+                                    SportSkyBottomBar(
+                                        activeTab = activeTab,
+                                        onSelectTab = navigateToTopTab
+                                    )
+                                }
+                            }
+                        }
                     }
                 },
                 modifier = Modifier.weight(1f)
@@ -335,12 +408,14 @@ fun SportSkyApp(
                         )
                 ) {
                     AnimatedVisibility(
-                        visible = showTopBanner && cloudflareState.shouldShowBanner,
+                        visible = !isFullscreenOrPip && cloudflareState.shouldShowBanner,
                         enter = expandVertically(tween(180, easing = M3EmphasizedDecelerate)) + fadeIn(tween(160)),
                         exit = shrinkVertically(tween(150, easing = M3StandardEasing)) + fadeOut(tween(120))
                     ) {
                         Box(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .then(if (!showTopBanner) Modifier.statusBarsPadding() else Modifier),
                             contentAlignment = Alignment.Center
                         ) {
                             CloudflareChallengeBanner(
@@ -352,12 +427,20 @@ fun SportSkyApp(
                     }
 
                     AnimatedVisibility(
-                        visible = showTopBanner && tvGuideUpdateState.shouldShowBanner,
+                        visible = !isFullscreenOrPip && tvGuideUpdateState.shouldShowBanner,
                         enter = expandVertically(tween(180, easing = M3EmphasizedDecelerate)) + fadeIn(tween(160)),
                         exit = shrinkVertically(tween(150, easing = M3StandardEasing)) + fadeOut(tween(120))
                     ) {
                         Box(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .then(
+                                    if (!showTopBanner && !cloudflareState.shouldShowBanner) {
+                                        Modifier.statusBarsPadding()
+                                    } else {
+                                        Modifier
+                                    }
+                                ),
                             contentAlignment = Alignment.Center
                         ) {
                             TvGuideUpdateBanner(
@@ -409,6 +492,11 @@ fun SportSkyApp(
                                         },
                                         onWatchMatchChannel = { event, ch ->
                                             navController.navigate(MatchPlayerRoute(event.id, ch.id))
+                                        },
+                                        onToggleMatchReminder = viewModel::toggleMatchReminder,
+                                        onOpenGlobalSearch = { showGlobalSearch = true },
+                                        onWatchChannel = { ch ->
+                                            navController.navigate(ChannelPlayerRoute(ch.id))
                                         }
                                     )
                                 }
@@ -434,7 +522,8 @@ fun SportSkyApp(
                                         onToggleFavoriteLeague = { item ->
                                             viewModel.togglePinnedLeague(item.name)
                                         },
-                                        onRefresh = viewModel::manualRefreshSports
+                                        onRefresh = viewModel::manualRefreshSports,
+                                        onOpenGlobalSearch = { showGlobalSearch = true }
                                     )
                                 }
 
@@ -616,7 +705,9 @@ fun SportSkyApp(
                                         onRemoveCustomPlaylist = viewModel::removeCustomPlaylist,
                                         tvGuideUpdateState = tvGuideUpdateState,
                                         onCheckTvGuideUpdates = viewModel::checkTvGuideForUpdates,
-                                        onApplyTvGuideUpdate = viewModel::applyTvGuideUpdate
+                                        onApplyTvGuideUpdate = viewModel::applyTvGuideUpdate,
+                                        totalChannelCount = activeChannels.size,
+                                        totalLeagueCount = allLeagueDirectory.size
                                     )
                                 }
 
@@ -692,7 +783,9 @@ fun SportSkyApp(
                                         onToggleMatchReminder = viewModel::toggleMatchReminder,
                                         onFetchMatchSummary = viewModel::fetchMatchSummary,
                                         onEnsureTvCoverage = viewModel::ensureLiveSoccerTvCoverageForMatch,
-                                        onFullscreenChanged = { isPlayerFullscreen = it }
+                                        onFullscreenChanged = { isPlayerFullscreen = it },
+                                        playerManagerOverride = sharedPlayerManager,
+                                        onMiniPlayerSessionUpdate = { miniPlayerSession = it }
                                     )
                                 }
 
@@ -716,7 +809,8 @@ fun SportSkyApp(
                                         hasPlaylistChannels = tvChannels.isNotEmpty(),
                                         isLoadingMatches = topSportsSnapshot.isLoading,
                                         matchLabelsByChannelId = todayStreamingSummary.matchLabelsByChannelId,
-                                        precomputedBrandIndex = channelBrandIndex
+                                        precomputedBrandIndex = channelBrandIndex,
+                                        onOpenGlobalSearch = { showGlobalSearch = true }
                                     )
                                 }
 
@@ -743,7 +837,9 @@ fun SportSkyApp(
                                         onToggleFavoriteChannel = { ch ->
                                             viewModel.toggleFavoriteChannel(ch.id, !ch.isFavorite)
                                         },
-                                        onFullscreenChanged = { isPlayerFullscreen = it }
+                                        onFullscreenChanged = { isPlayerFullscreen = it },
+                                        playerManagerOverride = sharedPlayerManager,
+                                        onMiniPlayerSessionUpdate = { miniPlayerSession = it }
                                     )
                                 }
                             }
@@ -751,6 +847,40 @@ fun SportSkyApp(
                     }
                 }
             }
+        }
+
+        if (showGlobalSearch && !isFullscreenOrPip) {
+            val allSearchMatches = remember(topSportsSnapshot) {
+                (topSportsSnapshot.liveNow +
+                    topSportsSnapshot.upcomingToday +
+                    topSportsSnapshot.finishedToday +
+                    topSportsSnapshot.incomingGames +
+                    topSportsSnapshot.yesterdayGames).distinctBy { it.id }
+            }
+            GlobalSearchSheet(
+                matches = allSearchMatches,
+                channels = activeChannels,
+                leagues = allLeagueDirectory,
+                matchedChannelsByEventId = globalMatchedChannels,
+                onDismiss = { showGlobalSearch = false },
+                onMatchClick = { ev ->
+                    showGlobalSearch = false
+                    navController.navigate(MatchPlayerRoute(ev.id))
+                },
+                onChannelClick = { ch ->
+                    showGlobalSearch = false
+                    navController.navigate(ChannelPlayerRoute(ch.id))
+                },
+                onLeagueClick = { item ->
+                    showGlobalSearch = false
+                    navController.navigate(
+                        LeagueDetailRoute(
+                            leagueSlug = item.slug,
+                            leagueName = item.name
+                        )
+                    )
+                }
+            )
         }
 
         if (cloudflareState.isSheetVisible && !isFullscreenOrPip) {
@@ -778,10 +908,10 @@ internal fun SportSkyBottomBar(
         contentAlignment = Alignment.Center
     ) {
         Surface(
-            color = BroadcastNavBar.copy(alpha = 0.96f),
-            shape = RoundedCornerShape(28.dp),
-            border = glassSpecularBorder(width = 0.9.dp),
-            shadowElevation = 10.dp,
+            color = BroadcastObsidian.copy(alpha = 0.94f),
+            shape = RoundedCornerShape(30.dp),
+            border = glassSpecularBorder(accentColor = LuxuryGold.copy(alpha = 0.35f), width = 0.95.dp),
+            shadowElevation = 14.dp,
             modifier = Modifier
                 .widthIn(max = 540.dp)
                 .fillMaxWidth()
@@ -811,7 +941,7 @@ internal fun SportSkyBottomBar(
                                 if (selected) {
                                     Modifier.background(
                                         Brush.linearGradient(
-                                            colors = listOf(BroadcastEmerald, BroadcastCyan.copy(alpha = 0.9f))
+                                            colors = listOf(BroadcastEmerald, BroadcastBrightEmerald)
                                         )
                                     )
                                 } else {

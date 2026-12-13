@@ -31,37 +31,37 @@ val LightBroadcastSpecularTop = Color(0xCCFFFFFF)
 val LightBroadcastSpecularBottom = Color(0x182563EB)
 val LightBroadcastAwayAccent = Color(0xFF0EA5E9)
 
-// Apex Broadcast Studio Dark Blue & Abyssal Obsidian Palette
-val DarkBroadcastObsidian = Color(0xFF03060F)         // Abyssal Obsidian-Navy Canvas
-val DarkBroadcastNavBar = Color(0xFF080E1E)           // Translucent Studio Navigation Dock
-val DarkBroadcastSurface = Color(0xFF0C1426)          // Deep Studio Panel Surface
-val DarkBroadcastElevated = Color(0xFF131F3A)         // Recessed Telemetry Deck / Scoreboard Box
-val DarkBroadcastHighlight = Color(0xFF1B2B4F)        // Active Lifted Slate Navy
-val DarkBroadcastHairline = Color(0xFF223660)         // Crisp Studio Glass Edge
-val DarkBroadcastEmerald = Color(0xFF2979FF)          // Primary Brand Accent: Electric Broadcast Blue
-val DarkBroadcastBrightEmerald = Color(0xFF66B2FF)    // High-Contrast Luminous Azure Ink
-val DarkBroadcastDeepEmerald = Color(0xFF102447)      // Deep Cobalt Container
-val DarkBroadcastOnAccent = Color(0xFFFFFFFF)         // Pure Broadcast White on Accent
-val DarkBroadcastCyan = Color(0xFF00E5FF)             // Secondary Accent: Broadcast Neon Cyan
-val DarkBroadcastCyanText = Color(0xFF7AEFFF)         // Readable Electric Sky Text
-val DarkBroadcastCyanContainer = Color(0xFF0A2438)    // Deep Telemetry Cyan Container
-val DarkBroadcastAmber = Color(0xFFFFB800)            // Championship Gold (Stars / Awards)
-val DarkBroadcastCoral = Color(0xFFFF2E54)            // Broadcast Signal Crimson (LIVE / Red Cards)
-val DarkBroadcastTextPrimary = Color(0xFFF8FAFC)      // Crisp Broadcast White
-val DarkBroadcastTextSecondary = Color(0xFF9FB0CE)    // Cool Studio Silver-Slate
-val DarkBroadcastTextTertiary = Color(0xFF64799E)     // Muted Steel Ink
-val DarkBroadcastBannerTop = Color(0xFF070D1D)        // Deep Studio Control Header
-val DarkBroadcastGlassTop = Color(0xFF111C34)         // Specular Top Sheen on Studio Cards
-val DarkBroadcastSpecularTop = Color(0x3800E5FF)      // Neon Cyan Specular Top Edge
-val DarkBroadcastSpecularBottom = Color(0x3302050D)   // Deep Floor Shadow Edge
-val DarkBroadcastAwayAccent = Color(0xFF00E5FF)       // Away Stat Telemetry Bar
+// 5-Star VIP DAZN Studio Palette — Obsidian Pitch Black × Championship Gold × Signal Emerald
+val DarkBroadcastObsidian = Color(0xFF040507)         // Pitch Black VIP Canvas
+val DarkBroadcastNavBar = Color(0xFF0B0D12)           // Translucent Obsidian Dock
+val DarkBroadcastSurface = Color(0xFF11141B)          // Editorial Dark Charcoal-Obsidian Card
+val DarkBroadcastElevated = Color(0xFF181C26)         // Recessed Telemetry Deck / Monitor Bay
+val DarkBroadcastHighlight = Color(0xFF212736)        // Active Elevated Rim
+val DarkBroadcastHairline = Color(0xFF282E3D)         // Subtle Editorial Rim Hairline
+val DarkBroadcastEmerald = Color(0xFF00B871)          // Primary Brand Accent: VIP Signal Emerald
+val DarkBroadcastBrightEmerald = Color(0xFF34E89E)    // Luminous Emerald Ink on Dark Cards
+val DarkBroadcastDeepEmerald = Color(0xFF0A241A)      // Deep Luxury Emerald Container
+val DarkBroadcastOnAccent = Color(0xFFFFFFFF)         // High-Contrast Crisp White on Primary Buttons
+val DarkBroadcastCyan = Color(0xFFF5C451)             // Secondary VIP Accent: Championship Gold
+val DarkBroadcastCyanText = Color(0xFFFFD97D)         // Warm Readable Champagne Gold Ink
+val DarkBroadcastCyanContainer = Color(0xFF261E0B)    // Rich Dark Gold Container
+val DarkBroadcastAmber = Color(0xFFF5C451)            // Championship Gold (Stars / Highlights)
+val DarkBroadcastCoral = Color(0xFFFF3355)            // Broadcast Signal Crimson (LIVE / Red Cards)
+val DarkBroadcastTextPrimary = Color(0xFFFAFAFC)      // Pure Warm VIP White
+val DarkBroadcastTextSecondary = Color(0xFFA0A8BA)    // Sleek Satin Silver Ink
+val DarkBroadcastTextTertiary = Color(0xFF687287)     // Muted Steel Tertiary Ink
+val DarkBroadcastBannerTop = Color(0xFF121620)        // Top Hero Ambient Stage Glow
+val DarkBroadcastGlassTop = Color(0xFF161B25)         // Specular Top Card Sheen
+val DarkBroadcastSpecularTop = Color(0x40F5C451)      // Warm Gold Top Rim Highlight
+val DarkBroadcastSpecularBottom = Color(0x38020305)   // Pitch Black Floor Edge
+val DarkBroadcastAwayAccent = Color(0xFFF5C451)       // Away Stat Championship Gold Bar
 
-// Hero & Studio Stage Gradients
-val HeroPlumStart = Color(0xFF0A142D)
-val HeroPlumEnd = Color(0xFF132652)
-val HeroPlumDeep = Color(0xFF03060F)
+// Hero Stadium Aura Gradients
+val HeroPlumStart = Color(0xFF0D211A)
+val HeroPlumEnd = Color(0xFF181C26)
+val HeroPlumDeep = Color(0xFF040507)
 val StatBarTrackLight = Color(0xFFE2E8F0)
-val StatBarTrackDark = Color(0xFF14203B)
+val StatBarTrackDark = Color(0xFF1D2230)
 
 @Immutable
 data class BroadcastColorPalette(
@@ -232,9 +232,12 @@ val BroadcastErrorTint: Color
 val StatBarTrack: Color
     @Composable @ReadOnlyComposable get() = if (LocalBroadcastPalette.current.isDark) StatBarTrackDark else StatBarTrackLight
 
-val FootballRedCard = Color(0xFFFF2E54)
-val ZoneChampionsLeague = Color(0xFF2979FF)
-val ZoneEuropaLeague = Color(0xFF00E5FF)
-val ZoneConferenceLeague = Color(0xFFFFB800)
-val ZoneRelegation = Color(0xFFFF2E54)
-val UpdateSuccessGreen = Color(0xFF00E5A3)
+val FootballRedCard = Color(0xFFFF3355)
+val ZoneChampionsLeague = Color(0xFF00B871)
+val ZoneEuropaLeague = Color(0xFFF5C451)
+val ZoneConferenceLeague = Color(0xFF38BDF8)
+val ZoneRelegation = Color(0xFFFF3355)
+val UpdateSuccessGreen = Color(0xFF34E89E)
+val LuxuryGold = Color(0xFFF5C451)
+val LuxuryGoldText = Color(0xFFFFD97D)
+val LuxuryGoldContainer = Color(0xFF261E0B)

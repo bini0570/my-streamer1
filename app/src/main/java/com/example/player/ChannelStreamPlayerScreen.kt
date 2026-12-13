@@ -135,7 +135,9 @@ fun ChannelStreamPlayerScreen(
     onChannelSelected: (String) -> Unit,
     onChannelFailed: (String) -> Unit,
     onToggleFavoriteChannel: (ChannelEntity) -> Unit,
-    onFullscreenChanged: (Boolean) -> Unit = {}
+    onFullscreenChanged: (Boolean) -> Unit = {},
+    playerManagerOverride: PlayerManager? = null,
+    onMiniPlayerSessionUpdate: ((MiniPlayerSession?) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val activity = remember(context) { context.findHostActivity() }
@@ -195,8 +197,8 @@ fun ChannelStreamPlayerScreen(
     }
     var previousNonZeroVolume by remember { mutableFloatStateOf(volumeFraction.coerceAtLeast(0.4f)) }
 
-    val playerManager = remember {
-        PlayerManager(
+    val playerManager = remember(playerManagerOverride) {
+        playerManagerOverride ?: PlayerManager(
             context = context,
             httpClient = httpClient,
             onStreamReady = onChannelReady,
@@ -204,6 +206,7 @@ fun ChannelStreamPlayerScreen(
         )
     }
     val playbackState by playerManager.playbackState.collectAsStateWithLifecycle()
+    val activeEngine by playerManager.activeEngine.collectAsStateWithLifecycle()
     val qualityOptions by playerManager.qualityOptions.collectAsStateWithLifecycle()
     val selectedQualityId by playerManager.selectedQualityId.collectAsStateWithLifecycle()
     val activeResolution by playerManager.activeResolution.collectAsStateWithLifecycle()
@@ -218,6 +221,19 @@ fun ChannelStreamPlayerScreen(
             playbackState is PlaybackUiState.Playing &&
             !(playbackState as PlaybackUiState.Playing).isPaused
         setPipPlaybackActive(playing)
+        val ch = activeChannel
+        if (ch != null && (playbackState is PlaybackUiState.Playing || playbackState is PlaybackUiState.Loading || playbackState is PlaybackUiState.Buffering)) {
+            onMiniPlayerSessionUpdate?.invoke(
+                MiniPlayerSession(
+                    channelId = ch.id,
+                    eventId = null,
+                    title = ch.name,
+                    subtitle = ch.groupTitle.ifBlank { "Live TV" },
+                    logoUrl = ch.logoUrl,
+                    isLive = true
+                )
+            )
+        }
     }
     DisposableEffect(Unit) {
         onDispose { setPipPlaybackActive(false) }
@@ -308,7 +324,9 @@ fun ChannelStreamPlayerScreen(
                     setSystemBarsVisible(act, visible = true)
                 }
             }
-            playerManager.release()
+            if (playerManagerOverride == null) {
+                playerManager.release()
+            }
         }
     }
 
@@ -569,6 +587,35 @@ fun ChannelStreamPlayerScreen(
                                             overflow = TextOverflow.Ellipsis
                                         )
                                     }
+                                }
+                                Surface(
+                                    onClick = {
+                                        playerManager.switchEngine(preferences.dataSaverEnabled)
+                                        interactionTick++
+                                    },
+                                    color = if (activeEngine == PlaybackEngine.LIB_VLC) {
+                                        BroadcastAmber.copy(alpha = 0.24f)
+                                    } else {
+                                        BroadcastDeepEmerald.copy(alpha = 0.92f)
+                                    },
+                                    shape = RoundedCornerShape(8.dp),
+                                    border = BorderStroke(
+                                        0.75.dp,
+                                        if (activeEngine == PlaybackEngine.LIB_VLC) BroadcastAmber else BroadcastBrightEmerald
+                                    ),
+                                    modifier = Modifier
+                                        .padding(end = 6.dp)
+                                        .testTag("player_engine_toggle_button")
+                                ) {
+                                    Text(
+                                        text = if (activeEngine == PlaybackEngine.LIB_VLC) "VLC" else "EXO",
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            color = if (activeEngine == PlaybackEngine.LIB_VLC) BroadcastAmber else BroadcastBrightEmerald
+                                        ),
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+                                    )
                                 }
                                 if (relatedQueue.size > 1) {
                                     Surface(
