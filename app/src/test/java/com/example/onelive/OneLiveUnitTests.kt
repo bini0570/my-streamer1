@@ -362,4 +362,18 @@ class OneLiveUnitTests {
         CrashShield.clearSavedCrash(context)
         assertEquals(null, CrashShield.readLastCrashSummary(context))
     }
+
+    @Test
+    fun introOverlayDisplaysAndDismissesOnTap() {
+        var finished = false
+        composeRule.setContent {
+            OneLiveTheme {
+                com.example.onelive.ui.components.OneLiveIntroOverlay(
+                    onFinished = { finished = true }
+                )
+            }
+        }
+        composeRule.onNodeWithTag("onelive_intro_overlay").assertIsDisplayed().performClick()
+        assertTrue(finished)
+    }
 }

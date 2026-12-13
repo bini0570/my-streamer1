@@ -1,6 +1,9 @@
 package com.example.onelive.navigation
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -62,6 +65,7 @@ import com.example.onelive.player.OneLivePlayerEngine
 import com.example.onelive.player.OneLiveVideoStage
 import com.example.onelive.sports.SmartChannelMatcher
 import com.example.onelive.ui.components.LivePulseDot
+import com.example.onelive.ui.components.OneLiveIntroOverlay
 import com.example.onelive.ui.screens.ChannelsSplitScreen
 import com.example.onelive.ui.screens.LeaguesTableScreen
 import com.example.onelive.ui.screens.MatchCenterScreen
@@ -98,6 +102,7 @@ fun OneLiveApp(
 ) {
     val scope = rememberCoroutineScope()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
+    var showIntro by rememberSaveable { mutableStateOf(true) }
     var currentSection by rememberSaveable { mutableStateOf(OneLiveSection.TV) }
     var isFullscreen by remember { mutableStateOf(false) }
 
@@ -152,9 +157,10 @@ fun OneLiveApp(
         }
     }
 
+    Box(modifier = Modifier.fillMaxSize()) {
     ModalNavigationDrawer(
         drawerState = drawerState,
-        gesturesEnabled = !isFullscreen && !isInPipMode,
+        gesturesEnabled = !showIntro && !isFullscreen && !isInPipMode,
         drawerContent = {
             ModalDrawerSheet(
                 drawerContainerColor = PaperWhite,
@@ -373,6 +379,17 @@ fun OneLiveApp(
                 }
             }
         }
+    }
+
+    AnimatedVisibility(
+        visible = showIntro && !isInPipMode,
+        exit = fadeOut(animationSpec = tween(320)),
+        modifier = Modifier.fillMaxSize()
+    ) {
+        OneLiveIntroOverlay(
+            onFinished = { showIntro = false }
+        )
+    }
     }
 }
 
