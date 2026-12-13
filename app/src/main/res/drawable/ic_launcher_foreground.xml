@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:width="66dp"
-        android:height="66dp"
-        android:drawable="@drawable/sportsky_app_icon_1796895146354"
-        android:gravity="center" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cobalt ring + Signal Emerald Play Badge for OneLive -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2979FF"
+        android:strokeWidth="4.5"
+        android:pathData="M54,22 A32,32 0 1,1 22,54" />
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M45,38 L72,54 L45,70 Z" />
+    <path
+        android:fillColor="#FF3B5C"
+        android:pathData="M78,30 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+</vector>

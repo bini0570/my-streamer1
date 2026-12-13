@@ -1,256 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Bini Stream</string>
-    <string name="app_tagline">Broadcast Live TV &amp; Sports</string>
-    <string name="cd_back">Navigate back</string>
-    <string name="cd_search">Search channels</string>
-    <string name="cd_clear_search">Clear search</string>
-    <string name="cd_refresh">Refresh data</string>
-    <string name="cd_play_pause">Play or pause stream</string>
-    <string name="cd_prev_channel">Previous channel</string>
-    <string name="cd_next_channel">Next channel</string>
-    <string name="cd_fullscreen">Toggle full screen</string>
-    <string name="cd_aspect_ratio">Change aspect ratio</string>
-    <string name="cd_quality">Select stream quality</string>
-    <string name="cd_channel_list">Open channel switcher</string>
+    <string name="app_name">OneLive</string>
 
-    <!-- Navigation -->
-    <string name="nav_home">Home</string>
-    <string name="nav_live">Live</string>
-    <string name="nav_leagues">Leagues</string>
     <string name="nav_tv">Live TV</string>
+    <string name="nav_matches">Matches</string>
+    <string name="nav_leagues">Leagues</string>
     <string name="nav_settings">Settings</string>
 
-    <!-- Broadcast Top Banner -->
-    <string name="banner_live_football">LIVE FOOTBALL</string>
-    <string name="banner_live_count">%1$d LIVE</string>
-    <string name="banner_matchday_badge">MATCHDAY</string>
+    <string name="tv_search_hint">Search 3,500+ channels, networks, countries…</string>
+    <string name="matches_search_hint">Search teams, leagues, fixtures…</string>
+    <string name="leagues_search_hint">Search leagues or countries…</string>
 
-    <!-- Live / Home Screen -->
-    <string name="live_title">Matches</string>
-    <string name="live_search_hint">Search teams, games or leagues</string>
-    <string name="match_watch_action">Watch</string>
-    <string name="cd_search_matches">Search matches</string>
-    <string name="live_section_now">Live</string>
-    <string name="live_section_upcoming">Today</string>
-    <string name="live_section_incoming">Tomorrow</string>
-    <string name="live_no_live_now">No live matches</string>
-    <string name="live_no_live_now_desc">Live games will show up here when they kick off.</string>
-    <string name="live_no_upcoming">No matches today</string>
-    <string name="live_no_upcoming_desc">Check back later for upcoming fixtures.</string>
-    <string name="live_timezone_label">EAT</string>
-    <string name="live_stale_banner">Offline · Showing cached scores</string>
-
-    <!-- Player -->
-    <string name="player_retry">Retry</string>
-    <string name="player_buffering">Buffering…</string>
-    <string name="player_loading">Connecting…</string>
-    <string name="player_error_title">Stream unavailable</string>
-    <string name="player_availability_note">Streams depend on your playlist provider.</string>
-
-    <!-- Leagues Discovery & Details -->
-    <string name="leagues_search_hint">Search leagues or countries</string>
-    <string name="leagues_search_cd">Search competitions</string>
-    <string name="leagues_filter_all">All</string>
-    <string name="leagues_filter_today">Today</string>
-    <string name="leagues_filter_tomorrow">Tomorrow</string>
-    <string name="leagues_favorites_title">Favorite Leagues</string>
-    <string name="leagues_empty_title">No competitions found</string>
-    <string name="leagues_empty_desc">Try another search term or switch to All competitions.</string>
-    <string name="leagues_empty_today_title">No games today</string>
-    <string name="leagues_empty_today_desc">Pull down to refresh or check All competitions.</string>
-    <string name="leagues_empty_tomorrow_title">No games scheduled tomorrow</string>
-    <string name="leagues_empty_tomorrow_desc">Pull down to refresh or browse All competitions.</string>
-    <string name="leagues_reset_filters">Reset filters</string>
-    <string name="cd_add_favorite_league">Add league to favorites</string>
-    <string name="cd_remove_favorite_league">Remove league from favorites</string>
-    <string name="league_error_title">Unable to load competition</string>
-    <string name="league_overview_info_title">Competition Overview</string>
-    <string name="league_overview_leaders">League Leaders</string>
-    <string name="league_view_full_table">Full Table</string>
-    <string name="league_overview_top_scorer">Top Scorer</string>
-    <string name="league_view_all_stats">All Stats</string>
-    <string name="league_overview_upcoming">Upcoming Fixtures</string>
-    <string name="league_overview_recent">Recent Results</string>
-    <string name="league_view_all">View All</string>
-    <string name="league_overview_empty_title">No competition data</string>
-    <string name="league_overview_empty_desc">No match or standings data is available yet.</string>
-    <string name="league_table_empty_title">Standings unavailable</string>
-    <string name="league_table_empty_desc">No league table has been published yet.</string>
-    <string name="league_fixtures_empty_title">No upcoming fixtures</string>
-    <string name="league_fixtures_empty_desc">No scheduled fixtures are listed right now.</string>
-    <string name="league_results_empty_title">No completed matches</string>
-    <string name="league_results_empty_desc">No completed results are available yet.</string>
-    <string name="league_stats_empty_title">No %1$s data</string>
-    <string name="league_stats_empty_desc">Official statistics are not yet available.</string>
-    <string name="league_teams_empty_title">No clubs listed</string>
-    <string name="league_teams_empty_desc">Participating clubs have not been published yet.</string>
-    <string name="league_participating_clubs">Participating Clubs</string>
-    <string name="league_bracket_open">View Bracket</string>
-    <string name="league_bracket_title">Tournament Bracket</string>
-    <string name="league_bracket_empty_title">Bracket pending</string>
-    <string name="league_bracket_empty_desc">Knockout bracket rounds will appear automatically as matches are scheduled.</string>
-    <string name="league_bracket_card_desc">Explore connected knockout ties, live scores, and interactive winner progression.</string>
-    <string name="league_bracket_reset">Reset</string>
-    <string name="league_bracket_hint">Scroll horizontally across rounds · Tap teams in upcoming ties to project progression</string>
-    <string name="league_bracket_champion">Champion</string>
-    <string name="league_bracket_projected_winner">Projected Champion</string>
-    <string name="league_bracket_winner">Tournament Winner</string>
-    <string name="league_bracket_awaiting_final">Awaiting Final</string>
-    <string name="team_error_title">Unable to load club</string>
-    <string name="player_profile_error_title">Unable to load player</string>
-
-    <!-- AI Predictions -->
-    <string name="ai_pred_title">AI Predictions</string>
-    <string name="ai_pred_tab_yesterday">Yesterday</string>
-    <string name="ai_pred_tab_today">Today</string>
-    <string name="ai_pred_matches_count">%1$d matches</string>
-    <string name="ai_pred_predicted_label">AI PREDICTED</string>
-    <string name="ai_pred_view_details">View Details</string>
-    <string name="ai_pred_status_locked">Pre-Match</string>
-    <string name="ai_pred_status_graded">Finalized</string>
-    <string name="ai_pred_today_empty_title">No Predictions Available</string>
-    <string name="ai_pred_today_empty_desc">Upcoming match predictions will appear here before kickoff.</string>
-    <string name="ai_pred_yesterday_empty_title">No Saved Yesterday Predictions</string>
-    <string name="ai_pred_yesterday_empty_desc">Yesterday\'s locked AI predictions and graded results will appear here automatically after daily rollover.</string>
-    <string name="ai_pred_yesterday_results_title">Yesterday\'s Graded Predictions</string>
-    <string name="ai_pred_yesterday_graded_sub">%1$d of %2$d matches finished · Original picks locked</string>
-    <string name="ai_pred_yesterday_waiting_sub">Waiting for final match whistles</string>
-    <string name="ai_pred_error_title">Unable to Load Predictions</string>
-    <string name="ai_pred_detail_title">Match Prediction</string>
-    <string name="ai_pred_detail_subtitle">Pre-Match Prediction</string>
-    <string name="ai_pred_detail_not_found">This prediction is no longer available.</string>
-    <string name="ai_pred_confidence_badge">%1$d%% AI Confidence</string>
-    <string name="ai_pred_actual_ft">Full Time</string>
-    <string name="ai_pred_actual_result_label">Actual Result (%1$s)</string>
-    <string name="ai_pred_winner_title">Match Winner (1X2)</string>
-    <string name="ai_pred_ai_pick_format">AI Pick: %1$s</string>
-    <string name="ai_pred_exact_score_title">Predicted Exact Score</string>
-    <string name="ai_pred_markets_title">Goals &amp; BTTS Probabilities</string>
-    <string name="ai_pred_recent_form_title">Recent Team Form</string>
-    <string name="ai_pred_data_unavailable">Unavailable</string>
-    <string name="ai_pred_h2h_title">Head-to-Head Statistics</string>
-    <string name="ai_pred_h2h_empty">No recent head-to-head matches available from official feed.</string>
-    <string name="ai_pred_outcome_correct">Correct</string>
-    <string name="ai_pred_outcome_incorrect">Incorrect</string>
-    <string name="ai_pred_outcome_pending">Pending</string>
-
-    <!-- Settings Main & Sub-screens -->
-    <string name="settings_title">Settings</string>
-
-    <string name="settings_notifications_title">Notifications</string>
-    <string name="settings_notifications_active_desc">%1$d alert categories enabled</string>
-    <string name="settings_notifications_paused_desc">All notifications paused</string>
-    <string name="settings_notif_perm_title">Notification Permission Required</string>
-    <string name="settings_notif_perm_desc">Allow Android notifications to receive live match and goal alerts.</string>
-    <string name="settings_notif_allow">Allow</string>
-    <string name="settings_notif_all">All Notifications</string>
-    <string name="settings_notif_all_desc">Master switch controlling all alert categories</string>
-    <string name="settings_notif_match_starting">Match Starting</string>
-    <string name="settings_notif_match_starting_desc">Alerts before kickoff for tracked fixtures</string>
-    <string name="settings_notif_goal_alerts">Goal Alerts</string>
-    <string name="settings_notif_goal_alerts_desc">Instant score updates when goals are scored</string>
-    <string name="settings_notif_match_results">Match Results</string>
-    <string name="settings_notif_match_results_desc">Full-time scores and final match outcomes</string>
-    <string name="settings_notif_fav_teams">Favorite Teams</string>
-    <string name="settings_notif_fav_teams_desc">Updates for clubs you follow</string>
-    <string name="settings_notif_fav_leagues">Favorite Leagues</string>
-    <string name="settings_notif_fav_leagues_desc">Key fixtures and standings from starred leagues</string>
-
-    <string name="settings_sound_title">Sound</string>
-    <string name="settings_sound_both_desc">Sound and vibration enabled</string>
-    <string name="settings_sound_only_desc">Sound enabled · Vibration off</string>
-    <string name="settings_vibration_only_desc">Vibration only · Sound muted</string>
-    <string name="settings_sound_muted_desc">All sounds and vibration muted</string>
-    <string name="settings_device_silent_notice">Device ringer is set to Silent. Audio alerts will stay muted.</string>
-    <string name="settings_device_vibrate_notice">Device ringer is set to Vibrate. Audio alerts follow system volume.</string>
-    <string name="settings_sound_app">App Sounds</string>
-    <string name="settings_sound_app_desc">Interactive feedback sounds inside the app</string>
-    <string name="settings_sound_match">Match Notification Sound</string>
-    <string name="settings_sound_match_desc">Tone played when a match alert arrives</string>
-    <string name="settings_sound_goal">Goal Alert Sound</string>
-    <string name="settings_sound_goal_desc">Distinct sound cue for live goal notifications</string>
-    <string name="settings_sound_vibration">Notification Vibration</string>
-    <string name="settings_sound_vibration_desc">Tactile vibration pattern on incoming alerts</string>
-
-    <string name="settings_about_title">About</string>
-    <string name="settings_app_version_format">App Version: %1$s</string>
-    <string name="about_short_description">Live football matches, standings, fixtures, Live TV channels, club stats, and M3U broadcast streaming.</string>
-    <string name="settings_data_saver_title">Video Data Saver</string>
-    <string name="settings_data_saver_desc">Limits default stream bitrate and buffering to save mobile data</string>
-    <string name="settings_custom_m3u_title">Add M3U / M3U8 Link</string>
-    <string name="settings_custom_m3u_desc">Channels load and stay saved on this device until uninstall</string>
-    <string name="settings_custom_m3u_hint">https://example.com/playlist.m3u or .m3u8</string>
-    <string name="settings_custom_m3u_load">Load</string>
-    <string name="settings_custom_m3u_loading">Loading…</string>
-    <string name="settings_custom_m3u_saved_title">Saved Links</string>
-    <string name="settings_custom_m3u_remove_cd">Remove saved playlist</string>
-
-    <!-- Live TV Guide Sync & Incremental Update -->
-    <string name="tv_guide_update_banner_title">TV Guide update available</string>
-    <string name="tv_guide_update_action">Update</string>
-    <string name="settings_tv_guide_title">Live TV Guide</string>
-    <string name="settings_tv_guide_saved_desc">Saved · %1$d matches · %2$d TV channels</string>
-    <string name="settings_tv_guide_empty_desc">Syncs LiveSoccerTV channels once per day</string>
-    <string name="settings_tv_guide_check">Check</string>
-    <string name="settings_tv_guide_keeps_existing">Adds or removes changed channels only</string>
-    <string name="settings_tv_guide_up_to_date">TV guide is up to date</string>
-
-    <!-- User-Assisted Cloudflare Verification -->
+    <string name="cd_back">Back</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_clear">Clear</string>
+    <string name="cd_favorite">Toggle favorite</string>
+    <string name="cd_play_pause">Play or pause</string>
+    <string name="cd_fullscreen">Toggle fullscreen</string>
+    <string name="cd_pip">Picture-in-Picture</string>
     <string name="cd_close">Close</string>
-    <string name="cf_banner_title">TV Guide Verification Needed</string>
-    <string name="cf_banner_subtitle">Complete quick check to load live TV channels</string>
-    <string name="cf_banner_action">Verify</string>
-    <string name="cf_dialog_title">Verify TV Guide Access</string>
-    <string name="cf_dialog_subtitle">Complete the check or wait for auto-close</string>
-    <string name="cf_action_done">Done</string>
-    <string name="cf_status_checking">Confirming access…</string>
-    <string name="cf_status_blocked">Website is still blocking access</string>
-    <string name="cf_error_still_blocked">Access is still blocked by the website. Please complete the check or tap Retry.</string>
-    <string name="cf_error_network">Unable to reach the verification page. Check your connection and tap Retry.</string>
-    <string name="cf_error_webview_unavailable">In-app verification browser is unavailable on this device right now.</string>
 
-    <!-- Channels Browser & Player -->
-    <string name="channels_title">Live TV</string>
-    <string name="channels_subtitle_count">Today\'s games · %1$d channels</string>
-    <string name="channels_search_hint">Search channels or groups</string>
-    <string name="channels_filter_all">All</string>
-    <string name="channels_filter_today_games">Today\'s Games</string>
-    <string name="channels_filter_favorites">Favorites</string>
-    <string name="channels_filter_favorites_count">Favorites (%1$d)</string>
-    <string name="channels_empty_playlist_title">No channels loaded</string>
-    <string name="channels_empty_playlist_desc">Add an M3U or M3U8 link in Settings to load Live TV channels.</string>
-    <string name="channels_loading_today_title">Finding today\'s game channels…</string>
-    <string name="channels_loading_today_desc">Matching today\'s live and upcoming games with your channel playlist.</string>
-    <string name="channels_empty_today_title">No match channels streaming today</string>
-    <string name="channels_empty_today_desc">Only channels carrying today\'s live and upcoming matches appear here.</string>
-    <string name="channels_empty_favorites_title">No favorite channels yet</string>
-    <string name="channels_empty_favorites_desc">Tap the star on any TV channel to keep it here for 1-tap access.</string>
-    <string name="channels_empty_search_title">No channels match your filter</string>
-    <string name="channels_empty_search_desc">Try another keyword or clear your filters.</string>
-    <string name="channels_reset_filters">Show all channels</string>
-    <string name="cd_open_channels">Browse Live TV channels</string>
-    <string name="cd_favorite_channel">Favorite channel</string>
-    <string name="cd_unfavorite_channel">Remove channel from favorites</string>
-    <string name="player_next_stream">Next</string>
-
-    <!-- Favorite Clubs & Kickoff Reminders -->
-    <string name="cd_favorite_club">Follow %1$s</string>
-    <string name="cd_toggle_match_reminder">Toggle kickoff reminder</string>
-    <string name="match_remind_me">Remind Me</string>
-    <string name="match_reminder_set">Reminder Set</string>
-
-    <!-- Notification Channels & Messages -->
-    <string name="notif_channel_matches">Match Alerts</string>
-    <string name="notif_channel_matches_desc">Kickoff reminders and full-time match results</string>
-    <string name="notif_channel_goals">Goal Alerts</string>
-    <string name="notif_channel_goals_desc">Instant live goal alerts for followed matches</string>
-    <string name="notif_kickoff_soon_title">Kickoff Soon: %1$s</string>
-    <string name="notif_kickoff_soon_league_body">%1$s · Starts in about 10 minutes</string>
-    <string name="notif_kickoff_soon_body">Starts in about 10 minutes</string>
-    <string name="notif_live_now_title">Kickoff: %1$s</string>
-    <string name="notif_live_now_body">Match is now live</string>
-    <string name="notif_goal_title">GOAL! %1$s</string>
-    <string name="notif_goal_body">%1$s %2$d - %3$d %4$s</string>
-    <string name="notif_ft_title">Full Time: %1$s</string>
-    <string name="notif_ft_body">Final Score: %1$s %2$d - %3$d %4$s</string>
+    <string name="engine_exo">EXO</string>
+    <string name="engine_vlc">VLC</string>
+    <string name="settings_custom_m3u_hint">Paste .m3u or .m3u8 playlist URL…</string>
+    <string name="settings_custom_m3u_load">Add Playlist</string>
 </resources>
