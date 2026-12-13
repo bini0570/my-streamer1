@@ -24,7 +24,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -75,6 +77,7 @@ fun SettingsListScreen(
     onRemovePlaylist: (String) -> Unit,
     onCheckGuideUpdates: (() -> Unit)? = null,
     onApplyGuideUpdate: (() -> Unit)? = null,
+    onClearCaches: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var urlInput by rememberSaveable { mutableStateOf("") }
@@ -328,6 +331,41 @@ fun SettingsListScreen(
                 }
                 HorizontalDivider(color = HairlineGray, thickness = 0.5.dp)
             }
+        }
+
+        item("hdr_safety") {
+            SectionCaption("STABILITY & CRASH SHIELD")
+        }
+
+        item("row_safety") {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(PaperWhite)
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = "Crash Protection & Freeze Watchdog: Active",
+                    style = MaterialTheme.typography.bodyMedium.copy(color = EmeraldLive, fontWeight = FontWeight.SemiBold)
+                )
+                Text(
+                    text = "14s stream timeout failover, off-thread VLC stop, and instant crash recovery keep OneLive responsive.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                if (onClearCaches != null) {
+                    OutlinedButton(
+                        onClick = onClearCaches,
+                        shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("settings_clear_caches_btn")
+                    ) {
+                        Text("Clear Image & Guide Cache", color = InkPrimary, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+            HorizontalDivider(color = HairlineGray, thickness = 0.65.dp)
         }
 
         item("footer") {

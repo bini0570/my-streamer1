@@ -20,15 +20,24 @@ import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.extractor.DefaultExtractorsFactory
 import com.example.onelive.data.ChannelEntity
 import com.example.onelive.data.PreferredEngine
+import com.example.onelive.safety.CrashShield
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import org.videolan.libvlc.LibVLC
 import org.videolan.libvlc.Media
 import org.videolan.libvlc.MediaPlayer as VlcMediaPlayer
 import org.videolan.libvlc.util.VLCVideoLayout
 import java.util.Locale
+import java.util.concurrent.Executors
 
 enum class VideoEngine { EXO, VLC }
 
@@ -52,6 +61,8 @@ class OneLivePlayerEngine(
     private val onChannelOffline: (String, Boolean) -> Unit
 ) {
     private val appContext = context.applicationContext
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + CrashShield.safeCoroutineHandler)
+    private val vlcBgExecutor = Executors.newSingleThreadExecutor()
     private val trackSelector = DefaultTrackSelector(appContext)
 
     private val loadControl = DefaultLoadControl.Builder()
@@ -95,17 +106,25 @@ class OneLivePlayerEngine(
     private var vlcLayoutRef: VLCVideoLayout? = null
     private var currentDataSaver: Boolean = false
     private var triedFallbackForCurrent: Boolean = false
+    private var bufferingWatchdogJob: Job? = null
 
     private val exoListener = object : Player.Listener {
         override fun onPlaybackStateChanged(playbackState: Int) {
             if (_activeEngine.value != VideoEngine.EXO) return
             when (playbackState) {
-                Player.STATE_BUFFERING -> _state.value = PlayerUiState.Buffering
+                Player.STATE_BUFFERING -> {
+                    _state.value = PlayerUiState.Buffering
+                    startBufferingWatchdog()
+                }
                 Player.STATE_READY -> {
+                    cancelBufferingWatchdog()
                     _state.value = PlayerUiState.Playing(isPaused = !exoPlayer.playWhenReady)
                     _activeChannel.value?.let { onChannelOffline(it.id, false) }
                 }
-                Player.STATE_ENDED -> _state.value = PlayerUiState.Error("Stream ended")
+                Player.STATE_ENDED -> {
+                    cancelBufferingWatchdog()
+                    _state.value = PlayerUiState.Error("Stream ended")
+                }
                 Player.STATE_IDLE -> Unit
             }
         }
@@ -113,12 +132,14 @@ class OneLivePlayerEngine(
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             if (_activeEngine.value != VideoEngine.EXO) return
             if (exoPlayer.playbackState == Player.STATE_READY) {
+                cancelBufferingWatchdog()
                 _state.value = PlayerUiState.Playing(isPaused = !exoPlayer.playWhenReady)
             }
         }
 
         override fun onPlayerError(error: PlaybackException) {
             if (_activeEngine.value != VideoEngine.EXO) return
+            cancelBufferingWatchdog()
             val ch = _activeChannel.value
             if (ch != null && !triedFallbackForCurrent) {
                 triedFallbackForCurrent = true
@@ -150,17 +171,19 @@ class OneLivePlayerEngine(
 
     fun applyDataSaver(enabled: Boolean) {
         currentDataSaver = enabled
-        trackSelector.parameters = trackSelector.buildUponParameters()
-            .apply {
-                if (enabled) {
-                    setMaxVideoSize(854, 480)
-                    setMaxVideoBitrate(1_200_000)
-                } else {
-                    clearVideoSizeConstraints()
-                    setMaxVideoBitrate(Int.MAX_VALUE)
+        runCatching {
+            trackSelector.parameters = trackSelector.buildUponParameters()
+                .apply {
+                    if (enabled) {
+                        setMaxVideoSize(854, 480)
+                        setMaxVideoBitrate(1_200_000)
+                    } else {
+                        clearVideoSizeConstraints()
+                        setMaxVideoBitrate(Int.MAX_VALUE)
+                    }
                 }
-            }
-            .build()
+                .build()
+        }
     }
 
     fun cycleAspectMode() {
@@ -179,6 +202,7 @@ class OneLivePlayerEngine(
         forceRestart: Boolean = false
     ) {
         if (channel.isWebFeed) {
+            cancelBufferingWatchdog()
             stopEnginesOnly()
             _activeChannel.value = channel
             _activeSubtitle.value = subtitle
@@ -237,23 +261,43 @@ class OneLivePlayerEngine(
     }
 
     fun togglePlayPause() {
-        if (_activeEngine.value == VideoEngine.EXO) {
-            val nextPlay = !exoPlayer.playWhenReady
-            exoPlayer.playWhenReady = nextPlay
-            _state.value = PlayerUiState.Playing(isPaused = !nextPlay)
-        } else {
-            val vp = vlcPlayer ?: return
-            if (vp.isPlaying) {
-                vp.pause()
-                _state.value = PlayerUiState.Playing(isPaused = true)
+        runCatching {
+            if (_activeEngine.value == VideoEngine.EXO) {
+                val nextPlay = !exoPlayer.playWhenReady
+                exoPlayer.playWhenReady = nextPlay
+                _state.value = PlayerUiState.Playing(isPaused = !nextPlay)
             } else {
-                vp.play()
-                _state.value = PlayerUiState.Playing(isPaused = false)
+                val vp = vlcPlayer ?: return
+                if (vp.isPlaying) {
+                    vp.pause()
+                    _state.value = PlayerUiState.Playing(isPaused = true)
+                } else {
+                    vp.play()
+                    _state.value = PlayerUiState.Playing(isPaused = false)
+                }
+            }
+        }
+    }
+
+    fun pauseIfPlaying() {
+        runCatching {
+            if (_activeEngine.value == VideoEngine.EXO && exoPlayer.playWhenReady) {
+                exoPlayer.playWhenReady = false
+                if (_state.value is PlayerUiState.Playing) {
+                    _state.value = PlayerUiState.Playing(isPaused = true)
+                }
+            } else if (_activeEngine.value == VideoEngine.VLC) {
+                val vp = vlcPlayer
+                if (vp?.isPlaying == true) {
+                    vp.pause()
+                    _state.value = PlayerUiState.Playing(isPaused = true)
+                }
             }
         }
     }
 
     fun stopPlayback() {
+        cancelBufferingWatchdog()
         _activeChannel.value = null
         _activeSubtitle.value = null
         stopEnginesOnly()
@@ -262,116 +306,172 @@ class OneLivePlayerEngine(
 
     fun release() {
         stopPlayback()
-        exoPlayer.removeListener(exoListener)
-        exoPlayer.release()
-        runCatching { vlcPlayer?.detachViews() }
-        runCatching { vlcPlayer?.release() }
-        runCatching { libVlc?.release() }
+        scope.cancel()
+        runCatching {
+            exoPlayer.removeListener(exoListener)
+            exoPlayer.release()
+        }
+        val vp = vlcPlayer
+        val vlc = libVlc
         vlcPlayer = null
         libVlc = null
+        vlcBgExecutor.execute {
+            runCatching { vp?.detachViews() }
+            runCatching { vp?.release() }
+            runCatching { vlc?.release() }
+        }
+        vlcBgExecutor.shutdown()
+    }
+
+    private fun startBufferingWatchdog() {
+        cancelBufferingWatchdog()
+        bufferingWatchdogJob = scope.launch {
+            delay(14_000L)
+            if (_state.value !is PlayerUiState.Buffering) return@launch
+            val ch = _activeChannel.value ?: return@launch
+            if (_activeEngine.value == VideoEngine.EXO && !triedFallbackForCurrent) {
+                triedFallbackForCurrent = true
+                playWithVlc(ch)
+            } else {
+                stopEnginesOnly()
+                onChannelOffline(ch.id, true)
+                _state.value = PlayerUiState.Error("Stream timed out — tap Retry or switch channel")
+            }
+        }
+    }
+
+    private fun cancelBufferingWatchdog() {
+        bufferingWatchdogJob?.cancel()
+        bufferingWatchdogJob = null
     }
 
     private fun stopEnginesOnly() {
-        exoPlayer.stop()
-        exoPlayer.clearMediaItems()
-        runCatching { vlcPlayer?.stop() }
-        vlcLayoutRef?.visibility = View.GONE
+        runCatching {
+            exoPlayer.stop()
+            exoPlayer.clearMediaItems()
+        }
+        stopVlcOnly()
     }
 
     private fun playWithExo(channel: ChannelEntity) {
         stopVlcOnly()
         _activeEngine.value = VideoEngine.EXO
         _state.value = PlayerUiState.Buffering
+        startBufferingWatchdog()
 
-        val headers = LinkedHashMap<String, String>(channel.decodeHeaders())
-        headers.putIfAbsent("User-Agent", "OneLive/1.0 (Android; ExoPlayer)")
+        runCatching {
+            val headers = LinkedHashMap<String, String>(channel.decodeHeaders())
+            headers.putIfAbsent("User-Agent", "OneLive/1.0 (Android; ExoPlayer)")
 
-        val dataSourceFactory = OkHttpDataSource.Factory(httpClient)
-            .setDefaultRequestProperties(headers)
-        val extractorsFactory = DefaultExtractorsFactory().setConstantBitrateSeekingEnabled(true)
-        val mediaSourceFactory = DefaultMediaSourceFactory(dataSourceFactory, extractorsFactory)
+            val dataSourceFactory = OkHttpDataSource.Factory(httpClient)
+                .setDefaultRequestProperties(headers)
+            val extractorsFactory = DefaultExtractorsFactory().setConstantBitrateSeekingEnabled(true)
+            val mediaSourceFactory = DefaultMediaSourceFactory(dataSourceFactory, extractorsFactory)
 
-        val lowerUrl = channel.streamUrl.lowercase(Locale.US)
-        val itemBuilder = MediaItem.Builder().setUri(Uri.parse(channel.streamUrl))
-        when {
-            lowerUrl.contains(".m3u8") || lowerUrl.contains("/hls/") ->
-                itemBuilder.setMimeType(MimeTypes.APPLICATION_M3U8)
-            lowerUrl.contains(".mpd") ->
-                itemBuilder.setMimeType(MimeTypes.APPLICATION_MPD)
+            val lowerUrl = channel.streamUrl.lowercase(Locale.US)
+            val itemBuilder = MediaItem.Builder().setUri(Uri.parse(channel.streamUrl))
+            when {
+                lowerUrl.contains(".m3u8") || lowerUrl.contains("/hls/") ->
+                    itemBuilder.setMimeType(MimeTypes.APPLICATION_M3U8)
+                lowerUrl.contains(".mpd") ->
+                    itemBuilder.setMimeType(MimeTypes.APPLICATION_MPD)
+            }
+
+            exoPlayer.setMediaSource(mediaSourceFactory.createMediaSource(itemBuilder.build()))
+            exoPlayer.playWhenReady = true
+            exoPlayer.prepare()
+        }.onFailure { err ->
+            cancelBufferingWatchdog()
+            _state.value = PlayerUiState.Error(err.localizedMessage ?: "Failed to open stream")
         }
-
-        exoPlayer.setMediaSource(mediaSourceFactory.createMediaSource(itemBuilder.build()))
-        exoPlayer.playWhenReady = true
-        exoPlayer.prepare()
     }
 
     private fun playWithVlc(channel: ChannelEntity) {
-        exoPlayer.stop()
-        exoPlayer.clearMediaItems()
+        runCatching {
+            exoPlayer.stop()
+            exoPlayer.clearMediaItems()
+        }
         _activeEngine.value = VideoEngine.VLC
         _state.value = PlayerUiState.Buffering
+        startBufferingWatchdog()
 
-        val vlc = libVlc ?: LibVLC(
-            appContext,
-            arrayListOf(
-                "--network-caching=1400",
-                "--live-caching=1400",
-                "--http-reconnect",
-                "--avcodec-hw=any"
-            )
-        ).also { libVlc = it }
+        runCatching {
+            val vlc = libVlc ?: LibVLC(
+                appContext,
+                arrayListOf(
+                    "--network-caching=1400",
+                    "--live-caching=1400",
+                    "--http-reconnect",
+                    "--avcodec-hw=any"
+                )
+            ).also { libVlc = it }
 
-        val vp = vlcPlayer ?: VlcMediaPlayer(vlc).also { player ->
-            player.setEventListener { event ->
-                if (_activeEngine.value != VideoEngine.VLC) return@setEventListener
-                when (event.type) {
-                    VlcMediaPlayer.Event.Opening,
-                    VlcMediaPlayer.Event.Buffering -> _state.value = PlayerUiState.Buffering
-                    VlcMediaPlayer.Event.Playing -> {
-                        _state.value = PlayerUiState.Playing(isPaused = false)
-                        _activeChannel.value?.let { onChannelOffline(it.id, false) }
-                    }
-                    VlcMediaPlayer.Event.Paused -> {
-                        _state.value = PlayerUiState.Playing(isPaused = true)
-                    }
-                    VlcMediaPlayer.Event.EncounteredError -> {
-                        val ch = _activeChannel.value
-                        if (ch != null && !triedFallbackForCurrent) {
-                            triedFallbackForCurrent = true
-                            playWithExo(ch)
-                        } else {
-                            ch?.let { onChannelOffline(it.id, true) }
-                            _state.value = PlayerUiState.Error("Unable to decode stream")
+            val vp = vlcPlayer ?: VlcMediaPlayer(vlc).also { player ->
+                player.setEventListener { event ->
+                    scope.launch {
+                        if (_activeEngine.value != VideoEngine.VLC) return@launch
+                        when (event.type) {
+                            VlcMediaPlayer.Event.Opening,
+                            VlcMediaPlayer.Event.Buffering -> {
+                                if (_state.value !is PlayerUiState.Playing) {
+                                    _state.value = PlayerUiState.Buffering
+                                }
+                            }
+                            VlcMediaPlayer.Event.Playing -> {
+                                cancelBufferingWatchdog()
+                                _state.value = PlayerUiState.Playing(isPaused = false)
+                                _activeChannel.value?.let { onChannelOffline(it.id, false) }
+                            }
+                            VlcMediaPlayer.Event.Paused -> {
+                                _state.value = PlayerUiState.Playing(isPaused = true)
+                            }
+                            VlcMediaPlayer.Event.EncounteredError -> {
+                                cancelBufferingWatchdog()
+                                val ch = _activeChannel.value
+                                if (ch != null && !triedFallbackForCurrent) {
+                                    triedFallbackForCurrent = true
+                                    playWithExo(ch)
+                                } else {
+                                    ch?.let { onChannelOffline(it.id, true) }
+                                    _state.value = PlayerUiState.Error("Unable to decode stream")
+                                }
+                            }
                         }
                     }
                 }
+                vlcPlayer = player
             }
-            vlcPlayer = player
-        }
 
-        val layout = vlcLayoutRef
-        if (layout != null) {
-            runCatching {
-                vp.detachViews()
-                vp.attachViews(layout, null, false, false)
+            val layout = vlcLayoutRef
+            if (layout != null) {
+                runCatching {
+                    vp.detachViews()
+                    vp.attachViews(layout, null, false, false)
+                }
+                layout.visibility = View.VISIBLE
             }
-            layout.visibility = View.VISIBLE
-        }
 
-        val media = Media(vlc, Uri.parse(channel.streamUrl)).apply {
-            setHWDecoderEnabled(true, false)
-            addOption(":network-caching=1400")
-            val headers = channel.decodeHeaders()
-            headers["User-Agent"]?.let { addOption(":http-user-agent=$it") }
-            headers["Referer"]?.let { addOption(":http-referrer=$it") }
+            val media = Media(vlc, Uri.parse(channel.streamUrl)).apply {
+                setHWDecoderEnabled(true, false)
+                addOption(":network-caching=1400")
+                val headers = channel.decodeHeaders()
+                headers["User-Agent"]?.let { addOption(":http-user-agent=$it") }
+                headers["Referer"]?.let { addOption(":http-referrer=$it") }
+            }
+            vp.media = media
+            media.release()
+            vp.play()
+        }.onFailure { err ->
+            cancelBufferingWatchdog()
+            _state.value = PlayerUiState.Error(err.localizedMessage ?: "VLC playback error")
         }
-        vp.media = media
-        media.release()
-        vp.play()
     }
 
     private fun stopVlcOnly() {
-        runCatching { vlcPlayer?.stop() }
         vlcLayoutRef?.visibility = View.GONE
+        val vp = vlcPlayer ?: return
+        vlcBgExecutor.execute {
+            runCatching { vp.stop() }
+        }
     }
 }

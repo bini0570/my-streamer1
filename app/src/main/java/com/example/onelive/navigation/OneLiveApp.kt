@@ -55,6 +55,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.onelive.player.OneLivePlayerEngine
 import com.example.onelive.player.OneLiveVideoStage
 import com.example.onelive.sports.SmartChannelMatcher
@@ -114,6 +117,7 @@ fun OneLiveApp(
     val matchedChannelsByMatchId by viewModel.matchedChannelsByMatchId.collectAsState()
     val matchLabelsByChannelId by viewModel.matchLabelsByChannelId.collectAsState()
 
+    val lifecycleOwner = LocalLifecycleOwner.current
     val appContext = LocalContext.current.applicationContext
     val sharedPlayer = remember(appContext) {
         OneLivePlayerEngine(
@@ -121,6 +125,17 @@ fun OneLiveApp(
             httpClient = viewModel.httpClient,
             onChannelOffline = viewModel::setChannelOffline
         )
+    }
+    DisposableEffect(sharedPlayer, lifecycleOwner, isInPipMode) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP && !isInPipMode) {
+                sharedPlayer.pauseIfPlaying()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
     }
     DisposableEffect(sharedPlayer) {
         onDispose { sharedPlayer.release() }
@@ -350,7 +365,8 @@ fun OneLiveApp(
                                 onImportPlaylistUrl = viewModel::importPlaylistUrl,
                                 onRemovePlaylist = viewModel::removeCustomPlaylist,
                                 onCheckGuideUpdates = { viewModel.syncGlobalTvGuides(checkOnlyIncremental = true) },
-                                onApplyGuideUpdate = viewModel::applyPendingTvGuideUpdate
+                                onApplyGuideUpdate = viewModel::applyPendingTvGuideUpdate,
+                                onClearCaches = viewModel::clearGuideAndImageCache
                             )
                         }
                     }

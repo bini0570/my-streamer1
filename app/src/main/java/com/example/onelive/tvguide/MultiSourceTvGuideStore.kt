@@ -9,11 +9,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.nio.charset.StandardCharsets
 
 class MultiSourceTvGuideStore(
     context: Context,
@@ -29,12 +32,8 @@ class MultiSourceTvGuideStore(
 
     private var stagedCandidateMap: Map<String, SavedGuideEntry>? = null
 
-    init {
-        loadFromDisk()
-    }
-
-    fun loadFromDisk() {
-        if (!guideFile.exists()) return
+    suspend fun loadFromDisk() = withContext(Dispatchers.IO) {
+        if (!guideFile.exists()) return@withContext
         runCatching {
             val root = JSONObject(guideFile.readText())
             val lastSync = root.optLong("lastSyncedEpochMs", 0L)
@@ -44,14 +43,12 @@ class MultiSourceTvGuideStore(
             while (keys.hasNext()) {
                 val key = keys.next()
                 val obj = entriesObj.optJSONObject(key) ?: continue
-                val channels = jsonToList(obj.optJSONArray("channels"))
-                val sources = jsonToList(obj.optJSONArray("sources"))
                 map[key] = SavedGuideEntry(
                     matchKey = key,
                     homeTeam = obj.optString("home"),
                     awayTeam = obj.optString("away"),
-                    channels = channels,
-                    sources = sources
+                    channels = jsonToList(obj.optJSONArray("channels")),
+                    sources = jsonToList(obj.optJSONArray("sources"))
                 )
             }
             _guideByKey.value = map
@@ -65,10 +62,12 @@ class MultiSourceTvGuideStore(
     }
 
     /**
-     * Auto-syncs once every 24h when saved guide is missing or stale.
-     * Existing matches are never discarded; updates add newly discovered channels incrementally.
+     * Loads cached disk entries first off the Main Thread, then auto-syncs at most once per 24h.
      */
     suspend fun ensureDailyGuideSynced() = withContext(Dispatchers.IO) {
+        if (_guideByKey.value.isEmpty()) {
+            loadFromDisk()
+        }
         val last = _uiState.value.lastSyncedEpochMs
         val stale = last == 0L || (System.currentTimeMillis() - last > 24L * 3600L * 1000L)
         if (_guideByKey.value.isEmpty() || stale) {
@@ -77,8 +76,13 @@ class MultiSourceTvGuideStore(
     }
 
     suspend fun syncAllSites(applyImmediately: Boolean = true) = withContext(Dispatchers.IO) {
+        if (_uiState.value.isSyncing) return@withContext
         _uiState.value = _uiState.value.copy(isSyncing = true, statusMessage = null)
-        val merged = fetchAndMergeAllSites()
+
+        val merged = withTimeoutOrNull(30_000L) {
+            fetchAndMergeAllSites()
+        }.orEmpty()
+
         if (merged.isEmpty()) {
             _uiState.value = _uiState.value.copy(
                 isSyncing = false,
@@ -91,11 +95,12 @@ class MultiSourceTvGuideStore(
         val diff = computeDiff(current, merged)
         if (applyImmediately || current.isEmpty()) {
             val combined = mergeIncremental(current, merged)
-            persistToDisk(combined, System.currentTimeMillis())
+            val now = System.currentTimeMillis()
+            persistToDisk(combined, now)
             _uiState.value = _uiState.value.copy(
                 savedMatchCount = combined.size,
                 savedChannelCount = combined.values.sumOf { it.channels.size },
-                lastSyncedEpochMs = System.currentTimeMillis(),
+                lastSyncedEpochMs = now,
                 activeSourceCount = combined.values.flatMap { it.sources }.distinct().size,
                 isSyncing = false,
                 pendingDiff = null,
@@ -117,26 +122,37 @@ class MultiSourceTvGuideStore(
         }
     }
 
-    fun applyPendingDiff() {
-        val staged = stagedCandidateMap ?: return
+    suspend fun applyPendingDiff() = withContext(Dispatchers.IO) {
+        val staged = stagedCandidateMap ?: return@withContext
         val combined = mergeIncremental(_guideByKey.value, staged)
         stagedCandidateMap = null
-        persistToDisk(combined, System.currentTimeMillis())
+        val now = System.currentTimeMillis()
+        persistToDisk(combined, now)
         _uiState.value = _uiState.value.copy(
             savedMatchCount = combined.size,
             savedChannelCount = combined.values.sumOf { it.channels.size },
-            lastSyncedEpochMs = System.currentTimeMillis(),
+            lastSyncedEpochMs = now,
             activeSourceCount = combined.values.flatMap { it.sources }.distinct().size,
             pendingDiff = null,
-            statusMessage = "Updated TV guide (+${combined.size} total saved matches)"
+            statusMessage = "Updated TV guide (${combined.size} total saved matches)"
         )
     }
 
+    suspend fun clearGuideCache() = withContext(Dispatchers.IO) {
+        stagedCandidateMap = null
+        runCatching { guideFile.delete() }
+        _guideByKey.value = emptyMap()
+        _uiState.value = TvGuideUiState(statusMessage = "Cleared saved TV guide cache")
+    }
+
     private suspend fun fetchAndMergeAllSites(): Map<String, SavedGuideEntry> = coroutineScope {
+        // Parse inside each async task so large raw HTML pages are freed immediately after parsing
         val perSite = TvGuideSource.entries.map { src ->
             async {
-                val html = downloadHtml(src.url)
-                if (html != null) SixSiteTvGuideParsers.parseBySource(src, html) else emptyList()
+                runCatching {
+                    val html = downloadHtmlBounded(src.url, maxBytes = 3_500_000)
+                    if (html != null) SixSiteTvGuideParsers.parseBySource(src, html) else emptyList()
+                }.getOrDefault(emptyList())
             }
         }.awaitAll().flatten()
 
@@ -152,9 +168,10 @@ class MultiSourceTvGuideStore(
                     sources = listOf(item.source.displayName)
                 )
             } else {
-                val combinedCh = (prev.channels + item.channels).distinct()
-                val combinedSrc = (prev.sources + item.source.displayName).distinct()
-                merged[item.matchKey] = prev.copy(channels = combinedCh, sources = combinedSrc)
+                merged[item.matchKey] = prev.copy(
+                    channels = (prev.channels + item.channels).distinct(),
+                    sources = (prev.sources + item.source.displayName).distinct()
+                )
             }
         }
         merged
@@ -218,7 +235,7 @@ class MultiSourceTvGuideStore(
         }
     }
 
-    private fun downloadHtml(url: String): String? {
+    private fun downloadHtmlBounded(url: String, maxBytes: Int): String? {
         return runCatching {
             val req = Request.Builder()
                 .url(url)
@@ -229,7 +246,19 @@ class MultiSourceTvGuideStore(
                 .header("Accept", "text/html,application/xhtml+xml")
                 .build()
             httpClient.newCall(req).execute().use { resp ->
-                if (resp.isSuccessful) resp.body?.string() else null
+                if (!resp.isSuccessful) return@use null
+                val stream = resp.body?.byteStream() ?: return@use null
+                val buffer = ByteArrayOutputStream()
+                val chunk = ByteArray(16_384)
+                var total = 0
+                while (total < maxBytes) {
+                    val read = stream.read(chunk)
+                    if (read <= 0) break
+                    val toWrite = minOf(read, maxBytes - total)
+                    buffer.write(chunk, 0, toWrite)
+                    total += toWrite
+                }
+                buffer.toString(StandardCharsets.UTF_8.name())
             }
         }.getOrNull()
     }

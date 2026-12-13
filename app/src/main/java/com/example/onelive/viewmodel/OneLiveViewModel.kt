@@ -11,6 +11,7 @@ import com.example.onelive.data.PlaylistEntity
 import com.example.onelive.data.PlaylistImportResult
 import com.example.onelive.data.PlaylistRepository
 import com.example.onelive.data.PreferredEngine
+import com.example.onelive.safety.CrashShield
 import com.example.onelive.sports.EspnSportsClient
 import com.example.onelive.sports.LeagueItem
 import com.example.onelive.sports.LiveMatch
@@ -128,13 +129,13 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
     init {
-        viewModelScope.launch {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             playlistRepo.ensureBuiltInPlaylistLoaded()
         }
-        viewModelScope.launch {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             tvGuideStore.ensureDailyGuideSynced()
         }
-        viewModelScope.launch {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             val leagues = sportsClient.fetchWorldLeagues()
             _worldLeagues.value = leagues
             leagues.firstOrNull()?.let { loadStandings(it.slug) }
@@ -143,27 +144,37 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun refreshSports() {
-        viewModelScope.launch {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             _matchesFeed.value = _matchesFeed.value.copy(isLoading = true, error = null)
             _matchesFeed.value = sportsClient.fetchMatchesFeed()
         }
     }
 
     fun syncGlobalTvGuides(checkOnlyIncremental: Boolean = false) {
-        viewModelScope.launch {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             tvGuideStore.syncAllSites(applyImmediately = !checkOnlyIncremental)
         }
     }
 
     fun applyPendingTvGuideUpdate() {
-        tvGuideStore.applyPendingDiff()
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
+            tvGuideStore.applyPendingDiff()
+        }
+    }
+
+    fun clearGuideAndImageCache() {
+        viewModelScope.launch(Dispatchers.IO + CrashShield.safeCoroutineHandler) {
+            runCatching { getApplication<Application>().cacheDir.deleteRecursively() }
+            tvGuideStore.clearGuideCache()
+            CrashShield.clearSavedCrash(getApplication())
+        }
     }
 
     fun openMatchCenter(match: LiveMatch) {
         _selectedMatch.value = match
         _matchCenterData.value = null
         _isLoadingMatchCenter.value = true
-        viewModelScope.launch {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             _matchCenterData.value = sportsClient.fetchMatchSummary(match)
             _isLoadingMatchCenter.value = false
         }
@@ -175,19 +186,19 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun toggleChannelFavorite(channel: ChannelEntity) {
-        viewModelScope.launch {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             playlistRepo.toggleFavorite(channel.id, !channel.isFavorite)
         }
     }
 
     fun setChannelOffline(channelId: String, offline: Boolean) {
-        viewModelScope.launch {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             playlistRepo.markOffline(channelId, offline)
         }
     }
 
     fun importPlaylistUrl(url: String) {
-        viewModelScope.launch {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             _importState.value = PlaylistImportUiState.Loading
             _importState.value = when (val res = playlistRepo.importPlaylistUrl(url)) {
                 is PlaylistImportResult.Success ->
@@ -199,37 +210,37 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun removeCustomPlaylist(playlistId: String) {
-        viewModelScope.launch {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             playlistRepo.removePlaylist(playlistId)
         }
     }
 
     fun setPreferredEngine(engine: PreferredEngine) {
-        viewModelScope.launch { prefsRepo.setPreferredEngine(engine) }
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) { prefsRepo.setPreferredEngine(engine) }
     }
 
     fun setDataSaver(enabled: Boolean) {
-        viewModelScope.launch { prefsRepo.setDataSaver(enabled) }
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) { prefsRepo.setDataSaver(enabled) }
     }
 
     fun setShowBuiltInPlaylist(show: Boolean) {
-        viewModelScope.launch { prefsRepo.setShowBuiltInPlaylist(show) }
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) { prefsRepo.setShowBuiltInPlaylist(show) }
     }
 
     fun setHideWebFeeds(hide: Boolean) {
-        viewModelScope.launch { prefsRepo.setHideWebFeeds(hide) }
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) { prefsRepo.setHideWebFeeds(hide) }
     }
 
     fun togglePinnedLeague(name: String) {
-        viewModelScope.launch { prefsRepo.togglePinnedLeague(name) }
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) { prefsRepo.togglePinnedLeague(name) }
     }
 
     fun toggleMatchReminder(eventId: String) {
-        viewModelScope.launch { prefsRepo.toggleMatchReminder(eventId) }
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) { prefsRepo.toggleMatchReminder(eventId) }
     }
 
     fun loadStandings(leagueSlug: String) {
-        viewModelScope.launch {
+        viewModelScope.launch(CrashShield.safeCoroutineHandler) {
             _isLoadingStandings.value = true
             _standingsRows.value = sportsClient.fetchStandings(leagueSlug)
             _isLoadingStandings.value = false

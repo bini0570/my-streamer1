@@ -26,6 +26,7 @@ import com.example.onelive.sports.MatchesFeed
 import com.example.onelive.sports.SmartChannelMatcher
 import com.example.onelive.sports.StandingRow
 import com.example.onelive.sports.TeamSide
+import com.example.onelive.safety.CrashShield
 import com.example.onelive.tvguide.SavedGuideEntry
 import com.example.onelive.tvguide.SixSiteTvGuideParsers
 import com.example.onelive.tvguide.TeamNameNormalizer
@@ -345,5 +346,20 @@ class OneLiveUnitTests {
         val arenaCh = ChannelEntity("a1", "p1", "Arena Sport 1 HD", "https://cdn/a1.m3u8", null, "Arena", "RS", "", "Arena Sport 1", "Arena Sport", "{}")
         val matched = SmartChannelMatcher.matchAll(listOf(match), listOf(arenaCh), guideMap)
         assertEquals(listOf("a1"), matched["m_sun"]?.map { it.id })
+    }
+
+    @Test
+    fun crashShieldRecordsReadsAndClearsCrashSummary() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        CrashShield.clearSavedCrash(context)
+        assertEquals(null, CrashShield.readLastCrashSummary(context))
+
+        CrashShield.recordCrash(context, "worker-1", IllegalStateException("Test exception"))
+        val summary = CrashShield.readLastCrashSummary(context)
+        assertNotNull(summary)
+        assertTrue(summary!!.contains("Test exception"))
+
+        CrashShield.clearSavedCrash(context)
+        assertEquals(null, CrashShield.readLastCrashSummary(context))
     }
 }

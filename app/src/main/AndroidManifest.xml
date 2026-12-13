@@ -32,6 +32,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".onelive.safety.CrashRecoveryActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.OneLive" />
     </application>
 
 </manifest>
