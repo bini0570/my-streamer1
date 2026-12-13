@@ -559,7 +559,8 @@ class PlayerManager(
                 .createMediaSource(mediaItem)
         }
 
-        vlcMediaPlayer?.stop()
+        runCatching { vlcMediaPlayer?.stop() }
+        detachVlcSurfaceOnly()
         setActiveEngine(PlaybackEngine.EXO_PLAYER)
         exoPlayer.stop()
         exoPlayer.volume = currentVolumeFraction
@@ -653,11 +654,15 @@ class PlayerManager(
     }
 
     fun detachVlcViews() {
+        detachVlcSurfaceOnly()
+        currentVlcLayout = null
+    }
+
+    private fun detachVlcSurfaceOnly() {
         if (vlcViewsAttached) {
             runCatching { vlcMediaPlayer?.detachViews() }
             vlcViewsAttached = false
         }
-        currentVlcLayout = null
     }
 
     fun resumeFromBackground(dataSaverEnabled: Boolean) {
@@ -727,8 +732,12 @@ class PlayerManager(
 
     fun selectAudioTrack(option: AudioTrackOption) {
         _selectedAudioId.value = option.id
-        if (currentPlaybackEngine == PlaybackEngine.LIB_VLC && option.vlcTrackId != null) {
-            runCatching { vlcMediaPlayer?.audioTrack = option.vlcTrackId }
+        if (currentPlaybackEngine == PlaybackEngine.LIB_VLC) {
+            val targetTrackId = option.vlcTrackId
+                ?: _audioOptions.value.firstOrNull { it.vlcTrackId != null }?.vlcTrackId
+            if (targetTrackId != null) {
+                runCatching { vlcMediaPlayer?.audioTrack = targetTrackId }
+            }
             return
         }
         val builder = trackSelector.buildUponParameters()
@@ -817,6 +826,9 @@ class PlayerManager(
     private fun ensureVlcAttached() {
         val layout = currentVlcLayout ?: return
         val player = vlcMediaPlayer ?: return
+        if (layout.visibility != android.view.View.VISIBLE) {
+            layout.visibility = android.view.View.VISIBLE
+        }
         if (!vlcViewsAttached) {
             runCatching {
                 player.attachViews(layout, null, true, false)
