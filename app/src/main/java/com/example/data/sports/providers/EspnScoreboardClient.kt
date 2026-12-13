@@ -63,6 +63,9 @@ class EspnScoreboardClient(
     internal val requestSemaphore = Semaphore(permits = 6)
     private val learnedSoccerLeaguesById = ConcurrentHashMap<String, Pair<String, String>>()
 
+    @Volatile
+    private var cachedDynamicDirectory: List<LeagueDirectoryItem> = emptyList()
+
     internal fun learnSoccerLeagueId(leagueId: String?, leagueName: String, leagueSlug: String) {
         val cleanId = leagueId?.trim()
         if (cleanId.isNullOrBlank() || cleanId == "0") return
@@ -982,8 +985,100 @@ class EspnScoreboardClient(
             if (fallback.isSuccess) fallback else primary
         }
 
+    fun seedDynamicLeagueDirectory(items: List<LeagueDirectoryItem>) {
+        if (items.isEmpty()) return
+        cachedDynamicDirectory = items
+        items.forEach { item ->
+            val numericId = Regex("/(\\d+)\\.png").find(item.logoUrl.orEmpty())?.groupValues?.getOrNull(1)
+            learnSoccerLeagueId(numericId, item.name, item.slug)
+        }
+    }
+
     fun getSoccerLeagueDirectory(): List<LeagueDirectoryItem> {
-        return OFFICIAL_LEAGUE_DIRECTORY
+        return cachedDynamicDirectory.takeIf { it.isNotEmpty() } ?: OFFICIAL_LEAGUE_DIRECTORY
+    }
+
+    /**
+     * Dynamically fetches the global football competition directory from ESPN's Core API
+     * (`/v2/sports/soccer/leagues?limit=300`) instead of relying on a fixed static list,
+     * hydrating each league's display name, cup flag, numeric ID, and logo URL.
+     */
+    suspend fun fetchDynamicSoccerLeagueDirectory(
+        maxItems: Int = 180
+    ): Result<List<LeagueDirectoryItem>> = withContext(Dispatchers.IO) {
+        val listUrl = "$CORE_LEAGUES_URL?limit=300"
+        val listRes = requestSemaphore.withPermit { executeJsonRequest(listUrl) }
+        val root = listRes.getOrElse { err -> return@withContext Result.failure(err) }
+
+        val refSlugs = root["items"]?.asArrayOrNull().orEmpty()
+            .mapNotNull { el ->
+                val ref = el.asObjectOrNull()?.stringOrNull("\$ref") ?: return@mapNotNull null
+                CORE_LEAGUE_REF_REGEX.find(ref)?.groupValues?.getOrNull(1)
+                    ?.trim()
+                    ?.lowercase(Locale.US)
+                    ?.takeIf { it.isNotBlank() && it != "all" }
+            }
+            .distinct()
+            .take(maxItems)
+
+        if (refSlugs.isEmpty()) {
+            return@withContext Result.failure(IOException("ESPN league directory returned empty list"))
+        }
+
+        val resolved = coroutineScope {
+            refSlugs.mapIndexed { idx, slug ->
+                async(Dispatchers.IO) {
+                    val itemUrl = "$CORE_LEAGUES_URL/$slug?lang=en&region=us"
+                    val detailObj = requestSemaphore.withPermit { executeJsonRequest(itemUrl) }.getOrNull()
+                    val parsed = if (detailObj != null) parseCoreLeagueItem(slug, detailObj) else null
+                    idx to parsed
+                }
+            }.awaitAll()
+        }
+            .sortedBy { it.first }
+            .mapNotNull { it.second }
+            .distinctBy { it.slug.lowercase(Locale.US) }
+
+        if (resolved.isNotEmpty()) {
+            cachedDynamicDirectory = resolved
+            Result.success(resolved)
+        } else {
+            Result.failure(IOException("Unable to hydrate dynamic ESPN league entries"))
+        }
+    }
+
+    internal fun parseCoreLeagueItem(slug: String, obj: JsonObject): LeagueDirectoryItem? {
+        val cleanSlug = slug.trim().lowercase(Locale.US)
+        if (cleanSlug.isBlank() || cleanSlug == "all") return null
+        val rawName = obj.stringOrNull("name") ?: obj.stringOrNull("shortName") ?: return null
+        val cleanedName = cleanTournamentName(rawName) ?: rawName
+        val normalizedName = normalizeLeagueDisplayName(cleanedName, cleanSlug)
+        val espnId = obj.stringOrNull("id")
+        if (!espnId.isNullOrBlank()) {
+            learnSoccerLeagueId(espnId, normalizedName, cleanSlug)
+        }
+        val isCup = runCatching { obj["isTournament"]?.jsonPrimitive?.booleanOrNull }.getOrNull()
+            ?: run {
+                val lower = "$cleanSlug $normalizedName".lowercase(Locale.US)
+                lower.contains("cup") || lower.contains("copa") || lower.contains("champions") ||
+                    lower.contains("europa") || lower.contains("conference") || lower.contains("world") ||
+                    lower.contains("euro") || lower.contains("nations") || lower.contains("libertadores")
+            }
+        val logoUrl = obj["logos"]?.asArrayOrNull()
+            ?.firstOrNull()
+            ?.asObjectOrNull()
+            ?.stringOrNull("href")
+            ?: espnLogo(espnId)
+        val country = LeagueDirectoryItem.inferCountrySection(cleanSlug, normalizedName)
+        return LeagueDirectoryItem(
+            id = cleanSlug,
+            name = normalizedName,
+            slug = cleanSlug,
+            region = country,
+            countrySection = country,
+            logoUrl = logoUrl,
+            isCup = isCup
+        )
     }
 
     private suspend fun fetchStandingsFallback(
@@ -2313,6 +2408,8 @@ class EspnScoreboardClient(
     companion object {
         internal const val BASE_URL = "https://site.api.espn.com/apis/site/v2/sports"
         internal const val STANDINGS_BASE_URL = "https://site.api.espn.com/apis/v2/sports"
+        internal const val CORE_LEAGUES_URL = "https://sports.core.api.espn.com/v2/sports/soccer/leagues"
+        private val CORE_LEAGUE_REF_REGEX = Regex("/leagues/([^/?#]+)", RegexOption.IGNORE_CASE)
         private val UID_LEAGUE_REGEX = Regex("~l:(\\d+)")
         private val LEAGUE_HREF_SLUG_REGEXES = listOf(
             Regex("/soccer/league/_/name/([a-z0-9._-]+)", RegexOption.IGNORE_CASE),

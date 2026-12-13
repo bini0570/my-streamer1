@@ -23,6 +23,7 @@ import com.example.data.sports.SportEvent
 import com.example.data.sports.SportType
 import com.example.data.sports.SportsFeedSnapshot
 import com.example.data.sports.TeamInfo
+import com.example.data.sports.providers.EspnScoreboardClient
 import com.example.notifications.MatchEventNotificationTracker
 import com.example.notifications.SportSkyNotificationManager
 import com.example.player.PlaybackErrorKind
@@ -715,5 +716,64 @@ class SportSkyEnhancementsUnitTest {
             profile = StreamHeaderProfile.DEFAULT
         )
         assertEquals("rainet/4.0.5", ua)
+    }
+
+    @Test
+    fun espnScoreboardClient_fetchesAndCachesDynamicSoccerLeagueDirectory() = runTest {
+        val mockClient = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                val url = chain.request().url.toString()
+                val jsonBody = when {
+                    url.endsWith("/soccer/leagues?limit=300") -> """
+                        {
+                          "count": 2,
+                          "items": [
+                            {"${'$'}ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eth.1?lang=en&region=us"},
+                            {"${'$'}ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/caf.champions?lang=en&region=us"}
+                          ]
+                        }
+                    """.trimIndent()
+                    url.contains("/leagues/eth.1") -> """
+                        {
+                          "id": "99901",
+                          "name": "Ethiopian Premier League",
+                          "slug": "eth.1",
+                          "isTournament": false,
+                          "logos": [{"href": "https://a.espncdn.com/i/leaguelogos/soccer/500/99901.png"}]
+                        }
+                    """.trimIndent()
+                    url.contains("/leagues/caf.champions") -> """
+                        {
+                          "id": "99902",
+                          "name": "CAF Champions League",
+                          "slug": "caf.champions",
+                          "isTournament": true,
+                          "logos": [{"href": "https://a.espncdn.com/i/leaguelogos/soccer/500/99902.png"}]
+                        }
+                    """.trimIndent()
+                    else -> "{}"
+                }
+                Response.Builder()
+                    .request(chain.request())
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(200)
+                    .message("OK")
+                    .body(jsonBody.toResponseBody("application/json".toMediaType()))
+                    .build()
+            }
+            .build()
+
+        val client = EspnScoreboardClient(mockClient)
+        val result = client.fetchDynamicSoccerLeagueDirectory()
+        assertTrue(result.isSuccess)
+        val liveItems = result.getOrThrow()
+        assertEquals(2, liveItems.size)
+        assertEquals("eth.1", liveItems[0].slug)
+        assertEquals("Ethiopia", liveItems[0].countrySection)
+        assertFalse(liveItems[0].isCup)
+        assertEquals("caf.champions", liveItems[1].slug)
+        assertEquals("International Competitions", liveItems[1].countrySection)
+        assertTrue(liveItems[1].isCup)
+        assertEquals(liveItems, client.getSoccerLeagueDirectory())
     }
 }

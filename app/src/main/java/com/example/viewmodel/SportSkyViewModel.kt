@@ -99,66 +99,68 @@ class SportSkyViewModel(
 
     val sportsSnapshot: StateFlow<SportsFeedSnapshot> = sportsRepository.snapshot
     val epgIndex: StateFlow<EpgIndex> = epgRepository.epgIndex
-    val leagueDirectory: List<LeagueDirectoryItem> by lazy { sportsRepository.getLeagueDirectory() }
+    val leagueDirectory: List<LeagueDirectoryItem>
+        get() = sportsRepository.leagueDirectory.value
 
     private val _channelRefreshTrigger = MutableStateFlow(0)
     val uiReloadNonce: StateFlow<Int> = _channelRefreshTrigger.asStateFlow()
 
-    val allLeagueDirectory: StateFlow<List<LeagueDirectoryItem>> = sportsRepository.snapshot
-        .map { snap ->
-            val base = leagueDirectory
-            val seenSlugs = HashSet<String>(base.size * 2)
-            val seenNames = HashSet<String>(base.size * 2)
-            base.forEach { item ->
-                seenSlugs.add(item.slug.lowercase(java.util.Locale.US))
-                seenNames.add(item.name.lowercase(java.util.Locale.US))
-            }
-            val dynamicExtras = ArrayList<LeagueDirectoryItem>()
-            val allEvents = snap.liveNow + snap.upcomingToday + snap.finishedToday + snap.incomingGames + snap.yesterdayGames
-            for (ev in allEvents) {
-                val compName = ev.competitionName.trim()
-                if (compName.isBlank()) continue
-                val slug = ev.leagueSlug?.trim()?.lowercase(java.util.Locale.US)
-                    ?.takeIf { it.isNotBlank() && it != "all" }
-                    ?: compName.lowercase(java.util.Locale.US).replace(Regex("[^a-z0-9]+"), ".")
-                if (slug in seenSlugs || compName.lowercase(java.util.Locale.US) in seenNames) continue
-                seenSlugs.add(slug)
-                seenNames.add(compName.lowercase(java.util.Locale.US))
-                val lower = "$slug $compName".lowercase(java.util.Locale.US)
-                val looksLikeCup = lower.contains("cup") ||
-                    lower.contains("copa") ||
-                    lower.contains("pokal") ||
-                    lower.contains("coppa") ||
-                    lower.contains("coupe") ||
-                    lower.contains("trophy") ||
-                    lower.contains("shield") ||
-                    lower.contains("taca") ||
-                    lower.contains("taça") ||
-                    lower.contains("champions") ||
-                    lower.contains("europa") ||
-                    lower.contains("conference") ||
-                    lower.contains("libertadores") ||
-                    lower.contains("sudamericana") ||
-                    lower.contains("nations") ||
-                    lower.contains("euro") ||
-                    lower.contains("world") ||
-                    lower.contains("playoff") ||
-                    lower.contains("knockout")
-                val country = inferCountrySectionFromSlug(slug, compName)
-                dynamicExtras.add(
-                    LeagueDirectoryItem(
-                        id = slug,
-                        name = compName,
-                        slug = slug,
-                        region = country,
-                        countrySection = country,
-                        logoUrl = null,
-                        isCup = looksLikeCup
-                    )
-                )
-            }
-            if (dynamicExtras.isEmpty()) base else base + dynamicExtras.sortedBy { it.name }
+    val allLeagueDirectory: StateFlow<List<LeagueDirectoryItem>> = combine(
+        sportsRepository.leagueDirectory,
+        sportsRepository.snapshot
+    ) { base, snap ->
+        val seenSlugs = HashSet<String>(base.size * 2)
+        val seenNames = HashSet<String>(base.size * 2)
+        base.forEach { item ->
+            seenSlugs.add(item.slug.lowercase(java.util.Locale.US))
+            seenNames.add(item.name.lowercase(java.util.Locale.US))
         }
+        val dynamicExtras = ArrayList<LeagueDirectoryItem>()
+        val allEvents = snap.liveNow + snap.upcomingToday + snap.finishedToday + snap.incomingGames + snap.yesterdayGames
+        for (ev in allEvents) {
+            val compName = ev.competitionName.trim()
+            if (compName.isBlank()) continue
+            val slug = ev.leagueSlug?.trim()?.lowercase(java.util.Locale.US)
+                ?.takeIf { it.isNotBlank() && it != "all" }
+                ?: compName.lowercase(java.util.Locale.US).replace(Regex("[^a-z0-9]+"), ".")
+            if (slug in seenSlugs || compName.lowercase(java.util.Locale.US) in seenNames) continue
+            seenSlugs.add(slug)
+            seenNames.add(compName.lowercase(java.util.Locale.US))
+            val lower = "$slug $compName".lowercase(java.util.Locale.US)
+            val looksLikeCup = lower.contains("cup") ||
+                lower.contains("copa") ||
+                lower.contains("pokal") ||
+                lower.contains("coppa") ||
+                lower.contains("coupe") ||
+                lower.contains("trophy") ||
+                lower.contains("shield") ||
+                lower.contains("taca") ||
+                lower.contains("taça") ||
+                lower.contains("champions") ||
+                lower.contains("europa") ||
+                lower.contains("conference") ||
+                lower.contains("libertadores") ||
+                lower.contains("sudamericana") ||
+                lower.contains("nations") ||
+                lower.contains("euro") ||
+                lower.contains("world") ||
+                lower.contains("playoff") ||
+                lower.contains("knockout")
+            val country = LeagueDirectoryItem.inferCountrySection(slug, compName)
+            dynamicExtras.add(
+                LeagueDirectoryItem(
+                    id = slug,
+                    name = compName,
+                    slug = slug,
+                    region = country,
+                    countrySection = country,
+                    logoUrl = null,
+                    isCup = looksLikeCup
+                )
+            )
+        }
+        if (dynamicExtras.isEmpty()) base else base + dynamicExtras.sortedBy { it.name }
+    }
         .flowOn(Dispatchers.Default)
         .stateIn(
             scope = viewModelScope,
@@ -427,6 +429,10 @@ class SportSkyViewModel(
                 _channelRefreshTrigger.value += 1
             }
         }
+        // Refresh dynamic ESPN league catalog once per day in the background (non-blocking)
+        viewModelScope.launch {
+            sportsRepository.refreshLeagueDirectoryIfNeeded(force = false)
+        }
         // Sync precomputed coverage + LiveSoccerTV international TV coverage once fresh fixtures arrive
         viewModelScope.launch {
             sportsRepository.snapshot
@@ -537,46 +543,6 @@ class SportSkyViewModel(
         viewModelScope.launch {
             playlistRepository.removeCustomPlaylist(playlistId)
             _channelRefreshTrigger.value += 1
-        }
-    }
-
-    private fun inferCountrySectionFromSlug(slug: String, competitionName: String): String {
-        val prefix = slug.substringBefore('.').lowercase(java.util.Locale.US)
-        return when (prefix) {
-            "eng" -> "England"
-            "esp" -> "Spain"
-            "ger" -> "Germany"
-            "ita" -> "Italy"
-            "fra" -> "France"
-            "ksa" -> "Saudi Arabia"
-            "por" -> "Portugal"
-            "ned" -> "Netherlands"
-            "bel" -> "Belgium"
-            "tur" -> "Turkey"
-            "sco" -> "Scotland"
-            "bra" -> "Brazil"
-            "arg" -> "Argentina"
-            "usa", "can" -> "USA & Canada"
-            "mex" -> "Mexico"
-            "jpn" -> "Japan"
-            "kor" -> "South Korea"
-            "egy" -> "Egypt"
-            "rsa" -> "South Africa"
-            "eth" -> "Ethiopia"
-            "col" -> "Colombia"
-            "chi" -> "Chile"
-            "uru" -> "Uruguay"
-            "ecu" -> "Ecuador"
-            "per" -> "Peru"
-            "aus" -> "Australia"
-            "uefa", "fifa", "caf", "afc", "conmebol", "concacaf" -> "International Competitions"
-            else -> if (competitionName.contains("UEFA", ignoreCase = true) ||
-                competitionName.contains("FIFA", ignoreCase = true) ||
-                competitionName.contains("CAF", ignoreCase = true) ||
-                competitionName.contains("AFC", ignoreCase = true) ||
-                competitionName.contains("CONCACAF", ignoreCase = true) ||
-                competitionName.contains("CONMEBOL", ignoreCase = true)
-            ) "International Competitions" else "World Football"
         }
     }
 
@@ -715,7 +681,7 @@ class SportSkyViewModel(
     ) {
         val cleanSlug = leagueSlug.trim().lowercase(java.util.Locale.US)
         val entry = allLeagueDirectory.value.firstOrNull { it.slug.equals(cleanSlug, ignoreCase = true) }
-            ?: leagueDirectory.firstOrNull { it.slug.equals(cleanSlug, ignoreCase = true) }
+            ?: allLeagueDirectory.value.firstOrNull { it.name.equals(leagueNameFallback, ignoreCase = true) }
         val compName = entry?.name ?: leagueNameFallback.ifBlank { cleanSlug.uppercase(java.util.Locale.US) }
         val regionLabel = entry?.countrySection ?: entry?.region ?: "Football"
         val logoUrl = entry?.logoUrl
@@ -780,7 +746,7 @@ class SportSkyViewModel(
         forceRefresh: Boolean = false
     ) {
         val cleanSlug = leagueSlug.trim().lowercase(java.util.Locale.US)
-        val compName = leagueDirectory.firstOrNull { it.slug.equals(cleanSlug, ignoreCase = true) }?.name
+        val compName = allLeagueDirectory.value.firstOrNull { it.slug.equals(cleanSlug, ignoreCase = true) }?.name
             ?: teamNameFallback.ifBlank { cleanSlug.uppercase(java.util.Locale.US) }
         teamLoadJob?.cancel()
         if (!forceRefresh) {
@@ -994,8 +960,9 @@ class SportSkyViewModel(
         viewModelScope.launch {
             sportsRepository.updateZone(SportsDateFilter.resolveZone(preferences.value.timezoneMode))
             sportsRepository.refresh(forceShowLoading = true)
-            // Keep once-per-day LiveSoccerTV schedule cached cleanly on pull-to-refresh
+            // Keep once-per-day LiveSoccerTV schedule & live ESPN league catalog synced cleanly
             sportsRepository.syncLiveSoccerTvCoverage(forceRefresh = false)
+            sportsRepository.refreshLeagueDirectoryIfNeeded(force = false)
         }
         val currentEpg = epgRepository.epgIndex.value
         if (!currentEpg.isSyncing && (currentEpg.totalProgrammes == 0 || currentEpg.errorMessage != null)) {

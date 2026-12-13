@@ -51,9 +51,11 @@ class SportsRepository(
     private val leagueDetailsCache = ConcurrentHashMap<String, Pair<Long, LeagueDetailsData>>()
     private val teamProfileCache = ConcurrentHashMap<String, Pair<Long, TeamProfileData>>()
     private val playerProfileCache = ConcurrentHashMap<String, Pair<Long, PlayerProfileData>>()
+    private val directoryMutex = Mutex()
     private val permanentRegistry = PermanentSportsRegistry(context)
     private val cacheFile: File get() = File(context.filesDir, CACHE_FILENAME)
     private val legacyCacheFile: File get() = File(context.cacheDir, CACHE_FILENAME)
+    private val leagueDirectoryCacheFile: File get() = File(context.filesDir, LEAGUE_DIRECTORY_CACHE_FILENAME)
 
     @Volatile
     private var activeZone: ZoneId = ZoneId.systemDefault()
@@ -685,8 +687,66 @@ class SportsRepository(
         }
     }
 
+    private val _leagueDirectory = MutableStateFlow(
+        loadCachedLeagueDirectoryPayload()?.items?.takeIf { it.isNotEmpty() }?.also {
+            espnClient?.seedDynamicLeagueDirectory(it)
+        } ?: espnClient?.getSoccerLeagueDirectory().orEmpty()
+    )
+    val leagueDirectory: StateFlow<List<LeagueDirectoryItem>> = _leagueDirectory.asStateFlow()
+
     fun getLeagueDirectory(): List<LeagueDirectoryItem> {
-        return espnClient?.getSoccerLeagueDirectory().orEmpty()
+        return _leagueDirectory.value.ifEmpty { espnClient?.getSoccerLeagueDirectory().orEmpty() }
+    }
+
+    /**
+     * Fetches the live world football league directory from ESPN Core API and caches it
+     * persistently on disk so all leagues/cups stay up to date without a fixed hardcoded list.
+     */
+    suspend fun refreshLeagueDirectoryIfNeeded(force: Boolean = false) = withContext(Dispatchers.IO) {
+        val client = espnClient ?: return@withContext
+        if (!isOnline()) return@withContext
+        directoryMutex.withLock {
+            val nowMs = clock.millis()
+            val cached = loadCachedLeagueDirectoryPayload()
+            if (!force && cached != null && cached.items.isNotEmpty() &&
+                (nowMs - cached.fetchedAtEpochMs) < LEAGUE_DIRECTORY_CACHE_MAX_AGE_MS
+            ) {
+                if (_leagueDirectory.value != cached.items) {
+                    client.seedDynamicLeagueDirectory(cached.items)
+                    _leagueDirectory.value = cached.items
+                }
+                return@withLock
+            }
+            client.fetchDynamicSoccerLeagueDirectory().onSuccess { liveItems ->
+                if (liveItems.isNotEmpty()) {
+                    _leagueDirectory.value = liveItems
+                    saveLeagueDirectoryCache(nowMs, liveItems)
+                }
+            }
+        }
+    }
+
+    private fun loadCachedLeagueDirectoryPayload(): CachedLeagueDirectory? {
+        return runCatching {
+            val file = leagueDirectoryCacheFile
+            if (!file.exists()) return null
+            val raw = file.readText()
+            if (raw.isBlank()) return null
+            cacheJson.decodeFromString<CachedLeagueDirectory>(raw)
+        }.getOrNull()
+    }
+
+    private fun saveLeagueDirectoryCache(fetchedAtMs: Long, items: List<LeagueDirectoryItem>) {
+        runCatching {
+            val payload = CachedLeagueDirectory(fetchedAtEpochMs = fetchedAtMs, items = items)
+            val encoded = cacheJson.encodeToString(payload)
+            val tmp = File(context.filesDir, "$LEAGUE_DIRECTORY_CACHE_FILENAME.tmp")
+            tmp.writeText(encoded)
+            if (!tmp.renameTo(leagueDirectoryCacheFile)) {
+                leagueDirectoryCacheFile.writeText(encoded)
+                tmp.delete()
+            }
+        }
     }
 
     suspend fun fetchLeagueStandings(
@@ -1121,6 +1181,8 @@ class SportsRepository(
 
     companion object {
         private const val CACHE_FILENAME = "sports_today_cache.json"
+        private const val LEAGUE_DIRECTORY_CACHE_FILENAME = "espn_league_directory.json"
+        private const val LEAGUE_DIRECTORY_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000L
         private const val FUTURE_DAYS_CACHE_MS = 15 * 60 * 1000L // 15 min cache for +1d/+2d fixtures
         private const val DISK_CACHE_MAX_AGE_MS = 18 * 60 * 60 * 1000L
         private const val DISK_CACHE_WRITE_THROTTLE_MS = 30 * 1000L

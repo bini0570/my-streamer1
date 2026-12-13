@@ -202,15 +202,13 @@ fun LiveScreen(
                     .thenBy { LeaguePriority.rankOf(it) }
                     .thenBy { it }
             )
-        val defaults = listOf(
-            "Premier League",
-            "La Liga",
-            "UEFA Champions League",
-            "Serie A",
-            "Bundesliga",
-            "Ligue 1"
-        )
-        val ordered = (activeNames + defaults)
+        val liveDirectoryFallbacks = leagueDirectory
+            .asSequence()
+            .map { it.name }
+            .sortedWith(compareBy<String> { LeaguePriority.rankOf(it) }.thenBy { it })
+            .take(12)
+            .toList()
+        val ordered = (activeNames + liveDirectoryFallbacks)
             .distinct()
             .take(12)
         listOf(LeagueChipOption("All", null)) + ordered.map { name ->

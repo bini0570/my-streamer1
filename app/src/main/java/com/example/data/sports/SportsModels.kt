@@ -100,6 +100,7 @@ data class StandingsGroup(
     val rows: List<StandingRow> = emptyList()
 )
 
+@Serializable
 data class LeagueDirectoryItem(
     val id: String,
     val name: String,
@@ -120,6 +121,55 @@ data class LeagueDirectoryItem(
         get() = countryFlagFor(countrySection)
 
     companion object {
+        fun inferCountrySection(slug: String, competitionName: String): String {
+            val prefix = slug.trim().substringBefore('.').lowercase(java.util.Locale.US)
+            return when (prefix) {
+                "eng" -> "England"
+                "esp" -> "Spain"
+                "ger" -> "Germany"
+                "ita" -> "Italy"
+                "fra" -> "France"
+                "ksa" -> "Saudi Arabia"
+                "por" -> "Portugal"
+                "ned" -> "Netherlands"
+                "bel" -> "Belgium"
+                "tur" -> "Turkey"
+                "sco" -> "Scotland"
+                "bra" -> "Brazil"
+                "arg" -> "Argentina"
+                "usa", "can" -> "USA & Canada"
+                "mex" -> "Mexico"
+                "jpn" -> "Japan"
+                "kor" -> "South Korea"
+                "egy" -> "Egypt"
+                "rsa" -> "South Africa"
+                "eth" -> "Ethiopia"
+                "col" -> "Colombia"
+                "chi" -> "Chile"
+                "uru" -> "Uruguay"
+                "ecu" -> "Ecuador"
+                "per" -> "Peru"
+                "aus" -> "Australia"
+                "chn" -> "China"
+                "ind" -> "India"
+                "gre" -> "Greece"
+                "rus" -> "Russia"
+                "sui" -> "Switzerland"
+                "aut" -> "Austria"
+                "den" -> "Denmark"
+                "swe" -> "Sweden"
+                "nor" -> "Norway"
+                "uefa", "fifa", "caf", "afc", "conmebol", "concacaf", "club" -> "International Competitions"
+                else -> if (competitionName.contains("UEFA", ignoreCase = true) ||
+                    competitionName.contains("FIFA", ignoreCase = true) ||
+                    competitionName.contains("CAF", ignoreCase = true) ||
+                    competitionName.contains("AFC", ignoreCase = true) ||
+                    competitionName.contains("CONCACAF", ignoreCase = true) ||
+                    competitionName.contains("CONMEBOL", ignoreCase = true)
+                ) "International Competitions" else "World Football"
+            }
+        }
+
         fun countryFlagFor(countrySection: String): String = when (countrySection.trim()) {
             "England" -> "\uD83C\uDFF4\uDB40\uDC67\uDB40\uDC62\uDB40\uDC65\uDB40\uDC6E\uDB40\uDC67\uDB40\uDC7F"
             "Spain" -> "\uD83C\uDDEA\uD83C\uDDF8"
@@ -147,11 +197,26 @@ data class LeagueDirectoryItem(
             "Ecuador" -> "\uD83C\uDDEA\uD83C\uDDE8"
             "Peru" -> "\uD83C\uDDF5\uD83C\uDDEA"
             "Australia" -> "\uD83C\uDDE6\uD83C\uDDFA"
+            "China" -> "\uD83C\uDDE8\uD83C\uDDF3"
+            "India" -> "\uD83C\uDDEE\uD83C\uDDF3"
+            "Greece" -> "\uD83C\uDDEC\uD83C\uDDF7"
+            "Russia" -> "\uD83C\uDDF7\uD83C\uDDFA"
+            "Switzerland" -> "\uD83C\uDDE8\uD83C\uDDED"
+            "Austria" -> "\uD83C\uDDE6\uD83C\uDDF9"
+            "Denmark" -> "\uD83C\uDDE9\uD83C\uDDF0"
+            "Sweden" -> "\uD83C\uDDF8\uD83C\uDDEA"
+            "Norway" -> "\uD83C\uDDF3\uD83C\uDDF4"
             "International Competitions", "World Football" -> "\uD83C\uDF0D"
             else -> "\u26BD"
         }
     }
 }
+
+@Serializable
+data class CachedLeagueDirectory(
+    val fetchedAtEpochMs: Long,
+    val items: List<LeagueDirectoryItem>
+)
 
 enum class LeagueStatCategory(
     val title: String,
