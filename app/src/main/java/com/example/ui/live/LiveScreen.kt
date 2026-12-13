@@ -41,6 +41,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SportsScore
 import androidx.compose.material.icons.filled.SportsSoccer
@@ -118,6 +119,7 @@ import com.example.ui.theme.BroadcastTextSecondary
 import com.example.ui.theme.BroadcastTextTertiary
 import com.example.ui.theme.LocalBroadcastPalette
 import com.example.ui.theme.StudioSectionHeader
+import com.example.ui.theme.UpdateSuccessGreen
 import com.example.ui.theme.glassSpecularBorder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -603,6 +605,45 @@ fun LiveScreen(
                     }
                 }
 
+                // Horizontal Live Broadcast Spotlight Carousel on Today tab when live matches exist
+                if (currentTab == LiveFeedTab.TODAY &&
+                    visibleLive.isNotEmpty() &&
+                    q.isEmpty() &&
+                    selectedLeagueChip == "All" &&
+                    !(snapshot.isLoading && snapshot.fetchedAtEpochMs == null)
+                ) {
+                    item(key = "today_live_carousel", contentType = "live_carousel") {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 10.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            StudioSectionHeader(
+                                title = "On Air Now",
+                                badge = "${visibleLive.size} LIVE",
+                                accentColor = BroadcastCoral,
+                                modifier = cardModifier.padding(horizontal = 2.dp)
+                            )
+                            LazyRow(
+                                contentPadding = PaddingValues(horizontal = 16.dp),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                items(visibleLive.take(10), key = { "carousel_${it.id}" }) { ev ->
+                                    val chs = tabMatchedMap[ev.id].orEmpty()
+                                    LiveBroadcastCarouselCard(
+                                        event = ev,
+                                        matchedChannelCount = chs.size,
+                                        onCardClick = { onMatchClick(ev) },
+                                        onWatchStreamClick = { handleWatchClick(ev, chs) }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
                 // Editorial studio section header
                 item(key = "matches_header", contentType = "matches_header") {
                     Row(
@@ -864,6 +905,189 @@ fun LiveScreen(
  * never shakes, resizes, or shifts the layout.
  */
 @Composable
+private fun LiveBroadcastCarouselCard(
+    event: SportEvent,
+    matchedChannelCount: Int,
+    onCardClick: () -> Unit,
+    onWatchStreamClick: () -> Unit
+) {
+    val home = event.homeTeam
+    val away = event.awayTeam
+    val minuteLabel = event.statusDetail.ifBlank { event.clockDisplay ?: "LIVE" }
+
+    Surface(
+        onClick = onCardClick,
+        color = BroadcastSurface,
+        shape = RoundedCornerShape(20.dp),
+        border = glassSpecularBorder(accentColor = BroadcastCoral, width = 0.9.dp),
+        modifier = Modifier
+            .width(256.dp)
+            .testTag("live_carousel_card_${event.id}")
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            BroadcastCoral.copy(alpha = 0.14f),
+                            BroadcastSurface
+                        )
+                    )
+                )
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = event.competitionName.uppercase(),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontSize = 9.5.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 0.7.sp,
+                        color = BroadcastTextSecondary
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(BroadcastCoral.copy(alpha = 0.18f))
+                        .padding(horizontal = 7.dp, vertical = 2.dp)
+                ) {
+                    PulsingLiveDot(size = 5.dp, color = BroadcastCoral)
+                    Text(
+                        text = minuteLabel,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            fontFeatureSettings = "tnum",
+                            color = BroadcastCoral
+                        ),
+                        maxLines = 1
+                    )
+                }
+            }
+
+            if (home != null && away != null) {
+                Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        TeamCrestImage(
+                            logoUrl = home.logoUrl,
+                            fallbackName = home.shortName,
+                            size = 20.dp
+                        )
+                        Text(
+                            text = home.shortName.ifBlank { home.name },
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = BroadcastTextPrimary
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            text = home.score ?: "-",
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                fontFeatureSettings = "tnum",
+                                color = BroadcastCyanText
+                            )
+                        )
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        TeamCrestImage(
+                            logoUrl = away.logoUrl,
+                            fallbackName = away.shortName,
+                            size = 20.dp
+                        )
+                        Text(
+                            text = away.shortName.ifBlank { away.name },
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = BroadcastTextPrimary
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            text = away.score ?: "-",
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                fontFeatureSettings = "tnum",
+                                color = BroadcastCyanText
+                            )
+                        )
+                    }
+                }
+            } else {
+                Text(
+                    text = event.title,
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = BroadcastTextPrimary
+                    ),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            if (matchedChannelCount > 0) {
+                Surface(
+                    onClick = onWatchStreamClick,
+                    color = BroadcastDeepEmerald,
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(0.75.dp, BroadcastCyan.copy(alpha = 0.5f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.PlayArrow,
+                            contentDescription = null,
+                            tint = BroadcastCyan,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = if (matchedChannelCount == 1) "1 Live Stream Ready" else "$matchedChannelCount Live Streams Ready",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                fontFeatureSettings = "tnum",
+                                color = BroadcastCyanText
+                            ),
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun StableDateSegmentedBar(
     selectedTab: LiveFeedTab,
     counts: List<Int>,
@@ -871,18 +1095,15 @@ private fun StableDateSegmentedBar(
     onSelectTab: (LiveFeedTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        color = BroadcastNavBar,
-        shape = CircleShape,
-        border = glassSpecularBorder(width = 0.85.dp),
+    Column(
         modifier = modifier
-            .height(44.dp)
+            .fillMaxWidth()
             .testTag("date_split_tabs")
     ) {
         BoxWithConstraints(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(4.dp)
+                .fillMaxWidth()
+                .height(40.dp)
         ) {
             val tabCount = LiveFeedTab.entries.size
             val segmentWidth = maxWidth / tabCount
@@ -895,20 +1116,6 @@ private fun StableDateSegmentedBar(
                 label = "date_tab_indicator_offset"
             )
 
-            // Luminous gradient sliding indicator pill
-            Box(
-                modifier = Modifier
-                    .offset(x = indicatorOffset)
-                    .width(segmentWidth)
-                    .fillMaxHeight()
-                    .clip(CircleShape)
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(BroadcastEmerald, BroadcastCyan.copy(alpha = 0.88f))
-                        )
-                    )
-            )
-
             Row(
                 modifier = Modifier.fillMaxSize(),
                 verticalAlignment = Alignment.CenterVertically
@@ -918,7 +1125,7 @@ private fun StableDateSegmentedBar(
                     val count = counts.getOrElse(index) { 0 }
                     val isLiveDot = tab == LiveFeedTab.LIVE_NOW && hasLiveMatches
                     val labelColor by animateColorAsState(
-                        targetValue = if (selected) BroadcastOnAccent else BroadcastTextSecondary,
+                        targetValue = if (selected) BroadcastTextPrimary else BroadcastTextTertiary,
                         animationSpec = tween(160, easing = M3StandardEasing),
                         label = "date_tab_label_${tab.name}"
                     )
@@ -927,7 +1134,6 @@ private fun StableDateSegmentedBar(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(CircleShape)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
@@ -940,29 +1146,29 @@ private fun StableDateSegmentedBar(
                         if (isLiveDot) {
                             PulsingLiveDot(
                                 size = 5.dp,
-                                color = if (selected) BroadcastOnAccent else BroadcastCoral
+                                color = BroadcastCoral
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                         }
                         Text(
                             text = tab.label,
                             style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 11.5.sp,
-                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold,
+                                fontSize = 12.sp,
+                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
                                 color = labelColor
                             ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         if (count > 0) {
-                            Spacer(modifier = Modifier.width(3.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = "$count",
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 9.5.sp,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
                                     fontFeatureSettings = "tnum",
-                                    color = if (selected) BroadcastOnAccent.copy(alpha = 0.88f) else BroadcastTextTertiary
+                                    color = if (selected) BroadcastCyanText else BroadcastTextTertiary
                                 ),
                                 maxLines = 1
                             )
@@ -970,6 +1176,28 @@ private fun StableDateSegmentedBar(
                     }
                 }
             }
+
+            // Sleek architectural glowing cyan underline slider
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(BroadcastHairline.copy(alpha = 0.55f))
+            )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .offset(x = indicatorOffset + (segmentWidth * 0.16f))
+                    .width(segmentWidth * 0.68f)
+                    .height(3.dp)
+                    .clip(CircleShape)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(BroadcastEmerald, BroadcastCyan)
+                        )
+                    )
+            )
         }
     }
 }

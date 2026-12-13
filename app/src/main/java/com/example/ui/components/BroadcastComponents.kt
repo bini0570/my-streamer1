@@ -566,40 +566,23 @@ fun LazyListScope.fotMobLeagueItems(
         key = "${sectionPrefix}_hdr_$competitionName",
         contentType = "league_header"
     ) {
-        Surface(
-            color = BroadcastGlassTop,
-            shape = if (showExpandedRows) {
-                RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
-            } else {
-                RoundedCornerShape(18.dp)
-            },
-            border = glassSpecularBorder(
-                accentColor = if (liveInLeague > 0) BroadcastCoral else if (isPinned) BroadcastCyan else null,
-                width = 0.8.dp
-            ),
+        // Editorial open competition shelf header (clean canvas separation, not a spreadsheet box)
+        Box(
             modifier = itemModifier
                 .fillMaxWidth()
-                .padding(bottom = if (showExpandedRows) 0.dp else 12.dp)
+                .padding(top = 8.dp, bottom = if (showExpandedRows) 4.dp else 10.dp)
         ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                FotMobLeagueHeader(
-                    competitionName = competitionName,
-                    sportType = sportType,
-                    eventCount = events.size,
-                    liveInLeague = liveInLeague,
-                    isPinned = isPinned,
-                    isCollapsed = isCollapsed,
-                    onToggleCollapse = onToggleCollapse,
-                    onTogglePin = onTogglePin,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                if (showExpandedRows) {
-                    HorizontalDivider(
-                        color = BroadcastHairline.copy(alpha = 0.75f),
-                        thickness = 0.5.dp
-                    )
-                }
-            }
+            FotMobLeagueHeader(
+                competitionName = competitionName,
+                sportType = sportType,
+                eventCount = events.size,
+                liveInLeague = liveInLeague,
+                isPinned = isPinned,
+                isCollapsed = isCollapsed,
+                onToggleCollapse = onToggleCollapse,
+                onTogglePin = onTogglePin,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 
@@ -610,37 +593,32 @@ fun LazyListScope.fotMobLeagueItems(
             contentType = { _, _ -> "match_row" }
         ) { index, (event, matchedChannels) ->
             val isLast = index == events.lastIndex
+            val isLiveRow = event.isConfirmedLive
             Surface(
                 color = BroadcastSurface,
-                shape = if (isLast) {
-                    RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp)
-                } else {
-                    RectangleShape
-                },
-                border = BorderStroke(0.55.dp, BroadcastHairline.copy(alpha = 0.48f)),
+                shape = RoundedCornerShape(18.dp),
+                border = glassSpecularBorder(
+                    accentColor = when {
+                        isLiveRow -> BroadcastCoral
+                        matchedChannels.isNotEmpty() -> BroadcastCyan.copy(alpha = 0.65f)
+                        else -> null
+                    },
+                    width = 0.85.dp
+                ),
                 modifier = itemModifier
                     .fillMaxWidth()
-                    .padding(bottom = if (isLast) 12.dp else 0.dp)
+                    .padding(bottom = if (isLast) 10.dp else 8.dp)
             ) {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    if (index > 0) {
-                        HorizontalDivider(
-                            color = BroadcastHairline.copy(alpha = 0.55f),
-                            thickness = 0.5.dp,
-                            modifier = Modifier.padding(horizontal = 14.dp)
-                        )
-                    }
-                    FotMobTeamSportRow(
-                        event = event,
-                        matchedChannels = matchedChannels,
-                        zoneId = zoneId,
-                        showDateInBadge = showDateInBadge,
-                        showWatchColumn = showWatchColumn,
-                        favoriteTeams = favoriteTeams,
-                        onClick = { onMatchClick(event) },
-                        onWatchClick = { onWatchClick(event, matchedChannels) }
-                    )
-                }
+                FotMobTeamSportRow(
+                    event = event,
+                    matchedChannels = matchedChannels,
+                    zoneId = zoneId,
+                    showDateInBadge = showDateInBadge,
+                    showWatchColumn = showWatchColumn,
+                    favoriteTeams = favoriteTeams,
+                    onClick = { onMatchClick(event) },
+                    onWatchClick = { onWatchClick(event, matchedChannels) }
+                )
             }
         }
     }
@@ -810,7 +788,11 @@ fun FotMobLeagueCard(
 
     Surface(
         color = BroadcastSurface,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
+        border = glassSpecularBorder(
+            accentColor = if (liveInLeague > 0) BroadcastCoral else if (isPinned) BroadcastCyan else null,
+            width = 0.85.dp
+        ),
         modifier = modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -823,7 +805,9 @@ fun FotMobLeagueCard(
                 isCollapsed = isCollapsed,
                 onToggleCollapse = { isCollapsed = !isCollapsed },
                 onTogglePin = onTogglePin,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp)
             )
 
             AnimatedVisibility(
@@ -910,329 +894,217 @@ fun FotMobTeamSportRow(
         if (!isLive) "" else advanceLiveClockLabel(event.statusDetail, event.clockDisplay, elapsedLiveMinutes)
     }
 
+    // Stacked Two-Tier Broadcast Card Layout:
+    // Left column: [Home row (crest + name + score)] stacked over [Away row (crest + name + score)]
+    // Right column: Status telemetry (Live clock / Kickoff / FT) + Watch broadcast pill
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
             .clickable(onClick = onClick)
-            .padding(start = 6.dp, end = 12.dp, top = 9.dp, bottom = 9.dp)
+            .padding(horizontal = 12.dp, vertical = 11.dp)
             .testTag("sport_event_${event.id}"),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        val statusBarColor = when {
-            isLive -> BroadcastCoral
-            hasUpcomingWatchTv -> BroadcastCyan
-            else -> BroadcastHairline.copy(alpha = 0.4f)
-        }
         Box(
             modifier = Modifier
                 .width(3.dp)
-                .height(30.dp)
+                .height(48.dp)
                 .clip(RoundedCornerShape(3.dp))
-                .background(statusBarColor)
+                .background(
+                    when {
+                        isLive -> BroadcastCoral
+                        hasUpcomingWatchTv -> BroadcastCyan
+                        else -> BroadcastHairline.copy(alpha = 0.35f)
+                    }
+                )
         )
-        Spacer(modifier = Modifier.width(6.dp))
+
         if (home != null && away != null) {
-            // Home team name (right-aligned)
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(end = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.End
-            ) {
-                if (isHomeFavorite) {
-                    Icon(
-                        imageVector = Icons.Filled.Star,
-                        contentDescription = null,
-                        tint = BroadcastAmber,
-                        modifier = Modifier.size(11.dp)
+            val showScores = (isLive || isStaleLive || isFinished) &&
+                home.score != null &&
+                away.score != null
+
+            val homeInt = home.score?.toIntOrNull() ?: 0
+            val awayInt = away.score?.toIntOrNull() ?: 0
+            val scoreKey = "${home.score}:${away.score}"
+            var previousScore by remember(event.id) { mutableStateOf<String?>(null) }
+            var previousTotalGoals by remember(event.id) { mutableStateOf(homeInt + awayInt) }
+            val goalFlashAlpha = remember(event.id) { Animatable(0f) }
+            LaunchedEffect(event.id, scoreKey, isLive) {
+                if (!isLive) return@LaunchedEffect
+                val currentTotal = homeInt + awayInt
+                if (previousScore != null && previousScore != scoreKey && currentTotal > previousTotalGoals) {
+                    goalFlashAlpha.snapTo(1f)
+                    goalFlashAlpha.animateTo(
+                        targetValue = 0f,
+                        animationSpec = tween(durationMillis = 6_000, easing = LinearEasing)
                     )
-                    Spacer(modifier = Modifier.width(3.dp))
                 }
-                if (home.redCardCount > 0) {
-                    RedCardBadge(count = home.redCardCount)
-                    Spacer(modifier = Modifier.width(4.dp))
-                }
-                Text(
-                    text = home.shortName.ifBlank { home.name },
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = BroadcastTextPrimary
-                    ),
-                    textAlign = TextAlign.End,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false)
-                )
+                previousScore = scoreKey
+                previousTotalGoals = currentTotal
             }
+            val isGoalFlashActive = isLive && goalFlashAlpha.value > 0.05f
 
-            Box(
-                modifier = Modifier
-                    .size(28.dp)
-                    .clip(CircleShape)
-                    .background(BroadcastElevated),
-                contentAlignment = Alignment.Center
-            ) {
-                TeamCrestImage(
-                    logoUrl = home.logoUrl,
-                    fallbackName = home.shortName,
-                    size = 21.dp
-                )
-            }
-
-            // Center Digital Scorebug Capsule
-            val centerPrimaryStyle = MaterialTheme.typography.titleSmall.copy(
-                fontSize = 14.5.sp,
-                lineHeight = 18.sp,
-                fontWeight = FontWeight.ExtraBold,
-                fontFeatureSettings = "tnum",
-                color = if (isStaleLive) BroadcastAmber else BroadcastTextPrimary
-            )
+            // Stacked Home + Away Team Rows
             Column(
                 modifier = Modifier
-                    .width(74.dp)
-                    .padding(horizontal = 4.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(2.dp)
+                    .weight(1f)
+                    .drawBehind {
+                        val a = goalFlashAlpha.value
+                        if (isLive && a > 0.01f) {
+                            drawRoundRect(
+                                color = UpdateSuccessGreen.copy(alpha = 0.14f * a),
+                                cornerRadius = CornerRadius(10.dp.toPx(), 10.dp.toPx())
+                            )
+                        }
+                    },
+                verticalArrangement = Arrangement.spacedBy(7.dp)
             ) {
-                if ((isLive || isStaleLive || isFinished) && home.score != null && away.score != null) {
-                    if (isLive) {
-                        val scoreKey = "${home.score}:${away.score}"
-                        val homeInt = home.score.toIntOrNull() ?: 0
-                        val awayInt = away.score.toIntOrNull() ?: 0
-                        var previousScore by remember(event.id) { mutableStateOf<String?>(null) }
-                        var previousTotalGoals by remember(event.id) { mutableStateOf(homeInt + awayInt) }
-                        val goalFlashAlpha = remember(event.id) { Animatable(0f) }
-                        LaunchedEffect(event.id, scoreKey) {
-                            val currentTotal = homeInt + awayInt
-                            if (previousScore != null && previousScore != scoreKey && currentTotal > previousTotalGoals) {
-                                goalFlashAlpha.snapTo(1f)
-                                goalFlashAlpha.animateTo(
-                                    targetValue = 0f,
-                                    animationSpec = tween(durationMillis = 6_000, easing = LinearEasing)
-                                )
-                            }
-                            previousScore = scoreKey
-                            previousTotalGoals = currentTotal
-                        }
-                        val isGoalFlashActive = goalFlashAlpha.value > 0.05f
-                        val goalFlashColor = UpdateSuccessGreen
+                StackedMatchTeamLine(
+                    teamName = home.shortName.ifBlank { home.name },
+                    logoUrl = home.logoUrl,
+                    fallbackShort = home.shortName,
+                    scoreText = if (showScores) home.score else null,
+                    isFavorite = isHomeFavorite,
+                    redCardCount = home.redCardCount,
+                    isWinnerHighlighted = isFinished && homeInt > awayInt,
+                    isLive = isLive
+                )
+                StackedMatchTeamLine(
+                    teamName = away.shortName.ifBlank { away.name },
+                    logoUrl = away.logoUrl,
+                    fallbackShort = away.shortName,
+                    scoreText = if (showScores) away.score else null,
+                    isFavorite = isAwayFavorite,
+                    redCardCount = away.redCardCount,
+                    isWinnerHighlighted = isFinished && awayInt > homeInt,
+                    isLive = isLive
+                )
+            }
+
+            // Subtle vertical telemetry separator
+            Box(
+                modifier = Modifier
+                    .width(0.75.dp)
+                    .height(44.dp)
+                    .background(BroadcastHairline.copy(alpha = 0.6f))
+            )
+
+            // Right Status + Watch Action Column
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(5.dp),
+                modifier = Modifier.width(if (showWatchColumn) 64.dp else 56.dp)
+            ) {
+                when {
+                    isGoalFlashActive -> {
                         Surface(
-                            color = BroadcastNavBar,
-                            shape = RoundedCornerShape(10.dp),
-                            border = BorderStroke(
-                                0.85.dp,
-                                if (isGoalFlashActive) goalFlashColor else BroadcastCoral.copy(alpha = 0.65f)
-                            )
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier
-                                    .drawBehind {
-                                        val a = goalFlashAlpha.value
-                                        if (a > 0.01f) {
-                                            drawRoundRect(
-                                                color = goalFlashColor.copy(alpha = 0.30f * a),
-                                                cornerRadius = CornerRadius(10.dp.toPx(), 10.dp.toPx())
-                                            )
-                                        }
-                                    }
-                                    .padding(horizontal = 8.dp, vertical = 2.dp)
-                            ) {
-                                OdometerScoreText(
-                                    score = "${home.score} : ${away.score}",
-                                    style = centerPrimaryStyle
-                                )
-                            }
-                        }
-                        when {
-                            isGoalFlashActive -> {
-                                Surface(
-                                    color = UpdateSuccessGreen,
-                                    shape = RoundedCornerShape(6.dp)
-                                ) {
-                                    Text(
-                                        text = "GOAL!",
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            fontSize = 9.sp,
-                                            lineHeight = 11.sp,
-                                            fontWeight = FontWeight.ExtraBold,
-                                            color = BroadcastNavBar
-                                        ),
-                                        maxLines = 1,
-                                        softWrap = false,
-                                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
-                                    )
-                                }
-                            }
-                            else -> {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    PulsingLiveDot(size = 5.dp, color = BroadcastCoral)
-                                    Text(
-                                        text = liveClockBadge,
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            fontSize = 10.sp,
-                                            lineHeight = 12.sp,
-                                            fontWeight = FontWeight.ExtraBold,
-                                            fontFeatureSettings = "tnum",
-                                            color = BroadcastCoral
-                                        ),
-                                        maxLines = 1,
-                                        softWrap = false
-                                    )
-                                }
-                            }
-                        }
-                    } else {
-                        Surface(
-                            color = BroadcastNavBar,
-                            shape = RoundedCornerShape(9.dp),
-                            border = BorderStroke(0.75.dp, BroadcastHairline),
-                            modifier = Modifier.padding(horizontal = 2.dp)
+                            color = UpdateSuccessGreen,
+                            shape = RoundedCornerShape(6.dp)
                         ) {
                             Text(
-                                text = "${home.score} : ${away.score}",
-                                style = centerPrimaryStyle,
-                                textAlign = TextAlign.Center,
-                                maxLines = 1,
-                                softWrap = false,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
-                            )
-                        }
-                    }
-                    when {
-                        isLive -> Unit
-                        isFinished -> {
-                            val ftBadge = event.statusDetail.trim().takeIf { it.isNotBlank() && it.length <= 5 } ?: "FT"
-                            Text(
-                                text = ftBadge,
+                                text = "GOAL!",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontSize = 9.5.sp,
-                                    lineHeight = 12.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    fontFeatureSettings = "tnum",
-                                    color = BroadcastTextTertiary
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = BroadcastNavBar
                                 ),
                                 maxLines = 1,
-                                softWrap = false
-                            )
-                        }
-                        isStaleLive -> {
-                            Box(
-                                modifier = Modifier
-                                    .size(6.dp)
-                                    .background(BroadcastAmber, CircleShape)
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                             )
                         }
                     }
-                } else {
-                    Surface(
-                        color = BroadcastElevated.copy(alpha = 0.72f),
-                        shape = RoundedCornerShape(9.dp),
-                        border = BorderStroke(0.65.dp, BroadcastHairline.copy(alpha = 0.8f))
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                    isLive -> {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
+                            PulsingLiveDot(size = 5.dp, color = BroadcastCoral)
                             Text(
-                                text = kickoffClock,
-                                style = centerPrimaryStyle.copy(fontSize = 13.sp, lineHeight = 15.sp),
-                                textAlign = TextAlign.Center,
-                                maxLines = 1,
-                                softWrap = false
+                                text = liveClockBadge,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    fontFeatureSettings = "tnum",
+                                    color = BroadcastCoral
+                                ),
+                                maxLines = 1
                             )
+                        }
+                    }
+                    isFinished -> {
+                        val ftBadge = event.statusDetail.trim().takeIf { it.isNotBlank() && it.length <= 5 } ?: "FT"
+                        Text(
+                            text = ftBadge,
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                fontFeatureSettings = "tnum",
+                                color = BroadcastTextSecondary
+                            ),
+                            maxLines = 1
+                        )
+                        if (showDateInBadge) {
                             Text(
                                 text = compactDate,
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontSize = 9.sp,
-                                    lineHeight = 11.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontFeatureSettings = "tnum",
                                     color = BroadcastTextTertiary
                                 ),
-                                textAlign = TextAlign.Center,
-                                maxLines = 1,
-                                softWrap = false
+                                maxLines = 1
                             )
                         }
                     }
+                    isStaleLive -> {
+                        Box(
+                            modifier = Modifier
+                                .size(7.dp)
+                                .background(BroadcastAmber, CircleShape)
+                        )
+                    }
+                    else -> {
+                        Text(
+                            text = kickoffClock,
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                fontFeatureSettings = "tnum",
+                                color = BroadcastTextPrimary
+                            ),
+                            maxLines = 1
+                        )
+                        Text(
+                            text = compactDate,
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = BroadcastTextTertiary
+                            ),
+                            maxLines = 1
+                        )
+                    }
                 }
-            }
 
-            Box(
-                modifier = Modifier
-                    .size(28.dp)
-                    .clip(CircleShape)
-                    .background(BroadcastElevated),
-                contentAlignment = Alignment.Center
-            ) {
-                TeamCrestImage(
-                    logoUrl = away.logoUrl,
-                    fallbackName = away.shortName,
-                    size = 21.dp
-                )
-            }
-
-            // Away team name (left-aligned)
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(start = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Start
-            ) {
-                Text(
-                    text = away.shortName.ifBlank { away.name },
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = BroadcastTextPrimary
-                    ),
-                    textAlign = TextAlign.Start,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false)
-                )
-                if (away.redCardCount > 0) {
-                    Spacer(modifier = Modifier.width(4.dp))
-                    RedCardBadge(count = away.redCardCount)
-                }
-                if (isAwayFavorite) {
-                    Spacer(modifier = Modifier.width(3.dp))
-                    Icon(
-                        imageVector = Icons.Filled.Star,
-                        contentDescription = null,
-                        tint = BroadcastAmber,
-                        modifier = Modifier.size(11.dp)
-                    )
-                }
-            }
-
-            if (showWatchColumn) {
-                Spacer(modifier = Modifier.width(6.dp))
-                when {
-                    hasLiveWatchTv -> WatchActionPill(
-                        isLive = true,
-                        onClick = onWatchClick,
-                        testTag = "watch_button_${event.id}"
-                    )
-                    hasUpcomingWatchTv -> WatchActionPill(
-                        isLive = false,
-                        onClick = {},
-                        testTag = "watch_upcoming_${event.id}"
-                    )
-                    else -> Spacer(
-                        modifier = Modifier
-                            .width(56.dp)
-                            .height(28.dp)
-                            .testTag("watch_spacer_${event.id}")
-                    )
+                if (showWatchColumn) {
+                    when {
+                        hasLiveWatchTv -> WatchActionPill(
+                            isLive = true,
+                            onClick = onWatchClick,
+                            testTag = "watch_button_${event.id}"
+                        )
+                        hasUpcomingWatchTv -> WatchActionPill(
+                            isLive = false,
+                            onClick = {},
+                            testTag = "watch_upcoming_${event.id}"
+                        )
+                        else -> Spacer(
+                            modifier = Modifier
+                                .width(56.dp)
+                                .height(28.dp)
+                                .testTag("watch_spacer_${event.id}")
+                        )
+                    }
                 }
             }
         } else {
@@ -1276,6 +1148,72 @@ fun FotMobTeamSportRow(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun StackedMatchTeamLine(
+    teamName: String,
+    logoUrl: String?,
+    fallbackShort: String,
+    scoreText: String?,
+    isFavorite: Boolean,
+    redCardCount: Int,
+    isWinnerHighlighted: Boolean,
+    isLive: Boolean
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(24.dp)
+                .clip(CircleShape)
+                .background(BroadcastElevated),
+            contentAlignment = Alignment.Center
+        ) {
+            TeamCrestImage(
+                logoUrl = logoUrl,
+                fallbackName = fallbackShort,
+                size = 18.dp
+            )
+        }
+        Text(
+            text = teamName,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontSize = 13.5.sp,
+                fontWeight = if (isWinnerHighlighted || isLive) FontWeight.Bold else FontWeight.SemiBold,
+                color = BroadcastTextPrimary
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+        if (redCardCount > 0) {
+            RedCardBadge(count = redCardCount)
+        }
+        if (isFavorite) {
+            Icon(
+                imageVector = Icons.Filled.Star,
+                contentDescription = null,
+                tint = BroadcastAmber,
+                modifier = Modifier.size(12.dp)
+            )
+        }
+        if (scoreText != null) {
+            OdometerScoreText(
+                score = scoreText,
+                style = MaterialTheme.typography.titleSmall.copy(
+                    fontSize = 15.5.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontFeatureSettings = "tnum",
+                    color = if (isLive) BroadcastCyanText else BroadcastTextPrimary
+                ),
+                modifier = Modifier.padding(start = 2.dp)
+            )
         }
     }
 }

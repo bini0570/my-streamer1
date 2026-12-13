@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -133,11 +134,14 @@ import com.example.ui.components.TeamCrestImage
 import com.example.ui.live.ChannelMatcher
 import com.example.ui.theme.BroadcastAmber
 import com.example.ui.theme.BroadcastBrightEmerald
+import com.example.ui.theme.BroadcastCyan
+import com.example.ui.theme.BroadcastCyanText
 import com.example.ui.theme.BroadcastDeepEmerald
 import com.example.ui.theme.BroadcastElevated
 import com.example.ui.theme.BroadcastEmerald
 import com.example.ui.theme.BroadcastHairline
 import com.example.ui.theme.BroadcastHighlight
+import com.example.ui.theme.BroadcastOnAccent
 import com.example.ui.theme.BroadcastObsidian
 import com.example.ui.theme.BroadcastSurface
 import com.example.ui.theme.BroadcastTextPrimary
@@ -1151,7 +1155,7 @@ fun MatchPlayerScreen(
                     .arenaBackdrop()
                     .navigationBarsPadding()
             ) {
-                // Show compact live scoreboard strip below the 16:9 video while actively streaming
+                // Show compact live scoreboard strip + inline quick-switch stream rail below the video
                 if (isVideoStageActive) {
                     selectedMatch?.let { currentMatch ->
                         MatchLiveScoreboardBar(
@@ -1159,6 +1163,56 @@ fun MatchPlayerScreen(
                             zoneId = activeZone,
                             summary = matchSummary
                         )
+                        if (matchedChannels.size > 1) {
+                            LazyRow(
+                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("match_stream_switcher_rail")
+                            ) {
+                                items(matchedChannels, key = { "inline_ch_${it.id}" }) { ch ->
+                                    val isSelected = activeChannel?.id == ch.id
+                                    Surface(
+                                        onClick = {
+                                            isAutoSwitching = false
+                                            activeChannelId = ch.id
+                                            onChannelSelected(ch.id)
+                                            interactionTick++
+                                        },
+                                        color = if (isSelected) BroadcastEmerald else BroadcastSurface,
+                                        shape = CircleShape,
+                                        border = BorderStroke(
+                                            0.8.dp,
+                                            if (isSelected) BroadcastCyan.copy(alpha = 0.8f) else BroadcastHairline
+                                        )
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            ChannelLogoBox(
+                                                logoUrl = ch.logoUrl,
+                                                channelName = ch.name,
+                                                size = 18.dp,
+                                                cornerRadius = 4.dp,
+                                                isOffline = ch.isOffline
+                                            )
+                                            Text(
+                                                text = ch.name,
+                                                style = MaterialTheme.typography.labelSmall.copy(
+                                                    fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.SemiBold,
+                                                    color = if (isSelected) BroadcastOnAccent else BroadcastTextPrimary
+                                                ),
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
                         HorizontalDivider(color = BroadcastHairline.copy(alpha = 0.7f), thickness = 0.5.dp)
                     }
                 }

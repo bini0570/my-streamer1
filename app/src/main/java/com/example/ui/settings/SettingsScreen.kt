@@ -213,16 +213,22 @@ fun SettingsScreen(
             }
 
             item(key = "settings_alerts_audio_tiles") {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     StudioSectionHeader(
-                        title = "Alerts & Playback Controls",
+                        title = "Bento Quick Controls",
                         accentColor = BroadcastCyan,
                         modifier = Modifier.padding(horizontal = 2.dp)
                     )
+                    // 2x2 Bento Grid Row 1: Data Saver Toggle Tile + Alerts Tile
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
+                        DataSaverBentoTile(
+                            enabled = preferences.dataSaverEnabled,
+                            onToggle = onToggleDataSaver,
+                            modifier = Modifier.weight(1f)
+                        )
                         SettingsStudioFeatureTile(
                             icon = Icons.Filled.Notifications,
                             title = stringResource(R.string.settings_notifications_title),
@@ -232,6 +238,12 @@ fun SettingsScreen(
                             testTag = "settings_option_notifications",
                             modifier = Modifier.weight(1f)
                         )
+                    }
+                    // 2x2 Bento Grid Row 2: Sound Tile + About & Dual Engine Tile
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
                         SettingsStudioFeatureTile(
                             icon = Icons.AutoMirrored.Filled.VolumeUp,
                             title = stringResource(R.string.settings_sound_title),
@@ -241,15 +253,17 @@ fun SettingsScreen(
                             testTag = "settings_option_sound",
                             modifier = Modifier.weight(1f)
                         )
+                        SettingsStudioFeatureTile(
+                            icon = Icons.Filled.Info,
+                            title = stringResource(R.string.settings_about_title),
+                            description = aboutDesc,
+                            accent = BroadcastBrightEmerald,
+                            onClick = onOpenAbout,
+                            testTag = "settings_option_about",
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
-            }
-
-            item(key = "settings_data_saver_card") {
-                DataSaverSettingsCard(
-                    enabled = preferences.dataSaverEnabled,
-                    onToggle = onToggleDataSaver
-                )
             }
 
             if (onLoadCustomPlaylistUrl != null || onCheckTvGuideUpdates != null) {
@@ -282,17 +296,86 @@ fun SettingsScreen(
                     )
                 }
             }
+        }
+    }
+}
 
-            item(key = "settings_about_card") {
-                PremiumGlassCard(shape = RoundedCornerShape(20.dp)) {
-                    SettingsNavigationRow(
-                        icon = Icons.Filled.Info,
-                        title = stringResource(R.string.settings_about_title),
-                        description = aboutDesc,
-                        onClick = onOpenAbout,
-                        testTag = "settings_option_about"
+@Composable
+private fun DataSaverBentoTile(
+    enabled: Boolean,
+    onToggle: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val accent = if (enabled) UpdateSuccessGreen else BroadcastTextTertiary
+    Surface(
+        onClick = { onToggle(!enabled) },
+        color = BroadcastSurface,
+        shape = RoundedCornerShape(20.dp),
+        border = glassSpecularBorder(accentColor = accent.copy(alpha = 0.75f), width = 0.85.dp),
+        modifier = modifier.testTag("settings_data_saver_card")
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(accent.copy(alpha = 0.14f), BroadcastSurface)
+                    )
+                )
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(BroadcastDeepEmerald),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.DataSaverOn,
+                        contentDescription = null,
+                        tint = accent,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
+                Switch(
+                    checked = enabled,
+                    onCheckedChange = onToggle,
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = Color.White,
+                        checkedTrackColor = UpdateSuccessGreen,
+                        uncheckedThumbColor = BroadcastTextSecondary,
+                        uncheckedTrackColor = BroadcastElevated,
+                        uncheckedBorderColor = BroadcastHairline
+                    ),
+                    modifier = Modifier.testTag("settings_data_saver_switch")
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_data_saver_title),
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = BroadcastTextPrimary
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = if (enabled) "480p Cap Active" else "Full HD Unlocked",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = if (enabled) UpdateSuccessGreen else BroadcastTextSecondary,
+                        fontWeight = FontWeight.Medium
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
     }

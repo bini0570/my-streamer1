@@ -1,10 +1,16 @@
 package com.example.ui.leagues
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -26,6 +32,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
@@ -35,6 +42,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarOutline
@@ -60,9 +68,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -336,40 +346,30 @@ fun LeaguesScreen(
                                 )
                             }
                         } else {
-                            itemsIndexed(
-                                items = filteredToday,
-                                key = { _, summary -> "today_league_${summary.item.slug}" },
-                                contentType = { _, _ -> "league_directory_row" }
-                            ) { idx, summary ->
-                                val shape = when {
-                                    filteredToday.size == 1 -> RoundedCornerShape(18.dp)
-                                    idx == 0 -> RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)
-                                    idx == filteredToday.lastIndex -> RoundedCornerShape(bottomStart = 18.dp, bottomEnd = 18.dp)
-                                    else -> RectangleShape
-                                }
-                                Surface(
-                                    color = BroadcastSurface,
-                                    shape = shape,
+                            val todayRows = filteredToday.chunked(2)
+                            items(
+                                items = todayRows,
+                                key = { row -> "today_grid_${row.first().item.slug}" }
+                            ) { pair ->
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                                     modifier = Modifier
                                         .widthIn(max = 680.dp)
                                         .fillMaxWidth()
                                 ) {
-                                    Column(modifier = Modifier.fillMaxWidth()) {
-                                        LeagueDirectoryRow(
+                                    for (summary in pair) {
+                                        LeagueDayGridCard(
                                             item = summary.item,
                                             isFavorite = isFav(summary.item),
                                             gameCount = summary.gameCount,
                                             hasLiveGames = summary.hasLive,
                                             onClick = { onLeagueClick(summary.item) },
-                                            onToggleFavorite = { onToggleFavoriteLeague(summary.item) }
+                                            onToggleFavorite = { onToggleFavoriteLeague(summary.item) },
+                                            modifier = Modifier.weight(1f)
                                         )
-                                        if (idx < filteredToday.lastIndex) {
-                                            HorizontalDivider(
-                                                color = BroadcastHairline,
-                                                thickness = 0.5.dp,
-                                                modifier = Modifier.padding(horizontal = 14.dp)
-                                            )
-                                        }
+                                    }
+                                    if (pair.size == 1) {
+                                        Spacer(modifier = Modifier.weight(1f))
                                     }
                                 }
                             }
@@ -396,40 +396,30 @@ fun LeaguesScreen(
                                 )
                             }
                         } else {
-                            itemsIndexed(
-                                items = filteredTomorrow,
-                                key = { _, summary -> "tomorrow_league_${summary.item.slug}" },
-                                contentType = { _, _ -> "league_directory_row" }
-                            ) { idx, summary ->
-                                val shape = when {
-                                    filteredTomorrow.size == 1 -> RoundedCornerShape(18.dp)
-                                    idx == 0 -> RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)
-                                    idx == filteredTomorrow.lastIndex -> RoundedCornerShape(bottomStart = 18.dp, bottomEnd = 18.dp)
-                                    else -> RectangleShape
-                                }
-                                Surface(
-                                    color = BroadcastSurface,
-                                    shape = shape,
+                            val tomorrowRows = filteredTomorrow.chunked(2)
+                            items(
+                                items = tomorrowRows,
+                                key = { row -> "tomorrow_grid_${row.first().item.slug}" }
+                            ) { pair ->
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                                     modifier = Modifier
                                         .widthIn(max = 680.dp)
                                         .fillMaxWidth()
                                 ) {
-                                    Column(modifier = Modifier.fillMaxWidth()) {
-                                        LeagueDirectoryRow(
+                                    for (summary in pair) {
+                                        LeagueDayGridCard(
                                             item = summary.item,
                                             isFavorite = isFav(summary.item),
                                             gameCount = summary.gameCount,
                                             hasLiveGames = false,
                                             onClick = { onLeagueClick(summary.item) },
-                                            onToggleFavorite = { onToggleFavoriteLeague(summary.item) }
+                                            onToggleFavorite = { onToggleFavoriteLeague(summary.item) },
+                                            modifier = Modifier.weight(1f)
                                         )
-                                        if (idx < filteredTomorrow.lastIndex) {
-                                            HorizontalDivider(
-                                                color = BroadcastHairline,
-                                                thickness = 0.5.dp,
-                                                modifier = Modifier.padding(horizontal = 14.dp)
-                                            )
-                                        }
+                                    }
+                                    if (pair.size == 1) {
+                                        Spacer(modifier = Modifier.weight(1f))
                                     }
                                 }
                             }
@@ -437,52 +427,32 @@ fun LeaguesScreen(
                     }
 
                     LeaguesDayFilter.ALL -> {
-                        // Favorite leagues section (no Recent section, no season labels)
+                        // Horizontal Favorite Trophy Showcase
                         if (trimmedQuery.isEmpty() && favoriteItems.isNotEmpty()) {
                             item(key = "section_favorites") {
                                 Column(
-                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp),
                                     modifier = Modifier
                                         .widthIn(max = 680.dp)
                                         .fillMaxWidth()
                                 ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                        modifier = Modifier.padding(horizontal = 4.dp)
+                                    StudioSectionHeader(
+                                        title = stringResource(R.string.leagues_favorites_title),
+                                        badge = "${favoriteItems.size}",
+                                        accentColor = BroadcastAmber
+                                    )
+                                    LazyRow(
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("leagues_favorites_card")
                                     ) {
-                                        Icon(
-                                            imageVector = Icons.Filled.Star,
-                                            contentDescription = null,
-                                            tint = BroadcastAmber,
-                                            modifier = Modifier.size(16.dp)
-                                        )
-                                        Text(
-                                            text = stringResource(R.string.leagues_favorites_title),
-                                            style = MaterialTheme.typography.titleSmall.copy(
-                                                fontWeight = FontWeight.Bold,
-                                                color = BroadcastTextPrimary
-                                            )
-                                        )
-                                    }
-                                    PremiumGlassCard(
-                                        accentColor = BroadcastAmber.copy(alpha = 0.30f),
-                                        modifier = Modifier.testTag("leagues_favorites_card")
-                                    ) {
-                                        favoriteItems.forEachIndexed { idx, item ->
-                                            LeagueDirectoryRow(
+                                        items(favoriteItems, key = { "fav_card_${it.slug}" }) { item ->
+                                            FavoriteLeagueShowcaseCard(
                                                 item = item,
-                                                isFavorite = true,
                                                 onClick = { onLeagueClick(item) },
                                                 onToggleFavorite = { onToggleFavoriteLeague(item) }
                                             )
-                                            if (idx < favoriteItems.lastIndex) {
-                                                HorizontalDivider(
-                                                    color = BroadcastHairline,
-                                                    thickness = 0.5.dp,
-                                                    modifier = Modifier.padding(horizontal = 14.dp)
-                                                )
-                                            }
                                         }
                                     }
                                 }
@@ -501,64 +471,328 @@ fun LeaguesScreen(
                                 )
                             }
                         } else {
-                            items(groupedByCountry, key = { (country, _) -> "country_$country" }) { (country, items) ->
-                                Column(
-                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                            item(key = "world_directory_hdr") {
+                                StudioSectionHeader(
+                                    title = "Competitions Directory",
+                                    badge = "${filteredAll.size}",
+                                    accentColor = BroadcastCyan,
                                     modifier = Modifier
                                         .widthIn(max = 680.dp)
-                                        .fillMaxWidth()
-                                ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(horizontal = 4.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.SpaceBetween
-                                    ) {
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
-                                            Text(
-                                                text = LeagueDirectoryItem.countryFlagFor(country),
-                                                fontSize = 18.sp
-                                            )
-                                            Text(
-                                                text = country,
-                                                style = MaterialTheme.typography.titleSmall.copy(
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = BroadcastTextPrimary
-                                                )
-                                            )
-                                        }
-                                        Text(
-                                            text = "${items.size}",
-                                            style = MaterialTheme.typography.labelMedium.copy(
-                                                color = BroadcastTextTertiary,
-                                                fontFeatureSettings = "tnum"
-                                            )
-                                        )
-                                    }
-                                    PremiumGlassCard {
-                                        items.forEachIndexed { idx, league ->
-                                            LeagueDirectoryRow(
-                                                item = league,
-                                                isFavorite = isFav(league),
-                                                onClick = { onLeagueClick(league) },
-                                                onToggleFavorite = { onToggleFavoriteLeague(league) }
-                                            )
-                                            if (idx < items.lastIndex) {
-                                                HorizontalDivider(
-                                                    color = BroadcastHairline,
-                                                    thickness = 0.5.dp,
-                                                    modifier = Modifier.padding(horizontal = 14.dp)
-                                                )
-                                            }
-                                        }
-                                    }
+                                        .padding(top = 4.dp)
+                                )
+                            }
+                            items(groupedByCountry, key = { (country, _) -> "country_$country" }) { (country, items) ->
+                                var manualExpanded by rememberSaveable(country) { mutableStateOf<Boolean?>(null) }
+                                val isExpanded = if (trimmedQuery.isNotEmpty()) {
+                                    true
+                                } else {
+                                    manualExpanded ?: (groupedByCountry.indexOfFirst { it.first == country } < 3)
                                 }
+                                ExpandableCountryFolderCard(
+                                    country = country,
+                                    leagues = items,
+                                    isExpanded = isExpanded,
+                                    onToggleExpand = { manualExpanded = !isExpanded },
+                                    isFav = isFav,
+                                    onLeagueClick = onLeagueClick,
+                                    onToggleFavoriteLeague = onToggleFavoriteLeague,
+                                    modifier = Modifier.widthIn(max = 680.dp)
+                                )
                             }
                         }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FavoriteLeagueShowcaseCard(
+    item: LeagueDirectoryItem,
+    onClick: () -> Unit,
+    onToggleFavorite: () -> Unit
+) {
+    Surface(
+        onClick = onClick,
+        color = BroadcastSurface,
+        shape = RoundedCornerShape(18.dp),
+        border = glassSpecularBorder(accentColor = BroadcastAmber, width = 0.85.dp),
+        modifier = Modifier
+            .width(148.dp)
+            .testTag("league_row_${item.slug}")
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(BroadcastAmber.copy(alpha = 0.14f), BroadcastSurface)
+                    )
+                )
+                .padding(10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Box(modifier = Modifier.fillMaxWidth()) {
+                Box(
+                    modifier = Modifier
+                        .size(46.dp)
+                        .align(Alignment.Center)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(BroadcastElevated),
+                    contentAlignment = Alignment.Center
+                ) {
+                    LeagueLogoBadge(
+                        logoUrl = item.logoUrl,
+                        leagueName = item.name,
+                        size = 34.dp
+                    )
+                }
+                IconButton(
+                    onClick = onToggleFavorite,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .size(28.dp)
+                        .testTag("league_fav_${item.slug}")
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Star,
+                        contentDescription = stringResource(R.string.cd_remove_favorite_league),
+                        tint = BroadcastAmber,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
+            Text(
+                text = item.name,
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontWeight = FontWeight.Bold,
+                    color = BroadcastTextPrimary
+                ),
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = "${item.countryFlag} ${item.competitionTypeLabel}",
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 10.sp,
+                    color = BroadcastTextSecondary
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun LeagueDayGridCard(
+    item: LeagueDirectoryItem,
+    isFavorite: Boolean,
+    gameCount: Int,
+    hasLiveGames: Boolean,
+    onClick: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        onClick = onClick,
+        color = BroadcastSurface,
+        shape = RoundedCornerShape(18.dp),
+        border = glassSpecularBorder(
+            accentColor = if (hasLiveGames) BroadcastCoral else if (isFavorite) BroadcastAmber else BroadcastCyan.copy(alpha = 0.45f),
+            width = 0.85.dp
+        ),
+        modifier = modifier.testTag("league_row_${item.slug}")
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(BroadcastElevated),
+                    contentAlignment = Alignment.Center
+                ) {
+                    LeagueLogoBadge(
+                        logoUrl = item.logoUrl,
+                        leagueName = item.name,
+                        size = 30.dp
+                    )
+                }
+                IconButton(
+                    onClick = onToggleFavorite,
+                    modifier = Modifier
+                        .size(32.dp)
+                        .testTag("league_fav_${item.slug}")
+                ) {
+                    Icon(
+                        imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                        contentDescription = if (isFavorite) {
+                            stringResource(R.string.cd_remove_favorite_league)
+                        } else {
+                            stringResource(R.string.cd_add_favorite_league)
+                        },
+                        tint = if (isFavorite) BroadcastAmber else BroadcastTextTertiary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = item.name,
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = BroadcastTextPrimary
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = "${item.countryFlag} ${item.countrySection}",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontSize = 10.sp,
+                        color = BroadcastTextSecondary
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                modifier = Modifier.testTag("league_game_count_${item.slug}")
+            ) {
+                if (hasLiveGames) {
+                    Box(
+                        modifier = Modifier
+                            .size(7.dp)
+                            .clip(CircleShape)
+                            .background(BroadcastCoral)
+                            .testTag("league_live_dot_${item.slug}")
+                    )
+                }
+                Text(
+                    text = if (gameCount == 1) "1 game" else "$gameCount games",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        fontFeatureSettings = "tnum",
+                        color = if (hasLiveGames) BroadcastCoral else BroadcastCyanText
+                    ),
+                    maxLines = 1
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExpandableCountryFolderCard(
+    country: String,
+    leagues: List<LeagueDirectoryItem>,
+    isExpanded: Boolean,
+    onToggleExpand: () -> Unit,
+    isFav: (LeagueDirectoryItem) -> Boolean,
+    onLeagueClick: (LeagueDirectoryItem) -> Unit,
+    onToggleFavoriteLeague: (LeagueDirectoryItem) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val chevronRotation by animateFloatAsState(
+        targetValue = if (isExpanded) 0f else -180f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "country_folder_chevron"
+    )
+    PremiumGlassCard(
+        shape = RoundedCornerShape(18.dp),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onToggleExpand)
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = LeagueDirectoryItem.countryFlagFor(country),
+                    fontSize = 20.sp
+                )
+                Text(
+                    text = country,
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.ExtraBold,
+                        color = BroadcastTextPrimary
+                    )
+                )
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Surface(
+                    color = BroadcastElevated,
+                    shape = CircleShape,
+                    border = BorderStroke(0.6.dp, BroadcastHairline)
+                ) {
+                    Text(
+                        text = "${leagues.size}",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = BroadcastCyanText,
+                            fontWeight = FontWeight.Bold,
+                            fontFeatureSettings = "tnum"
+                        ),
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Filled.ExpandLess,
+                    contentDescription = if (isExpanded) "Collapse $country" else "Expand $country",
+                    tint = BroadcastTextTertiary,
+                    modifier = Modifier
+                        .size(20.dp)
+                        .graphicsLayer { rotationZ = chevronRotation }
+                )
+            }
+        }
+
+        AnimatedVisibility(
+            visible = isExpanded,
+            enter = expandVertically(tween(180)) + fadeIn(tween(160)),
+            exit = shrinkVertically(tween(150)) + fadeOut(tween(120))
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                HorizontalDivider(color = BroadcastHairline, thickness = 0.5.dp)
+                leagues.forEachIndexed { idx, league ->
+                    LeagueDirectoryRow(
+                        item = league,
+                        isFavorite = isFav(league),
+                        onClick = { onLeagueClick(league) },
+                        onToggleFavorite = { onToggleFavoriteLeague(league) }
+                    )
+                    if (idx < leagues.lastIndex) {
+                        HorizontalDivider(
+                            color = BroadcastHairline,
+                            thickness = 0.5.dp,
+                            modifier = Modifier.padding(horizontal = 14.dp)
+                        )
                     }
                 }
             }
@@ -577,18 +811,15 @@ private fun LeaguesDayFilterBar(
 ) {
     val filters = LeaguesDayFilter.entries
 
-    Surface(
-        color = BroadcastNavBar,
-        shape = CircleShape,
-        border = glassSpecularBorder(width = 0.85.dp),
+    Column(
         modifier = modifier
-            .height(44.dp)
+            .fillMaxWidth()
             .testTag("leagues_day_filter_bar")
     ) {
         BoxWithConstraints(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(4.dp)
+                .fillMaxWidth()
+                .height(40.dp)
         ) {
             val segmentWidth = maxWidth / filters.size
             val indicatorOffset by animateDpAsState(
@@ -600,19 +831,6 @@ private fun LeaguesDayFilterBar(
                 label = "leagues_filter_indicator"
             )
 
-            Box(
-                modifier = Modifier
-                    .offset(x = indicatorOffset)
-                    .width(segmentWidth)
-                    .fillMaxHeight()
-                    .clip(CircleShape)
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(BroadcastEmerald, BroadcastCyan.copy(alpha = 0.88f))
-                        )
-                    )
-            )
-
             Row(
                 modifier = Modifier.fillMaxSize(),
                 verticalAlignment = Alignment.CenterVertically
@@ -620,7 +838,7 @@ private fun LeaguesDayFilterBar(
                 filters.forEach { filter ->
                     val selected = filter == selectedFilter
                     val textColor by animateColorAsState(
-                        targetValue = if (selected) BroadcastOnAccent else BroadcastTextSecondary,
+                        targetValue = if (selected) BroadcastTextPrimary else BroadcastTextTertiary,
                         animationSpec = tween(160),
                         label = "leagues_filter_text_${filter.name}"
                     )
@@ -633,7 +851,6 @@ private fun LeaguesDayFilterBar(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(CircleShape)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
@@ -647,7 +864,7 @@ private fun LeaguesDayFilterBar(
                             text = stringResource(filter.labelRes),
                             style = MaterialTheme.typography.labelLarge.copy(
                                 fontSize = 12.5.sp,
-                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold,
+                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
                                 color = textColor
                             ),
                             maxLines = 1
@@ -658,9 +875,9 @@ private fun LeaguesDayFilterBar(
                                 text = "$count",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontSize = 10.sp,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     fontFeatureSettings = "tnum",
-                                    color = if (selected) BroadcastOnAccent.copy(alpha = 0.88f) else BroadcastTextTertiary
+                                    color = if (selected) BroadcastCyanText else BroadcastTextTertiary
                                 ),
                                 maxLines = 1
                             )
@@ -669,12 +886,33 @@ private fun LeaguesDayFilterBar(
                             Spacer(modifier = Modifier.width(4.dp))
                             PulsingLiveDot(
                                 size = 5.5.dp,
-                                color = if (selected) BroadcastOnAccent else BroadcastCoral
+                                color = BroadcastCoral
                             )
                         }
                     }
                 }
             }
+
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(BroadcastHairline.copy(alpha = 0.55f))
+            )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .offset(x = indicatorOffset + (segmentWidth * 0.16f))
+                    .width(segmentWidth * 0.68f)
+                    .height(3.dp)
+                    .clip(CircleShape)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(BroadcastEmerald, BroadcastCyan)
+                        )
+                    )
+            )
         }
     }
 }

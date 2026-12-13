@@ -51,7 +51,7 @@ class MainActivity : ComponentActivity() {
                     statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
                     navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
                 )
-                window.decorView.setBackgroundColor(0xFF080D1A.toInt())
+                window.decorView.setBackgroundColor(0xFF03060F.toInt())
             }
 
             SportSkyTheme {
