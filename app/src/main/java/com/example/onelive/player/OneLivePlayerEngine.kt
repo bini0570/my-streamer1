@@ -7,6 +7,7 @@ import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
@@ -16,6 +17,7 @@ import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
+import androidx.media3.extractor.DefaultExtractorsFactory
 import com.example.onelive.data.ChannelEntity
 import com.example.onelive.data.PreferredEngine
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +28,7 @@ import org.videolan.libvlc.LibVLC
 import org.videolan.libvlc.Media
 import org.videolan.libvlc.MediaPlayer as VlcMediaPlayer
 import org.videolan.libvlc.util.VLCVideoLayout
+import java.util.Locale
 
 enum class VideoEngine { EXO, VLC }
 
@@ -39,17 +42,8 @@ sealed interface PlayerUiState {
     data object Idle : PlayerUiState
     data object Buffering : PlayerUiState
     data class Playing(val isPaused: Boolean) : PlayerUiState
-    data class Error(val message: String) : PlayerUiState
+    data class Error(val message: String, val isWebFeed: Boolean = false) : PlayerUiState
 }
-
-data class MiniPlayerSession(
-    val channelId: String,
-    val matchId: String? = null,
-    val title: String,
-    val subtitle: String,
-    val logoUrl: String? = null,
-    val isLive: Boolean = true
-)
 
 @OptIn(UnstableApi::class)
 class OneLivePlayerEngine(
@@ -90,13 +84,17 @@ class OneLivePlayerEngine(
     private val _aspectMode = MutableStateFlow(AspectMode.FIT)
     val aspectMode: StateFlow<AspectMode> = _aspectMode.asStateFlow()
 
+    private val _activeChannel = MutableStateFlow<ChannelEntity?>(null)
+    val activeChannel: StateFlow<ChannelEntity?> = _activeChannel.asStateFlow()
+
+    private val _activeSubtitle = MutableStateFlow<String?>(null)
+    val activeSubtitle: StateFlow<String?> = _activeSubtitle.asStateFlow()
+
     private var libVlc: LibVLC? = null
     private var vlcPlayer: VlcMediaPlayer? = null
     private var vlcLayoutRef: VLCVideoLayout? = null
-    private var currentChannel: ChannelEntity? = null
     private var currentDataSaver: Boolean = false
     private var triedFallbackForCurrent: Boolean = false
-    private var isPausedState: Boolean = false
 
     private val exoListener = object : Player.Listener {
         override fun onPlaybackStateChanged(playbackState: Int) {
@@ -105,7 +103,7 @@ class OneLivePlayerEngine(
                 Player.STATE_BUFFERING -> _state.value = PlayerUiState.Buffering
                 Player.STATE_READY -> {
                     _state.value = PlayerUiState.Playing(isPaused = !exoPlayer.playWhenReady)
-                    currentChannel?.let { onChannelOffline(it.id, false) }
+                    _activeChannel.value?.let { onChannelOffline(it.id, false) }
                 }
                 Player.STATE_ENDED -> _state.value = PlayerUiState.Error("Stream ended")
                 Player.STATE_IDLE -> Unit
@@ -115,14 +113,13 @@ class OneLivePlayerEngine(
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             if (_activeEngine.value != VideoEngine.EXO) return
             if (exoPlayer.playbackState == Player.STATE_READY) {
-                isPausedState = !exoPlayer.playWhenReady
-                _state.value = PlayerUiState.Playing(isPaused = isPausedState)
+                _state.value = PlayerUiState.Playing(isPaused = !exoPlayer.playWhenReady)
             }
         }
 
         override fun onPlayerError(error: PlaybackException) {
             if (_activeEngine.value != VideoEngine.EXO) return
-            val ch = currentChannel
+            val ch = _activeChannel.value
             if (ch != null && !triedFallbackForCurrent) {
                 triedFallbackForCurrent = true
                 playWithVlc(ch)
@@ -137,9 +134,7 @@ class OneLivePlayerEngine(
         exoPlayer.addListener(exoListener)
     }
 
-    fun hasActiveSession(): Boolean {
-        return currentChannel != null && _state.value !is PlayerUiState.Idle && _state.value !is PlayerUiState.Error
-    }
+    fun hasActiveSession(): Boolean = _activeChannel.value != null
 
     fun attachVlcLayout(layout: VLCVideoLayout?) {
         vlcLayoutRef = layout
@@ -169,28 +164,41 @@ class OneLivePlayerEngine(
     }
 
     fun cycleAspectMode() {
-        val next = when (_aspectMode.value) {
+        _aspectMode.value = when (_aspectMode.value) {
             AspectMode.FIT -> AspectMode.FILL
             AspectMode.FILL -> AspectMode.RATIO_16_9
             AspectMode.RATIO_16_9 -> AspectMode.FIT
         }
-        _aspectMode.value = next
     }
 
     fun playChannel(
         channel: ChannelEntity,
+        subtitle: String?,
         preferredEngine: PreferredEngine,
         dataSaver: Boolean,
         forceRestart: Boolean = false
     ) {
-        if (!forceRestart && currentChannel?.id == channel.id && hasActiveSession()) {
+        if (channel.isWebFeed) {
+            stopEnginesOnly()
+            _activeChannel.value = channel
+            _activeSubtitle.value = subtitle
+            _state.value = PlayerUiState.Error(
+                message = "This channel links to a web page (YouTube/Dailymotion).",
+                isWebFeed = true
+            )
+            return
+        }
+
+        if (!forceRestart && _activeChannel.value?.id == channel.id && _state.value !is PlayerUiState.Error) {
+            _activeSubtitle.value = subtitle
             applyDataSaver(dataSaver)
             return
         }
-        currentChannel = channel
+
+        _activeChannel.value = channel
+        _activeSubtitle.value = subtitle
         currentDataSaver = dataSaver
         triedFallbackForCurrent = false
-        isPausedState = false
         applyDataSaver(dataSaver)
 
         val useVlc = when (preferredEngine) {
@@ -207,7 +215,8 @@ class OneLivePlayerEngine(
     }
 
     fun switchEngine() {
-        val ch = currentChannel ?: return
+        val ch = _activeChannel.value ?: return
+        if (ch.isWebFeed) return
         triedFallbackForCurrent = true
         if (_activeEngine.value == VideoEngine.EXO) {
             playWithVlc(ch)
@@ -217,9 +226,10 @@ class OneLivePlayerEngine(
     }
 
     fun retry() {
-        val ch = currentChannel ?: return
+        val ch = _activeChannel.value ?: return
         playChannel(
             channel = ch,
+            subtitle = _activeSubtitle.value,
             preferredEngine = if (_activeEngine.value == VideoEngine.VLC) PreferredEngine.VLC else PreferredEngine.EXO,
             dataSaver = currentDataSaver,
             forceRestart = true
@@ -230,28 +240,23 @@ class OneLivePlayerEngine(
         if (_activeEngine.value == VideoEngine.EXO) {
             val nextPlay = !exoPlayer.playWhenReady
             exoPlayer.playWhenReady = nextPlay
-            isPausedState = !nextPlay
-            _state.value = PlayerUiState.Playing(isPaused = isPausedState)
+            _state.value = PlayerUiState.Playing(isPaused = !nextPlay)
         } else {
             val vp = vlcPlayer ?: return
             if (vp.isPlaying) {
                 vp.pause()
-                isPausedState = true
                 _state.value = PlayerUiState.Playing(isPaused = true)
             } else {
                 vp.play()
-                isPausedState = false
                 _state.value = PlayerUiState.Playing(isPaused = false)
             }
         }
     }
 
     fun stopPlayback() {
-        currentChannel = null
-        exoPlayer.stop()
-        exoPlayer.clearMediaItems()
-        vlcPlayer?.stop()
-        vlcLayoutRef?.visibility = View.GONE
+        _activeChannel.value = null
+        _activeSubtitle.value = null
+        stopEnginesOnly()
         _state.value = PlayerUiState.Idle
     }
 
@@ -266,6 +271,13 @@ class OneLivePlayerEngine(
         libVlc = null
     }
 
+    private fun stopEnginesOnly() {
+        exoPlayer.stop()
+        exoPlayer.clearMediaItems()
+        runCatching { vlcPlayer?.stop() }
+        vlcLayoutRef?.visibility = View.GONE
+    }
+
     private fun playWithExo(channel: ChannelEntity) {
         stopVlcOnly()
         _activeEngine.value = VideoEngine.EXO
@@ -276,9 +288,19 @@ class OneLivePlayerEngine(
 
         val dataSourceFactory = OkHttpDataSource.Factory(httpClient)
             .setDefaultRequestProperties(headers)
-        val mediaSourceFactory = DefaultMediaSourceFactory(dataSourceFactory)
+        val extractorsFactory = DefaultExtractorsFactory().setConstantBitrateSeekingEnabled(true)
+        val mediaSourceFactory = DefaultMediaSourceFactory(dataSourceFactory, extractorsFactory)
 
-        exoPlayer.setMediaSource(mediaSourceFactory.createMediaSource(MediaItem.fromUri(Uri.parse(channel.streamUrl))))
+        val lowerUrl = channel.streamUrl.lowercase(Locale.US)
+        val itemBuilder = MediaItem.Builder().setUri(Uri.parse(channel.streamUrl))
+        when {
+            lowerUrl.contains(".m3u8") || lowerUrl.contains("/hls/") ->
+                itemBuilder.setMimeType(MimeTypes.APPLICATION_M3U8)
+            lowerUrl.contains(".mpd") ->
+                itemBuilder.setMimeType(MimeTypes.APPLICATION_MPD)
+        }
+
+        exoPlayer.setMediaSource(mediaSourceFactory.createMediaSource(itemBuilder.build()))
         exoPlayer.playWhenReady = true
         exoPlayer.prepare()
     }
@@ -306,16 +328,14 @@ class OneLivePlayerEngine(
                     VlcMediaPlayer.Event.Opening,
                     VlcMediaPlayer.Event.Buffering -> _state.value = PlayerUiState.Buffering
                     VlcMediaPlayer.Event.Playing -> {
-                        isPausedState = false
                         _state.value = PlayerUiState.Playing(isPaused = false)
-                        currentChannel?.let { onChannelOffline(it.id, false) }
+                        _activeChannel.value?.let { onChannelOffline(it.id, false) }
                     }
                     VlcMediaPlayer.Event.Paused -> {
-                        isPausedState = true
                         _state.value = PlayerUiState.Playing(isPaused = true)
                     }
                     VlcMediaPlayer.Event.EncounteredError -> {
-                        val ch = currentChannel
+                        val ch = _activeChannel.value
                         if (ch != null && !triedFallbackForCurrent) {
                             triedFallbackForCurrent = true
                             playWithExo(ch)

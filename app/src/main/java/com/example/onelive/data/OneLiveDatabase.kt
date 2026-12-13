@@ -32,10 +32,11 @@ interface ChannelDao {
         """
         SELECT * FROM channels
         WHERE (:includeBuiltIn = 1 OR playlistId != '${PlaylistEntity.BUILT_IN_ID}')
+          AND (:hideWebFeeds = 0 OR isWebFeed = 0)
         ORDER BY isFavorite DESC, isOffline ASC, sortOrder ASC, name COLLATE NOCASE ASC
         """
     )
-    fun observeChannels(includeBuiltIn: Boolean): Flow<List<ChannelEntity>>
+    fun observeChannels(includeBuiltIn: Boolean, hideWebFeeds: Boolean): Flow<List<ChannelEntity>>
 
     @Query("SELECT id FROM channels WHERE isFavorite = 1")
     suspend fun getFavoriteChannelIds(): List<String>
@@ -63,7 +64,7 @@ interface ChannelDao {
 
 @Database(
     entities = [PlaylistEntity::class, ChannelEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class OneLiveDatabase : RoomDatabase() {

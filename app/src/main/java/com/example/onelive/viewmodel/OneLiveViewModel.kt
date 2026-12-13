@@ -14,6 +14,8 @@ import com.example.onelive.data.PreferredEngine
 import com.example.onelive.sports.EspnSportsClient
 import com.example.onelive.sports.LeagueItem
 import com.example.onelive.sports.LiveMatch
+import com.example.onelive.sports.MatchCenterData
+import com.example.onelive.sports.MatchStatus
 import com.example.onelive.sports.MatchesFeed
 import com.example.onelive.sports.SmartChannelMatcher
 import com.example.onelive.sports.StandingRow
@@ -24,6 +26,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -61,8 +64,11 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val channels: StateFlow<List<ChannelEntity>> = preferences
-        .map { it.showBuiltInPlaylist }
-        .flatMapLatest { includeBuiltIn -> playlistRepo.observeChannels(includeBuiltIn) }
+        .map { it.showBuiltInPlaylist to it.hideWebFeeds }
+        .distinctUntilChanged()
+        .flatMapLatest { (includeBuiltIn, hideWebFeeds) ->
+            playlistRepo.observeChannels(includeBuiltIn, hideWebFeeds)
+        }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     private val _matchesFeed = MutableStateFlow(MatchesFeed(isLoading = true))
@@ -76,6 +82,15 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
 
     private val _isLoadingStandings = MutableStateFlow(false)
     val isLoadingStandings: StateFlow<Boolean> = _isLoadingStandings.asStateFlow()
+
+    private val _selectedMatch = MutableStateFlow<LiveMatch?>(null)
+    val selectedMatch: StateFlow<LiveMatch?> = _selectedMatch.asStateFlow()
+
+    private val _matchCenterData = MutableStateFlow<MatchCenterData?>(null)
+    val matchCenterData: StateFlow<MatchCenterData?> = _matchCenterData.asStateFlow()
+
+    private val _isLoadingMatchCenter = MutableStateFlow(false)
+    val isLoadingMatchCenter: StateFlow<Boolean> = _isLoadingMatchCenter.asStateFlow()
 
     private val _importState = MutableStateFlow<PlaylistImportUiState>(PlaylistImportUiState.Idle)
     val importState: StateFlow<PlaylistImportUiState> = _importState.asStateFlow()
@@ -94,7 +109,7 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
             val labels = HashMap<String, String>()
             for ((matchId, chList) in matchedMap) {
                 val m = byId[matchId] ?: continue
-                val prefix = if (m.status == com.example.onelive.sports.MatchStatus.LIVE) "LIVE · " else ""
+                val prefix = if (m.status == MatchStatus.LIVE) "LIVE · " else ""
                 val title = "$prefix${m.home.shortName} vs ${m.away.shortName}"
                 for (ch in chList) {
                     labels.putIfAbsent(ch.id, title)
@@ -110,7 +125,9 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
             playlistRepo.ensureBuiltInPlaylistLoaded()
         }
         viewModelScope.launch {
-            _worldLeagues.value = sportsClient.fetchWorldLeagues()
+            val leagues = sportsClient.fetchWorldLeagues()
+            _worldLeagues.value = leagues
+            leagues.firstOrNull()?.let { loadStandings(it.slug) }
         }
         refreshSports()
     }
@@ -120,6 +137,21 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
             _matchesFeed.value = _matchesFeed.value.copy(isLoading = true, error = null)
             _matchesFeed.value = sportsClient.fetchMatchesFeed()
         }
+    }
+
+    fun openMatchCenter(match: LiveMatch) {
+        _selectedMatch.value = match
+        _matchCenterData.value = null
+        _isLoadingMatchCenter.value = true
+        viewModelScope.launch {
+            _matchCenterData.value = sportsClient.fetchMatchSummary(match)
+            _isLoadingMatchCenter.value = false
+        }
+    }
+
+    fun closeMatchCenter() {
+        _selectedMatch.value = null
+        _matchCenterData.value = null
     }
 
     fun toggleChannelFavorite(channel: ChannelEntity) {
@@ -164,8 +196,8 @@ class OneLiveViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch { prefsRepo.setShowBuiltInPlaylist(show) }
     }
 
-    fun setAutoPlayNext(enabled: Boolean) {
-        viewModelScope.launch { prefsRepo.setAutoPlayNext(enabled) }
+    fun setHideWebFeeds(hide: Boolean) {
+        viewModelScope.launch { prefsRepo.setHideWebFeeds(hide) }
     }
 
     fun togglePinnedLeague(name: String) {

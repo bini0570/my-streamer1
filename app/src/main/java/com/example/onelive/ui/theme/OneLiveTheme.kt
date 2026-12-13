@@ -1,45 +1,39 @@
 package com.example.onelive.ui.theme
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 
-// OneLive Fast Studio IPTV Deck Palette
-val DeckBackground = Color(0xFF090C10)
-val DeckSurface = Color(0xFF12171E)
-val DeckElevated = Color(0xFF1A212B)
-val DeckCardTint = Color(0xFF151C25)
-val DeckBorder = Color(0xFF263140)
-val DeckBorderBright = Color(0xFF36465C)
+// OneLive Crisp Pearl-White Editorial + Vermilion Broadcast Palette
+val PearlCanvas = Color(0xFFF6F7F9)
+val PaperWhite = Color(0xFFFFFFFF)
+val SoftSlateRail = Color(0xFFEDF0F5)
+val HairlineGray = Color(0xFFE2E6ED)
 
-val CobaltPrimary = Color(0xFF2979FF)
-val CobaltGlow = Color(0xFF5393FF)
-val CobaltSoftBg = Color(0xFF122342)
+val CharcoalStage = Color(0xFF0A0B0E)
+val CharcoalPanel = Color(0xFF151820)
 
-val SignalEmerald = Color(0xFF00E676)
-val SignalEmeraldDeep = Color(0xFF0A2E1F)
-val LiveCrimson = Color(0xFFFF3B5C)
-val StarAmber = Color(0xFFFFB300)
+val VermilionRed = Color(0xFFE11D48)
+val VermilionSoft = Color(0xFFFFE4EA)
+val EmeraldLive = Color(0xFF059669)
+val EmeraldSoft = Color(0xFFD1FAE5)
+val CobaltAccent = Color(0xFF2563EB)
+val AmberGold = Color(0xFFD97706)
 
-val TextPrimary = Color(0xFFF3F6FA)
-val TextSecondary = Color(0xFF9BA8B8)
-val TextMuted = Color(0xFF667486)
+val InkPrimary = Color(0xFF111827)
+val InkSecondary = Color(0xFF4B5563)
+val InkMuted = Color(0xFF9CA3AF)
 
 val InterFontFamily = FontFamily(
     Font(R.font.inter, FontWeight.Normal),
@@ -48,114 +42,97 @@ val InterFontFamily = FontFamily(
     Font(R.font.inter, FontWeight.Bold)
 )
 
-private val OneLiveColorScheme = darkColorScheme(
-    primary = CobaltPrimary,
+private val OneLiveLightScheme = lightColorScheme(
+    primary = VermilionRed,
     onPrimary = Color.White,
-    primaryContainer = CobaltSoftBg,
-    onPrimaryContainer = CobaltGlow,
-    secondary = SignalEmerald,
-    onSecondary = Color(0xFF03140B),
-    secondaryContainer = SignalEmeraldDeep,
-    onSecondaryContainer = SignalEmerald,
-    tertiary = StarAmber,
-    onTertiary = Color(0xFF1A1200),
-    background = DeckBackground,
-    onBackground = TextPrimary,
-    surface = DeckSurface,
-    onSurface = TextPrimary,
-    surfaceVariant = DeckElevated,
-    onSurfaceVariant = TextSecondary,
-    outline = DeckBorder,
-    error = LiveCrimson,
+    primaryContainer = VermilionSoft,
+    onPrimaryContainer = VermilionRed,
+    secondary = EmeraldLive,
+    onSecondary = Color.White,
+    secondaryContainer = EmeraldSoft,
+    onSecondaryContainer = EmeraldLive,
+    tertiary = CobaltAccent,
+    onTertiary = Color.White,
+    background = PearlCanvas,
+    onBackground = InkPrimary,
+    surface = PaperWhite,
+    onSurface = InkPrimary,
+    surfaceVariant = SoftSlateRail,
+    onSurfaceVariant = InkSecondary,
+    outline = HairlineGray,
+    error = VermilionRed,
     onError = Color.White
 )
 
-private val OneLiveTypography = Typography(
+private val EditorialTypography = Typography(
     headlineSmall = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Bold,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        color = TextPrimary
+        fontSize = 21.sp,
+        lineHeight = 26.sp,
+        color = InkPrimary
     ),
     titleLarge = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 18.sp,
-        lineHeight = 24.sp,
-        color = TextPrimary
+        lineHeight = 23.sp,
+        color = InkPrimary
     ),
     titleMedium = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 15.sp,
         lineHeight = 20.sp,
-        color = TextPrimary
+        color = InkPrimary
     ),
     bodyMedium = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
-        lineHeight = 20.sp,
-        color = TextPrimary
+        lineHeight = 19.sp,
+        color = InkPrimary
     ),
     bodySmall = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        color = TextSecondary
+        color = InkSecondary
     ),
     labelLarge = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 13.sp,
-        lineHeight = 18.sp
+        lineHeight = 17.sp
     ),
     labelMedium = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 11.5.sp,
-        lineHeight = 16.sp
+        lineHeight = 15.sp
     ),
     labelSmall = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 10.sp,
-        lineHeight = 14.sp
+        lineHeight = 13.sp
     )
 )
 
-private val OneLiveShapes = Shapes(
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(18.dp),
-    extraLarge = RoundedCornerShape(24.dp)
-)
-
-fun deckBorder(accent: Color? = null, width: Dp = 1.dp): BorderStroke {
-    return BorderStroke(
-        width = width,
-        color = accent?.copy(alpha = 0.55f) ?: DeckBorder
-    )
-}
-
-fun Modifier.oneLiveDeckBackdrop(): Modifier = this.background(
-    Brush.verticalGradient(
-        colors = listOf(
-            Color(0xFF0D131C),
-            DeckBackground,
-            DeckBackground
-        )
-    )
+private val EditorialShapes = Shapes(
+    small = RoundedCornerShape(6.dp),
+    medium = RoundedCornerShape(10.dp),
+    large = RoundedCornerShape(14.dp),
+    extraLarge = RoundedCornerShape(18.dp)
 )
 
 @Composable
 fun OneLiveTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = OneLiveColorScheme,
-        typography = OneLiveTypography,
-        shapes = OneLiveShapes,
+        colorScheme = OneLiveLightScheme,
+        typography = EditorialTypography,
+        shapes = EditorialShapes,
         content = content
     )
 }

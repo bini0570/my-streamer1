@@ -2,8 +2,8 @@ package com.example.onelive.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import kotlinx.serialization.json.Json
 import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 @Entity(tableName = "playlists")
 data class PlaylistEntity(
@@ -32,6 +32,7 @@ data class ChannelEntity(
     val tvgName: String,
     val brandTag: String,
     val headersJson: String,
+    val isWebFeed: Boolean = false,
     val isFavorite: Boolean = false,
     val isOffline: Boolean = false,
     val sortOrder: Int = 0

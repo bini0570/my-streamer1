@@ -3,10 +3,10 @@ package com.example.onelive.sports
 enum class MatchStatus { LIVE, UPCOMING, FINISHED }
 
 enum class MatchDayTab(val label: String) {
-    LIVE("Live"),
+    YESTERDAY("Yesterday"),
     TODAY("Today"),
-    TOMORROW("Tomorrow"),
-    YESTERDAY("Yesterday")
+    LIVE("Live"),
+    TOMORROW("Tomorrow")
 }
 
 data class TeamSide(
@@ -43,8 +43,45 @@ data class StandingRow(
     val teamName: String,
     val teamLogoUrl: String?,
     val played: Int,
+    val wins: Int,
+    val draws: Int,
+    val losses: Int,
     val goalDiff: Int,
     val points: Int
+)
+
+data class MatchStatRow(
+    val label: String,
+    val homeValue: String,
+    val awayValue: String,
+    val homeRatio: Float
+)
+
+data class MatchEventDetail(
+    val clock: String,
+    val title: String,
+    val isHome: Boolean,
+    val isGoal: Boolean,
+    val isRedCard: Boolean
+)
+
+data class LineupPlayer(
+    val name: String,
+    val jersey: String,
+    val position: String,
+    val starter: Boolean,
+    val subbedIn: Boolean,
+    val subbedOut: Boolean
+)
+
+data class MatchCenterData(
+    val matchId: String,
+    val stadium: String?,
+    val broadcasts: List<String>,
+    val stats: List<MatchStatRow>,
+    val events: List<MatchEventDetail>,
+    val homeLineup: List<LineupPlayer>,
+    val awayLineup: List<LineupPlayer>
 )
 
 data class MatchesFeed(

@@ -17,7 +17,7 @@ sealed interface PlaylistImportResult {
 
 class PlaylistRepository(
     context: Context,
-    private val database: OneLiveDatabase,
+    database: OneLiveDatabase,
     private val httpClient: OkHttpClient
 ) {
     private val appContext = context.applicationContext
@@ -27,8 +27,8 @@ class PlaylistRepository(
 
     fun observePlaylists(): Flow<List<PlaylistEntity>> = playlistDao.observePlaylists()
 
-    fun observeChannels(includeBuiltIn: Boolean): Flow<List<ChannelEntity>> =
-        channelDao.observeChannels(includeBuiltIn)
+    fun observeChannels(includeBuiltIn: Boolean, hideWebFeeds: Boolean): Flow<List<ChannelEntity>> =
+        channelDao.observeChannels(includeBuiltIn, hideWebFeeds)
 
     suspend fun ensureBuiltInPlaylistLoaded() = withContext(Dispatchers.IO) {
         seedMutex.withLock {
@@ -54,6 +54,7 @@ class PlaylistRepository(
                     tvgName = p.tvgName,
                     brandTag = p.brandTag,
                     headersJson = ChannelEntity.encodeHeaders(p.headersMap),
+                    isWebFeed = p.isWebFeed,
                     isFavorite = p.id in existingFavs,
                     sortOrder = idx
                 )
@@ -113,7 +114,8 @@ class PlaylistRepository(
                     tvgId = "",
                     tvgName = singleName,
                     headersMap = emptyMap(),
-                    brandTag = M3uParser.detectNetworkBrand(singleName, "")
+                    brandTag = M3uParser.detectNetworkBrand(singleName, ""),
+                    isWebFeed = M3uParser.isWebPageFeedUrl(url)
                 )
             )
         } else {
@@ -138,6 +140,7 @@ class PlaylistRepository(
                 tvgName = p.tvgName,
                 brandTag = p.brandTag,
                 headersJson = ChannelEntity.encodeHeaders(p.headersMap),
+                isWebFeed = p.isWebFeed,
                 isFavorite = p.id in existingFavs,
                 sortOrder = idx
             )

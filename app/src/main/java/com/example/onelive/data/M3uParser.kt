@@ -13,11 +13,20 @@ data class ParsedM3uChannel(
     val tvgId: String,
     val tvgName: String,
     val headersMap: Map<String, String>,
-    val brandTag: String
+    val brandTag: String,
+    val isWebFeed: Boolean
 )
 
 object M3uParser {
     private val attrRegex = Regex("""([a-zA-Z0-9_-]+)="([^"]*)"""")
+
+    fun isWebPageFeedUrl(url: String): Boolean {
+        val lower = url.lowercase(Locale.US)
+        return lower.contains("dailymotion.com/") ||
+            lower.contains("youtube.com/") ||
+            lower.contains("youtu.be/") ||
+            lower.contains("twitch.tv/")
+    }
 
     fun parse(content: String, playlistId: String): List<ParsedM3uChannel> {
         val result = ArrayList<ParsedM3uChannel>(512)
@@ -112,7 +121,8 @@ object M3uParser {
                                 tvgId = pendingTvgId,
                                 tvgName = pendingTvgName.ifBlank { channelName },
                                 headersMap = mergedHeaders,
-                                brandTag = detectNetworkBrand(channelName, pendingCountry)
+                                brandTag = detectNetworkBrand(channelName, pendingCountry),
+                                isWebFeed = isWebPageFeedUrl(cleanUrl)
                             )
                         }
                     }
@@ -169,7 +179,7 @@ object M3uParser {
             return explicitGroup
         }
         val brand = detectNetworkBrand(name, country)
-        if (brand != "General Sports") return brand
+        if (brand != "Sports World") return brand
         if (country.isNotBlank()) return "Region · $country"
         return explicitGroup.ifBlank { "Live TV" }
     }
@@ -195,11 +205,14 @@ object M3uParser {
                 lower.contains("madrid") || lower.contains("barça") || lower.contains("chelsea") ||
                 lower.contains("arsenal") || lower.contains("inter") || lower.contains("milan") ||
                 lower.contains("liverpool") || lower.contains("benfica") || lower.contains("porto")) -> "Club TV"
-            countryCode == "US" -> "USA Sports"
-            countryCode in setOf("GB", "UK", "IE") -> "UK & Ireland"
-            countryCode in setOf("ES", "IT", "DE", "FR", "PT", "NL") -> "Europe TV"
-            countryCode in setOf("SA", "AE", "QA", "EG", "MA", "KW", "BH") -> "MENA & Arabic"
-            else -> "General Sports"
+            countryCode == "US" -> "USA"
+            countryCode in setOf("GB", "UK", "IE") -> "UK & IE"
+            countryCode == "IT" -> "Italy"
+            countryCode == "ES" -> "Spain"
+            countryCode == "FR" -> "France"
+            countryCode == "DE" -> "Germany"
+            countryCode in setOf("SA", "AE", "QA", "EG", "MA", "KW", "BH") -> "MENA"
+            else -> "Sports World"
         }
     }
 

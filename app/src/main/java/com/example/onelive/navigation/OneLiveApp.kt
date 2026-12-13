@@ -1,94 +1,89 @@
 package com.example.onelive.navigation
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SportsSoccer
-import androidx.compose.material.icons.outlined.EmojiEvents
-import androidx.compose.material.icons.outlined.LiveTv
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.SportsSoccer
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
-import com.example.onelive.player.MiniPlayerSession
 import com.example.onelive.player.OneLivePlayerEngine
-import com.example.onelive.player.OneLivePlayerScreen
-import com.example.onelive.ui.components.PersistentMiniPlayer
-import com.example.onelive.ui.screens.LeaguesDeckScreen
-import com.example.onelive.ui.screens.LiveTvDeckScreen
-import com.example.onelive.ui.screens.MatchesDeckScreen
-import com.example.onelive.ui.screens.SettingsDeckScreen
-import com.example.onelive.ui.theme.CobaltPrimary
-import com.example.onelive.ui.theme.DeckBorder
-import com.example.onelive.ui.theme.DeckSurface
-import com.example.onelive.ui.theme.TextMuted
-import com.example.onelive.ui.theme.deckBorder
-import com.example.onelive.ui.theme.oneLiveDeckBackdrop
+import com.example.onelive.player.OneLiveVideoStage
+import com.example.onelive.ui.components.LivePulseDot
+import com.example.onelive.ui.screens.ChannelsSplitScreen
+import com.example.onelive.ui.screens.LeaguesTableScreen
+import com.example.onelive.ui.screens.MatchCenterScreen
+import com.example.onelive.ui.screens.MatchesEditorialScreen
+import com.example.onelive.ui.screens.SettingsListScreen
+import com.example.onelive.ui.theme.CharcoalPanel
+import com.example.onelive.ui.theme.HairlineGray
+import com.example.onelive.ui.theme.InkMuted
+import com.example.onelive.ui.theme.InkPrimary
+import com.example.onelive.ui.theme.InkSecondary
+import com.example.onelive.ui.theme.PaperWhite
+import com.example.onelive.ui.theme.PearlCanvas
+import com.example.onelive.ui.theme.VermilionRed
+import com.example.onelive.ui.theme.VermilionSoft
 import com.example.onelive.viewmodel.OneLiveViewModel
-import kotlinx.serialization.Serializable
+import kotlinx.coroutines.launch
 
-@Serializable data object TvRoute
-@Serializable data object MatchesRoute
-@Serializable data object LeaguesRoute
-@Serializable data object SettingsRoute
-@Serializable data class PlayerRoute(
-    val channelId: String,
-    val matchId: String? = null,
-    val subtitle: String? = null
-)
-
-internal enum class OneLiveTab(
-    val label: String,
-    val selectedIcon: ImageVector,
-    val unselectedIcon: ImageVector,
+internal enum class OneLiveSection(
+    val title: String,
+    val icon: ImageVector,
     val testTag: String
 ) {
-    TV("Live TV", Icons.Filled.LiveTv, Icons.Outlined.LiveTv, "nav_tv"),
-    MATCHES("Matches", Icons.Filled.SportsSoccer, Icons.Outlined.SportsSoccer, "nav_matches"),
-    LEAGUES("Leagues", Icons.Filled.EmojiEvents, Icons.Outlined.EmojiEvents, "nav_leagues"),
-    SETTINGS("Settings", Icons.Filled.Settings, Icons.Outlined.Settings, "nav_settings")
+    TV("Live TV", Icons.Filled.LiveTv, "section_tv"),
+    SPORTS("Sports", Icons.Filled.SportsSoccer, "section_sports"),
+    TABLES("Tables", Icons.Filled.EmojiEvents, "section_tables"),
+    SETTINGS("Settings", Icons.Filled.Settings, "section_settings")
 }
 
 @Composable
@@ -97,9 +92,10 @@ fun OneLiveApp(
     isInPipMode: Boolean,
     onEnterPip: () -> Unit
 ) {
-    val navController = rememberNavController()
-    val backStackEntry by navController.currentBackStackEntryAsState()
-    val destination = backStackEntry?.destination
+    val scope = rememberCoroutineScope()
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
+    var currentSection by rememberSaveable { mutableStateOf(OneLiveSection.TV) }
+    var isFullscreen by remember { mutableStateOf(false) }
 
     val preferences by viewModel.preferences.collectAsState()
     val channels by viewModel.channels.collectAsState()
@@ -108,6 +104,9 @@ fun OneLiveApp(
     val worldLeagues by viewModel.worldLeagues.collectAsState()
     val standingsRows by viewModel.standingsRows.collectAsState()
     val isLoadingStandings by viewModel.isLoadingStandings.collectAsState()
+    val selectedMatch by viewModel.selectedMatch.collectAsState()
+    val matchCenterData by viewModel.matchCenterData.collectAsState()
+    val isLoadingMatchCenter by viewModel.isLoadingMatchCenter.collectAsState()
     val importState by viewModel.importState.collectAsState()
     val matchedChannelsByMatchId by viewModel.matchedChannelsByMatchId.collectAsState()
     val matchLabelsByChannelId by viewModel.matchLabelsByChannelId.collectAsState()
@@ -124,163 +123,227 @@ fun OneLiveApp(
         onDispose { sharedPlayer.release() }
     }
 
-    val playerState by sharedPlayer.state.collectAsState()
-    val activeEngine by sharedPlayer.activeEngine.collectAsState()
-    var miniSession by remember { mutableStateOf<MiniPlayerSession?>(null) }
-    var isFullscreen by remember { mutableStateOf(false) }
+    val activeChannel by sharedPlayer.activeChannel.collectAsState()
 
-    val isPlayerRoute = destination?.hasRoute<PlayerRoute>() == true
-    val showDock = !isPlayerRoute && !isInPipMode && !isFullscreen
-
-    val activeTab = when {
-        destination?.hasRoute<MatchesRoute>() == true -> OneLiveTab.MATCHES
-        destination?.hasRoute<LeaguesRoute>() == true -> OneLiveTab.LEAGUES
-        destination?.hasRoute<SettingsRoute>() == true -> OneLiveTab.SETTINGS
-        else -> OneLiveTab.TV
-    }
-
-    val onSelectTab: (OneLiveTab) -> Unit = { tab ->
-        val route: Any = when (tab) {
-            OneLiveTab.TV -> TvRoute
-            OneLiveTab.MATCHES -> MatchesRoute
-            OneLiveTab.LEAGUES -> LeaguesRoute
-            OneLiveTab.SETTINGS -> SettingsRoute
-        }
-        navController.navigate(route) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
+    BackHandler(enabled = drawerState.isOpen || isFullscreen || selectedMatch != null || currentSection != OneLiveSection.TV) {
+        when {
+            drawerState.isOpen -> scope.launch { drawerState.close() }
+            isFullscreen -> isFullscreen = false
+            selectedMatch != null -> viewModel.closeMatchCenter()
+            currentSection != OneLiveSection.TV -> currentSection = OneLiveSection.TV
         }
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .oneLiveDeckBackdrop()
-    ) {
-        Scaffold(
-            containerColor = Color.Transparent,
-            contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            bottomBar = {
-                if (showDock) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .navigationBarsPadding(),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        val activeMini = miniSession?.takeIf { sharedPlayer.hasActiveSession() }
-                        if (activeMini != null) {
-                            PersistentMiniPlayer(
-                                session = activeMini,
-                                playerState = playerState,
-                                activeEngine = activeEngine,
-                                onExpand = {
-                                    navController.navigate(
-                                        PlayerRoute(
-                                            channelId = activeMini.channelId,
-                                            matchId = activeMini.matchId,
-                                            subtitle = activeMini.subtitle
-                                        )
-                                    )
-                                },
-                                onTogglePlayPause = { sharedPlayer.togglePlayPause() },
-                                onClose = {
-                                    sharedPlayer.stopPlayback()
-                                    miniSession = null
-                                }
-                            )
-                        }
-                        OneLiveBottomDock(
-                            activeTab = activeTab,
-                            onSelectTab = onSelectTab
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        gesturesEnabled = !isFullscreen && !isInPipMode,
+        drawerContent = {
+            ModalDrawerSheet(
+                drawerContainerColor = PaperWhite,
+                drawerContentColor = InkPrimary,
+                modifier = Modifier.width(276.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(CharcoalPanel)
+                        .statusBarsPadding()
+                        .padding(horizontal = 20.dp, vertical = 20.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        LivePulseDot(size = 8.dp, color = VermilionRed)
+                        Text(
+                            text = "OneLive",
+                            style = MaterialTheme.typography.headlineSmall.copy(color = Color.White, fontWeight = FontWeight.ExtraBold)
                         )
                     }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = "${channels.size} streams · ${matchesFeed.liveNow.size} live matches",
+                        style = MaterialTheme.typography.bodySmall.copy(color = Color.White.copy(alpha = 0.72f))
+                    )
+                }
+
+                Spacer(Modifier.height(8.dp))
+
+                OneLiveSection.entries.forEach { sec ->
+                    val selected = currentSection == sec && selectedMatch == null
+                    val badge = when (sec) {
+                        OneLiveSection.TV -> "${channels.size}"
+                        OneLiveSection.SPORTS -> if (matchesFeed.liveNow.isNotEmpty()) "${matchesFeed.liveNow.size} LIVE" else "${matchesFeed.today.size}"
+                        else -> null
+                    }
+                    NavigationDrawerItem(
+                        label = {
+                            Text(sec.title, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium))
+                        },
+                        icon = { Icon(sec.icon, contentDescription = null) },
+                        badge = badge?.let { b ->
+                            {
+                                Text(
+                                    text = b,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        color = if (sec == OneLiveSection.SPORTS && matchesFeed.liveNow.isNotEmpty()) VermilionRed else InkSecondary,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                )
+                            }
+                        },
+                        selected = selected,
+                        onClick = {
+                            viewModel.closeMatchCenter()
+                            currentSection = sec
+                            scope.launch { drawerState.close() }
+                        },
+                        colors = NavigationDrawerItemDefaults.colors(
+                            selectedContainerColor = VermilionSoft,
+                            selectedIconColor = VermilionRed,
+                            selectedTextColor = VermilionRed,
+                            unselectedIconColor = InkSecondary,
+                            unselectedTextColor = InkPrimary
+                        ),
+                        modifier = Modifier
+                            .padding(horizontal = 12.dp, vertical = 2.dp)
+                            .testTag("drawer_${sec.testTag}")
+                    )
                 }
             }
-        ) { innerPadding ->
-            NavHost(
-                navController = navController,
-                startDestination = TvRoute,
+        }
+    ) {
+        if (isFullscreen || isInPipMode) {
+            // Fullscreen / PiP Video Theater (same player instance, 0ms reload)
+            OneLiveVideoStage(
+                playerEngine = sharedPlayer,
+                channels = channels,
+                isFullscreen = isFullscreen,
+                isInPipMode = isInPipMode,
+                onToggleFullscreen = { isFullscreen = it },
+                onSelectChannel = { ch ->
+                    sharedPlayer.playChannel(
+                        channel = ch,
+                        subtitle = matchLabelsByChannelId[ch.id],
+                        preferredEngine = preferences.preferredEngine,
+                        dataSaver = preferences.dataSaverEnabled
+                    )
+                },
+                onToggleFavorite = viewModel::toggleChannelFavorite,
+                onEnterPip = onEnterPip,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else {
+            Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(innerPadding)
+                    .background(PearlCanvas)
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
             ) {
-                composable<TvRoute> {
-                    LiveTvDeckScreen(
-                        channels = channels,
-                        matchLabelsByChannelId = matchLabelsByChannelId,
-                        onChannelClick = { ch ->
-                            navController.navigate(PlayerRoute(channelId = ch.id))
-                        },
-                        onToggleFavorite = viewModel::toggleChannelFavorite
-                    )
-                }
+                // Editorial Top Header + Underline Section Tabs (Zero Bottom Nav Bar)
+                OneLiveTopHeader(
+                    currentSection = currentSection,
+                    liveMatchCount = matchesFeed.liveNow.size,
+                    inMatchCenter = selectedMatch != null,
+                    onOpenMenu = { scope.launch { drawerState.open() } },
+                    onSelectSection = { sec ->
+                        viewModel.closeMatchCenter()
+                        currentSection = sec
+                    }
+                )
 
-                composable<MatchesRoute> {
-                    MatchesDeckScreen(
-                        feed = matchesFeed,
-                        matchedChannelsByMatchId = matchedChannelsByMatchId,
-                        remindedMatchIds = preferences.remindedMatchIds,
-                        onRefresh = viewModel::refreshSports,
-                        onWatchChannel = { match, ch ->
-                            navController.navigate(
-                                PlayerRoute(
-                                    channelId = ch.id,
-                                    matchId = match.id,
-                                    subtitle = "${match.home.name} vs ${match.away.name}"
-                                )
+                // Docked Inline Top Video Stage whenever a stream is playing
+                if (activeChannel != null) {
+                    OneLiveVideoStage(
+                        playerEngine = sharedPlayer,
+                        channels = channels,
+                        isFullscreen = false,
+                        isInPipMode = false,
+                        onToggleFullscreen = { isFullscreen = it },
+                        onSelectChannel = { ch ->
+                            sharedPlayer.playChannel(
+                                channel = ch,
+                                subtitle = matchLabelsByChannelId[ch.id],
+                                preferredEngine = preferences.preferredEngine,
+                                dataSaver = preferences.dataSaverEnabled
                             )
                         },
-                        onToggleReminder = viewModel::toggleMatchReminder
-                    )
-                }
-
-                composable<LeaguesRoute> {
-                    LeaguesDeckScreen(
-                        leagues = worldLeagues,
-                        pinnedLeagues = preferences.pinnedLeagues,
-                        standingsRows = standingsRows,
-                        isLoadingStandings = isLoadingStandings,
-                        onTogglePin = viewModel::togglePinnedLeague,
-                        onSelectLeagueForStandings = { lg -> viewModel.loadStandings(lg.slug) }
-                    )
-                }
-
-                composable<SettingsRoute> {
-                    SettingsDeckScreen(
-                        preferences = preferences,
-                        playlists = playlists,
-                        totalChannels = channels.size,
-                        liveMatchCount = matchesFeed.liveNow.size,
-                        importState = importState,
-                        onSelectEngine = viewModel::setPreferredEngine,
-                        onToggleDataSaver = viewModel::setDataSaver,
-                        onToggleShowBuiltIn = viewModel::setShowBuiltInPlaylist,
-                        onImportPlaylistUrl = viewModel::importPlaylistUrl,
-                        onRemovePlaylist = viewModel::removeCustomPlaylist
-                    )
-                }
-
-                composable<PlayerRoute> { entry ->
-                    val args = entry.toRoute<PlayerRoute>()
-                    OneLivePlayerScreen(
-                        initialChannelId = args.channelId,
-                        matchTitleSubtitle = args.subtitle,
-                        matchId = args.matchId,
-                        channels = channels,
-                        preferredEngine = preferences.preferredEngine,
-                        dataSaverEnabled = preferences.dataSaverEnabled,
-                        isInPipMode = isInPipMode,
-                        playerEngine = sharedPlayer,
                         onToggleFavorite = viewModel::toggleChannelFavorite,
-                        onSessionUpdated = { miniSession = it },
-                        onEnterPip = onEnterPip,
-                        onFullscreenChanged = { isFullscreen = it },
-                        onBack = { navController.popBackStack() }
+                        onEnterPip = onEnterPip
                     )
+                }
+
+                // Workspace below the Top Video Theater
+                Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                    val activeMatch = selectedMatch
+                    if (activeMatch != null) {
+                        MatchCenterScreen(
+                            match = activeMatch,
+                            data = matchCenterData,
+                            isLoading = isLoadingMatchCenter,
+                            matchedChannels = matchedChannelsByMatchId[activeMatch.id].orEmpty(),
+                            onBack = viewModel::closeMatchCenter,
+                            onPlayChannel = { ch ->
+                                sharedPlayer.playChannel(
+                                    channel = ch,
+                                    subtitle = "${activeMatch.home.shortName} vs ${activeMatch.away.shortName}",
+                                    preferredEngine = preferences.preferredEngine,
+                                    dataSaver = preferences.dataSaverEnabled
+                                )
+                            }
+                        )
+                    } else {
+                        when (currentSection) {
+                            OneLiveSection.TV -> ChannelsSplitScreen(
+                                channels = channels,
+                                activeChannelId = activeChannel?.id,
+                                matchLabelsByChannelId = matchLabelsByChannelId,
+                                onChannelClick = { ch ->
+                                    sharedPlayer.playChannel(
+                                        channel = ch,
+                                        subtitle = matchLabelsByChannelId[ch.id],
+                                        preferredEngine = preferences.preferredEngine,
+                                        dataSaver = preferences.dataSaverEnabled
+                                    )
+                                },
+                                onToggleFavorite = viewModel::toggleChannelFavorite
+                            )
+
+                            OneLiveSection.SPORTS -> MatchesEditorialScreen(
+                                feed = matchesFeed,
+                                matchedChannelsByMatchId = matchedChannelsByMatchId,
+                                remindedMatchIds = preferences.remindedMatchIds,
+                                onRefresh = viewModel::refreshSports,
+                                onMatchClick = viewModel::openMatchCenter,
+                                onWatchChannel = { match, ch ->
+                                    sharedPlayer.playChannel(
+                                        channel = ch,
+                                        subtitle = "${match.home.shortName} vs ${match.away.shortName}",
+                                        preferredEngine = preferences.preferredEngine,
+                                        dataSaver = preferences.dataSaverEnabled
+                                    )
+                                },
+                                onToggleReminder = viewModel::toggleMatchReminder
+                            )
+
+                            OneLiveSection.TABLES -> LeaguesTableScreen(
+                                leagues = worldLeagues,
+                                standingsRows = standingsRows,
+                                isLoadingStandings = isLoadingStandings,
+                                onSelectLeague = { lg -> viewModel.loadStandings(lg.slug) }
+                            )
+
+                            OneLiveSection.SETTINGS -> SettingsListScreen(
+                                preferences = preferences,
+                                playlists = playlists,
+                                importState = importState,
+                                onSelectEngine = viewModel::setPreferredEngine,
+                                onToggleDataSaver = viewModel::setDataSaver,
+                                onToggleShowBuiltIn = viewModel::setShowBuiltInPlaylist,
+                                onToggleHideWebFeeds = viewModel::setHideWebFeeds,
+                                onImportPlaylistUrl = viewModel::importPlaylistUrl,
+                                onRemovePlaylist = viewModel::removeCustomPlaylist
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -288,62 +351,124 @@ fun OneLiveApp(
 }
 
 @Composable
-private fun OneLiveBottomDock(
-    activeTab: OneLiveTab,
-    onSelectTab: (OneLiveTab) -> Unit
+private fun OneLiveTopHeader(
+    currentSection: OneLiveSection,
+    liveMatchCount: Int,
+    inMatchCenter: Boolean,
+    onOpenMenu: () -> Unit,
+    onSelectSection: (OneLiveSection) -> Unit
 ) {
-    Surface(
-        color = DeckSurface,
-        shape = RoundedCornerShape(22.dp),
-        border = deckBorder(DeckBorder, 1.dp),
-        shadowElevation = 8.dp,
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-            .testTag("onelive_bottom_dock")
+            .background(PaperWhite)
+            .testTag("onelive_top_header")
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 6.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                .padding(horizontal = 6.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            OneLiveTab.entries.forEach { tab ->
-                val selected = activeTab == tab
-                val tint = if (selected) Color.White else TextMuted
+            IconButton(
+                onClick = onOpenMenu,
+                modifier = Modifier
+                    .size(38.dp)
+                    .testTag("menu_drawer_btn")
+            ) {
+                Icon(Icons.Filled.Menu, contentDescription = "Menu", tint = InkPrimary)
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Text(
+                    text = "OneLive",
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = (-0.4).sp,
+                        color = InkPrimary
+                    )
+                )
+                Box(
+                    modifier = Modifier
+                        .size(6.dp)
+                        .background(VermilionRed, CircleShape)
+                )
+            }
+
+            Spacer(Modifier.weight(1f))
+
+            if (liveMatchCount > 0) {
+                Surface(
+                    onClick = { onSelectSection(OneLiveSection.SPORTS) },
+                    color = VermilionSoft,
+                    shape = RoundedCornerShape(6.dp),
+                    modifier = Modifier.padding(end = 4.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp)
+                    ) {
+                        LivePulseDot(size = 5.dp, color = VermilionRed)
+                        Text(
+                            text = "$liveMatchCount LIVE",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = VermilionRed,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                        )
+                    }
+                }
+            }
+
+            IconButton(
+                onClick = { onSelectSection(OneLiveSection.SETTINGS) },
+                modifier = Modifier
+                    .size(36.dp)
+                    .testTag("header_settings_btn")
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Settings,
+                    contentDescription = "Settings",
+                    tint = if (currentSection == OneLiveSection.SETTINGS) VermilionRed else InkSecondary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+
+        // Top Navigation Strip (Live TV · Sports · Tables)
+        val topTabs = listOf(OneLiveSection.TV, OneLiveSection.SPORTS, OneLiveSection.TABLES)
+        Row(modifier = Modifier.fillMaxWidth()) {
+            topTabs.forEach { tab ->
+                val selected = !inMatchCenter && currentSection == tab
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(if (selected) CobaltPrimary else Color.Transparent)
-                        .selectable(
-                            selected = selected,
-                            role = Role.Tab,
-                            onClick = { onSelectTab(tab) }
-                        )
-                        .padding(vertical = 7.dp)
+                        .clickable { onSelectSection(tab) }
+                        .padding(top = 6.dp)
                         .testTag(tab.testTag),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Icon(
-                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                        contentDescription = tab.label,
-                        tint = tint,
-                        modifier = Modifier.size(20.dp)
-                    )
                     Text(
-                        text = tab.label,
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 10.sp,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                            color = tint
-                        ),
-                        maxLines = 1
+                        text = tab.title,
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            color = if (selected) VermilionRed else InkSecondary,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                        )
+                    )
+                    Spacer(Modifier.height(7.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(2.5.dp)
+                            .background(if (selected) VermilionRed else Color.Transparent)
                     )
                 }
             }
         }
+        HorizontalDivider(color = HairlineGray, thickness = 0.85.dp)
     }
 }

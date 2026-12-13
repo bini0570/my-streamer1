@@ -17,7 +17,7 @@ data class OneLivePreferences(
     val preferredEngine: PreferredEngine = PreferredEngine.AUTO,
     val dataSaverEnabled: Boolean = false,
     val showBuiltInPlaylist: Boolean = true,
-    val autoPlayNext: Boolean = true,
+    val hideWebFeeds: Boolean = true,
     val pinnedLeagues: Set<String> = emptySet(),
     val remindedMatchIds: Set<String> = emptySet()
 )
@@ -31,7 +31,7 @@ class OneLivePreferencesRepository(context: Context) {
         val ENGINE = stringPreferencesKey("preferred_engine")
         val DATA_SAVER = booleanPreferencesKey("data_saver")
         val SHOW_BUILT_IN = booleanPreferencesKey("show_built_in_m3u")
-        val AUTO_NEXT = booleanPreferencesKey("auto_play_next")
+        val HIDE_WEB_FEEDS = booleanPreferencesKey("hide_web_feeds")
         val PINNED_LEAGUES = stringSetPreferencesKey("pinned_leagues")
         val REMINDED_MATCHES = stringSetPreferencesKey("reminded_matches")
     }
@@ -43,7 +43,7 @@ class OneLivePreferencesRepository(context: Context) {
             } ?: PreferredEngine.AUTO,
             dataSaverEnabled = prefs[Keys.DATA_SAVER] ?: false,
             showBuiltInPlaylist = prefs[Keys.SHOW_BUILT_IN] ?: true,
-            autoPlayNext = prefs[Keys.AUTO_NEXT] ?: true,
+            hideWebFeeds = prefs[Keys.HIDE_WEB_FEEDS] ?: true,
             pinnedLeagues = prefs[Keys.PINNED_LEAGUES] ?: emptySet(),
             remindedMatchIds = prefs[Keys.REMINDED_MATCHES] ?: emptySet()
         )
@@ -61,8 +61,8 @@ class OneLivePreferencesRepository(context: Context) {
         dataStore.edit { it[Keys.SHOW_BUILT_IN] = show }
     }
 
-    suspend fun setAutoPlayNext(enabled: Boolean) {
-        dataStore.edit { it[Keys.AUTO_NEXT] = enabled }
+    suspend fun setHideWebFeeds(hide: Boolean) {
+        dataStore.edit { it[Keys.HIDE_WEB_FEEDS] = hide }
     }
 
     suspend fun togglePinnedLeague(leagueName: String) {
